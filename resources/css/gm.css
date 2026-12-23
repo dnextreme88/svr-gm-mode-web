@@ -571,22 +571,33 @@
         padding-right: 1.4rem;
     }
 
-    /* The shape is a mask over one flat fill. The body runs 1px under each
-       slanted tip, so a fractional width can't leave a see-through seam
-       between them (2026-11-15, "Match 1", "Main Event"), and because the
-       pieces only mask, the overlap can't paint a translucent colour twice
-       (the grey "Rival Interference" tag's lighter stripe, 2026-11-16). */
+    /* The shape is a mask over one flat fill: a body and a slanted tip.
+       The tip is a gradient box twice the cut wide and twice the height,
+       anchored at the top-right corner, so its diagonal runs exactly from the
+       slant's foot (cut in from the right, at the bottom) to the top-right
+       corner, and everything left of the slant inside the chyron is solid.
+       The body stops half a cut short, well inside that solid part: no seam
+       at a fractional width (2026-11-15, "Match 1", "Main Event"), no
+       translucent colour painted twice (the grey "Rival Interference" tag,
+       2026-11-16, since the pieces only mask), and no body corner poking
+       out past the slant's foot (2026-12-24). The 1px soft edge keeps the
+       slant from looking jagged. */
     .gm-chyron::before,
     .gm-chyron-both::before {
         background: var(--gm-chyron-bg);
+        --gm-chyron-tip-right: linear-gradient(
+                to bottom right,
+                #000 calc(50% - 0.5px),
+                transparent calc(50% + 0.5px)
+            )
+            right top / calc(2 * var(--gm-chyron-cut)) 200% no-repeat;
     }
 
     .gm-chyron::before {
         --gm-chyron-mask:
             linear-gradient(#000, #000) left /
-                calc(100% - var(--gm-chyron-cut) + 1px) 100% no-repeat,
-            linear-gradient(to bottom right, #000 50%, transparent 50%) right /
-                var(--gm-chyron-cut) 100% no-repeat;
+                calc(100% - 1.5 * var(--gm-chyron-cut)) 100% no-repeat,
+            var(--gm-chyron-tip-right);
         -webkit-mask: var(--gm-chyron-mask);
         mask: var(--gm-chyron-mask);
     }
@@ -595,14 +606,18 @@
         padding-inline: 1.4rem;
     }
 
+    /* The left tip mirrors the right one, anchored at the bottom-left. */
     .gm-chyron-both::before {
         --gm-chyron-mask:
-            linear-gradient(to top left, #000 50%, transparent 50%) left /
-                var(--gm-chyron-cut) 100% no-repeat,
+            linear-gradient(
+                    to top left,
+                    #000 calc(50% - 0.5px),
+                    transparent calc(50% + 0.5px)
+                )
+                left bottom / calc(2 * var(--gm-chyron-cut)) 200% no-repeat,
             linear-gradient(#000, #000) center /
-                calc(100% - 2 * var(--gm-chyron-cut) + 2px) 100% no-repeat,
-            linear-gradient(to bottom right, #000 50%, transparent 50%) right /
-                var(--gm-chyron-cut) 100% no-repeat;
+                calc(100% - 3 * var(--gm-chyron-cut)) 100% no-repeat,
+            var(--gm-chyron-tip-right);
         -webkit-mask: var(--gm-chyron-mask);
         mask: var(--gm-chyron-mask);
     }

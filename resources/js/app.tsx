@@ -6,7 +6,7 @@ import GmLayout from '@/layouts/gm-layout';
 
 const appName = import.meta.env.VITE_APP_NAME || 'SVR 2006 GM Mode';
 
-const MARKETING_PAGES = ['landing', 'features', 'pricing'];
+const MARKETING_PAGES = ['landing', 'how-it-plays', 'features', 'pricing'];
 
 void createInertiaApp({
     title: (title) => (title ? `${title} - ${appName}` : appName),

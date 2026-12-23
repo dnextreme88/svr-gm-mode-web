@@ -32,12 +32,12 @@ House rules that carry over: no eyebrow headings, "superstars" never "wrestlers"
 
 ## Wiring
 
-- `routes/web.php`: `GET /` → `LandingController@home` (`home`), `GET /features` (`features`) and `GET /pricing` (`pricing`).
+- `routes/web.php`: `GET /` → `LandingController@home` (`home`), `GET /features` (`features`), `GET /pricing` (`pricing`) and `GET /how-it-plays` (`how-it-plays`, 2026-12-24).
 - `resources/js/app.tsx`: the `landing`, `features` and `pricing` pages get no `GmLayout`; they share `MarketingShell` (nav, skip link, footer).
-- `/features` lists the original SVR 2006 GM Mode's features, then the web app's, each marked changed (blue check), new (green plus) or not built yet (red X). `/pricing` has Basic (everything built today) and Premium (planned systems, coming soon, no price yet). Every list lives in `components/landing/catalog.tsx`.
+- `/features` lists the original SVR 2006 GM Mode's features, then the web app's, each marked changed (blue check), new (green plus) or not built yet (red X). `/pricing` has Basic (everything built today) and Premium (planned systems, coming soon, no price yet). Every list lives in `components/landing/catalog.tsx`. `/how-it-plays` sums up `/gm/docs` in plain words, one section per docs tab, its numbers from `LandingController::rules()`; the nav links to it instead of the landing page's GM Playbook section.
 - A shareable Design System artifact in Claude mirrors these tokens and components.
 
 ## Tests
 
-- `tests/Feature/Http/GmScreensTest.php`: `/`, `/features` and `/pricing` render with the server's numbers, and `/gm` still opens.
+- `tests/Feature/Http/GmScreensTest.php`: `/`, `/features`, `/pricing` and `/how-it-plays` render with the server's numbers, and `/gm` still opens.
 - `resources/js/pages/landing.test.tsx`: every Start your career button goes to `/gm`, the nav, the headline and numbers render, and the disclaimer is there with no images.

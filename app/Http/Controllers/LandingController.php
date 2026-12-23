@@ -23,12 +23,7 @@ class LandingController extends Controller
     {
         return Inertia::render('landing', [
             'stats' => $this->stats(),
-            'fatigue_config' => [
-                'bar_size' => (int) config('gm.fatigue.bar_size'),
-                'safe_max' => (int) config('gm.fatigue.safe_max'),
-                'serious_at' => (int) config('gm.fatigue.serious_at'),
-                'max' => (int) config('gm.fatigue.max'),
-            ],
+            'fatigue_config' => $this->fatigueConfig(),
         ]);
     }
 
@@ -40,6 +35,64 @@ class LandingController extends Controller
     public function pricing(): Response
     {
         return Inertia::render('pricing', ['stats' => $this->stats()]);
+    }
+
+    /** A plain-language summary of /gm/docs (2026-12-24), one section per docs tab. */
+    public function howItPlays(): Response
+    {
+        return Inertia::render('how-it-plays', [
+            'stats' => $this->stats(),
+            'fatigue_config' => $this->fatigueConfig(),
+            'rules' => $this->rules(),
+        ]);
+    }
+
+    /**
+     * @return array{bar_size: int, safe_max: int, serious_at: int, max: int}
+     */
+    private function fatigueConfig(): array
+    {
+        return [
+            'bar_size' => (int) config('gm.fatigue.bar_size'),
+            'safe_max' => (int) config('gm.fatigue.safe_max'),
+            'serious_at' => (int) config('gm.fatigue.serious_at'),
+            'max' => (int) config('gm.fatigue.max'),
+        ];
+    }
+
+    /**
+     * The numbers the How it plays page quotes.
+     *
+     * @return array{weekly_matches: int, weekly_promos: int, ppv_matches: int, recovery_bars: int, losing_streak: int, unused_weeks: int, title_wait_weeks: int, rivalry_meetings: int, rivalry_window_weeks: int, rival_rivalries: int, faction_min: int, faction_max: int, faction_wins: int, weekly_crowd: array{int, int}, shared_ppv_crowd: array{int, int}}
+     */
+    private function rules(): array
+    {
+        return [
+            'weekly_matches' => (int) config('gm.card.weekly_match_slots'),
+            'weekly_promos' => (int) config('gm.card.weekly_promo_slots'),
+            'ppv_matches' => (int) config('gm.card.ppv_match_slots'),
+            'recovery_bars' => (int) config('gm.fatigue.rest_recovery_bars'),
+            'losing_streak' => (int) config('gm.morale.losing_streak.0'),
+            'unused_weeks' => (int) config('gm.morale.inactivity.0'),
+            'title_wait_weeks' => (int) config('gm.morale.title_match.0'),
+            'rivalry_meetings' => (int) config('gm.rivalries.auto_create_meetings'),
+            'rivalry_window_weeks' => (int) config('gm.rivalries.auto_create_window_weeks'),
+            'rival_rivalries' => (int) config('gm.ai.rivalries.max_per_brand'),
+            'faction_min' => (int) config('gm.factions.min_members'),
+            'faction_max' => (int) config('gm.factions.max_members'),
+            'faction_wins' => (int) config('gm.factions.formation_wins'),
+            'weekly_crowd' => $this->range('gm.attendance.ranges.weekly'),
+            'shared_ppv_crowd' => $this->range('gm.attendance.ranges.shared_ppv'),
+        ];
+    }
+
+    /** @return array{int, int} */
+    private function range(string $key): array
+    {
+        /** @var array{int, int} $range */
+        $range = config($key);
+
+        return [(int) $range[0], (int) $range[1]];
     }
 
     /**

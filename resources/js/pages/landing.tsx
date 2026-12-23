@@ -21,7 +21,7 @@ export default function Landing({
     fatigue_config: FatigueConfig;
 }) {
     return (
-        <MarketingShell title="Run the brand. Win the war." current="landing">
+        <MarketingShell title="Run your brand. Win the war." current="landing">
             <Hero fatigue={fatigue_config} />
             <BrandDuel />
             <PricingSummary />
