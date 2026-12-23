@@ -34,6 +34,7 @@ const props = {
         trade_max: 5,
         shared_ppv_matches: 7,
         wrestlemania_matches: 8,
+        rematch_weeks: 4,
     },
     fatigue_config: {
         bar_size: 10,

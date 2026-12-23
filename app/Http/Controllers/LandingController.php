@@ -40,7 +40,7 @@ class LandingController extends Controller
     }
 
     /**
-     * @return array{match_types: int, ppvs: int, promos: int, weeks: int, roster_cap: int, budget: int, redraft_picks: int, buried_alive_weeks: int, trade_max: int, shared_ppv_matches: int, wrestlemania_matches: int}
+     * @return array{match_types: int, ppvs: int, promos: int, weeks: int, roster_cap: int, budget: int, redraft_picks: int, buried_alive_weeks: int, trade_max: int, shared_ppv_matches: int, wrestlemania_matches: int, rematch_weeks: int}
      */
     private function stats(): array
     {
@@ -56,6 +56,7 @@ class LandingController extends Controller
             'trade_max' => (int) config('gm.trades.max_per_side'),
             'shared_ppv_matches' => PpvCardService::SHARED_PPV_MATCHES,
             'wrestlemania_matches' => PpvCardService::WM_MATCHES,
+            'rematch_weeks' => (int) config('gm.titles.rematch_clause_weeks'),
         ];
     }
 }

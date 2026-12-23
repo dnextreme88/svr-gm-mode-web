@@ -28,6 +28,7 @@ export type LandingStats = {
     trade_max: number;
     shared_ppv_matches: number;
     wrestlemania_matches: number;
+    rematch_weeks: number;
 };
 
 const WORDMARK = 'SVR GM Mode';

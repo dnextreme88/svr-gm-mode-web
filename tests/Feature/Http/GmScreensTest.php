@@ -71,6 +71,7 @@ it('serves the landing page at the home page, with the game at /gm', function ()
         ->where('stats.buried_alive_weeks', config('gm.buried_alive.sit_out_weeks'))
         ->where('stats.trade_max', config('gm.trades.max_per_side'))
         ->where('stats.wrestlemania_matches', PpvCardService::WM_MATCHES)
+        ->where('stats.rematch_weeks', config('gm.titles.rematch_clause_weeks'))
         ->has('stats.match_types')
         ->has('fatigue_config.bar_size'));
 
