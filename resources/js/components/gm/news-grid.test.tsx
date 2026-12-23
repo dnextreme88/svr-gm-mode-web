@@ -264,7 +264,10 @@ describe('NewsGrid', () => {
                             smackdown: null,
                             neutral: null,
                         },
-                        stories: { raw: [], smackdown: [] },
+                        stories: {
+                            raw: [],
+                            smackdown: [],
+                        },
                         ticker: [],
                     }),
                 ]}

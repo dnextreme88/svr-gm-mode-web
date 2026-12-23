@@ -34,7 +34,10 @@ export function CashInButton({
             position: p,
             label: p === main ? 'Before the Main Event' : `Before Match ${p}`,
         })),
-        { position: after, label: 'After the Main Event' },
+        {
+            position: after,
+            label: 'After the Main Event',
+        },
     ];
 
     return (

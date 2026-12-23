@@ -29,7 +29,10 @@ const title = (
 const page: { props: Record<string, unknown> } = { props: {} };
 
 const decidedProps = {
-    game: { id: 3, player_brand: 'raw' },
+    game: {
+        id: 3,
+        player_brand: 'raw',
+    },
     initial: true,
     current_id: null,
     championships: [
@@ -171,7 +174,11 @@ describe('Crown your champions (house rule, 2026-11-07)', () => {
             holder: null,
             decided: false,
         }));
-        page.props = { ...decidedProps, current_id: 1, championships: fresh };
+        page.props = {
+            ...decidedProps,
+            current_id: 1,
+            championships: fresh,
+        };
         const { unmount } = render(<AssignTitles />);
 
         const bar = screen.getByRole('progressbar', {
@@ -189,7 +196,13 @@ describe('Crown your champions (house rule, 2026-11-07)', () => {
             ...decidedProps,
             current_id: 4,
             championships: decidedProps.championships.map((c) =>
-                c.id === 4 ? { ...c, holder: null, decided: false } : c,
+                c.id === 4
+                    ? {
+                          ...c,
+                          holder: null,
+                          decided: false,
+                      }
+                    : c,
             ),
         };
         render(<AssignTitles />);

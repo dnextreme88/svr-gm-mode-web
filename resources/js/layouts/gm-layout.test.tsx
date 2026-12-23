@@ -7,7 +7,11 @@ import GmLayout from '@/layouts/gm-layout';
 const game = {
     id: 1,
     name: 'Test',
-    last_saved: { season: 1, season_week: 3, saved_at: null },
+    last_saved: {
+        season: 1,
+        season_week: 3,
+        saved_at: null,
+    },
     player_brand: 'raw',
     rival_brand: 'smackdown',
     stage: 'in_season',
@@ -23,11 +27,29 @@ const game = {
     roster_count: 30,
     rival_roster_count: 30,
     roster_cap: 30,
-    last_attendance: { crowd: 15050, show: 'Monday Night Raw', week: 1 },
+    last_attendance: {
+        crowd: 15050,
+        show: 'Monday Night Raw',
+        week: 1,
+    },
     unread_emails: 2,
-    next_ppv: { name: 'Backlash', week: 4, weeks_away: 2 },
-    fatigue_config: { bar_size: 10, safe_max: 70, serious_at: 100, max: 100 },
-    deficit: { weeks: 0, limit: 8, choice: null, blocked: false },
+    next_ppv: {
+        name: 'Backlash',
+        week: 4,
+        weeks_away: 2,
+    },
+    fatigue_config: {
+        bar_size: 10,
+        safe_max: 70,
+        serious_at: 100,
+        max: 100,
+    },
+    deficit: {
+        weeks: 0,
+        limit: 8,
+        choice: null,
+        blocked: false,
+    },
     faction_prompt: null,
 };
 
@@ -246,7 +268,10 @@ describe('On air (house rule, 2026-11-12)', () => {
         pageState.component = 'gm/results';
         pageState.extra = {
             airing: false,
-            continue_to: { name: 'Monday Night Raw', url: '/card' },
+            continue_to: {
+                name: 'Monday Night Raw',
+                url: '/card',
+            },
         };
         renderAt(1100, 1400);
 
@@ -276,7 +301,10 @@ describe('On air (house rule, 2026-11-12)', () => {
 
     it('keeps them on the results of a past week', () => {
         pageState.component = 'gm/results';
-        pageState.extra = { airing: false, continue_to: null };
+        pageState.extra = {
+            airing: false,
+            continue_to: null,
+        };
         renderAt(1100, 1400);
 
         expect(screen.getByTestId('gm-header')).toBeInTheDocument();

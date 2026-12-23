@@ -6,7 +6,7 @@ import {
     WrestlerNames,
 } from '@/components/gm/wrestler-name';
 
-describe('SvR 2006 name colour coding', () => {
+describe('SVR 2006 name colour coding', () => {
     it('colours Cruiserweights and Light Heavyweights blue and Divas red', () => {
         expect(
             nameTone({
@@ -27,10 +27,16 @@ describe('SvR 2006 name colour coding', () => {
             }),
         ).toBe('cruiser');
         expect(
-            nameTone({ roster_type: 'diva', weight_class: 'featherweight' }),
+            nameTone({
+                roster_type: 'diva',
+                weight_class: 'featherweight',
+            }),
         ).toBe('diva');
         expect(
-            nameTone({ roster_type: 'superstar', weight_class: 'heavyweight' }),
+            nameTone({
+                roster_type: 'superstar',
+                weight_class: 'heavyweight',
+            }),
         ).toBeNull();
     });
 

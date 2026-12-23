@@ -128,7 +128,10 @@ export function useSortUrl<K extends string>(
     const [key, dir] = raw.split(':');
     const sort =
         keys.includes(key as K) && (dir === 'asc' || dir === 'desc')
-            ? { key: key as K, dir: dir as 'asc' | 'desc' }
+            ? {
+                  key: key as K,
+                  dir: dir as 'asc' | 'desc',
+              }
             : null;
 
     return [

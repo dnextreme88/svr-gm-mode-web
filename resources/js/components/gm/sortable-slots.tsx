@@ -81,7 +81,10 @@ export function SortableSlots({
     const sensors = useSensors(
         useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
         useSensor(TouchSensor, {
-            activationConstraint: { delay: 180, tolerance: 6 },
+            activationConstraint: {
+                delay: 180,
+                tolerance: 6,
+            },
         }),
         useSensor(KeyboardSensor, {
             coordinateGetter: sortableKeyboardCoordinates,
@@ -109,7 +112,10 @@ export function SortableSlots({
             // the top fifth of the window scrolled fast, so holding a card over
             // the match you wanted kept scrolling past it (2026-11-15).
             autoScroll={{
-                threshold: { x: 0, y: 0.08 },
+                threshold: {
+                    x: 0,
+                    y: 0.08,
+                },
                 acceleration: 4,
             }}
             onDragEnd={onDragEnd}
@@ -188,7 +194,10 @@ function SortableSlot({
         transform,
         transition,
         isDragging,
-    } = useSortable({ id: String(position), disabled: disabled !== null });
+    } = useSortable({
+        id: String(position),
+        disabled: disabled !== null,
+    });
     const off = disabled !== null;
     const button =
         'inline-flex size-11 items-center justify-center text-ink-dim hover:bg-white/[0.06] hover:text-ink disabled:cursor-not-allowed disabled:opacity-35 sm:size-8';
@@ -251,7 +260,10 @@ function SortableSlot({
                     'z-30 shadow-[0_0_0_2px_var(--color-brand),0_18px_40px_rgb(0_0_0/0.55)]',
             )}
         >
-            {children({ handle, dragging: isDragging })}
+            {children({
+                handle,
+                dragging: isDragging,
+            })}
         </div>
     );
 }

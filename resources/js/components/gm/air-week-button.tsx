@@ -67,7 +67,10 @@ export function AirWeekButton({
     if (game.airing) {
         return (
             <Link
-                href={gm.results.url({ save: game.id, week: game.week })}
+                href={gm.results.url({
+                    save: game.id,
+                    week: game.week,
+                })}
                 className="gm-btn"
             >
                 <span className="size-2 animate-gm-pulse rounded-full bg-white" />

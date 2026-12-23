@@ -107,7 +107,10 @@ describe('dropTarget (2026-11-15)', () => {
             collisionRect: rect(20),
             droppableRects: rects,
             droppableContainers: containers,
-            pointerCoordinates: { x: 100, y: 25 },
+            pointerCoordinates: {
+                x: 100,
+                y: 25,
+            },
         } as unknown as Parameters<typeof dropTarget>[0]);
 
         expect(hits[0]?.id).toBe('3');

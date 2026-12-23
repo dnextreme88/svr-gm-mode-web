@@ -92,7 +92,10 @@ describe('Booking order', () => {
             <BookingSteps
                 game={game}
                 order={weekly({
-                    blocked_by: { id: 9, name: 'Backlash' },
+                    blocked_by: {
+                        id: 9,
+                        name: 'Backlash',
+                    },
                     waits_for_airing: true,
                 })}
             />,
@@ -111,7 +114,12 @@ describe('Booking order', () => {
         render(
             <BookingSteps
                 game={game}
-                order={order({ blocked_by: { id: 9, name: 'Backlash' } })}
+                order={order({
+                    blocked_by: {
+                        id: 9,
+                        name: 'Backlash',
+                    },
+                })}
             />,
         );
 
@@ -128,7 +136,13 @@ describe('Booking order', () => {
                 game={game}
                 showId={9}
                 showName="Survivor Series"
-                order={order({ is_last: false, next: { id: 8, name: next } })}
+                order={order({
+                    is_last: false,
+                    next: {
+                        id: 8,
+                        name: next,
+                    },
+                })}
             />,
         );
 
@@ -219,7 +233,11 @@ describe('Booking order', () => {
                 order={weekly()}
                 repeats={{
                     slots: [
-                        { position: 3, family: 'tlc', label: 'TLC' },
+                        {
+                            position: 3,
+                            family: 'tlc',
+                            label: 'TLC',
+                        },
                         {
                             position: 6,
                             family: 'single',
@@ -266,7 +284,11 @@ describe('Booking order', () => {
                 showId={7}
                 showName="Monday Night Raw"
                 order={weekly()}
-                repeats={{ slots: [], per_slot: 2, max: 12 }}
+                repeats={{
+                    slots: [],
+                    per_slot: 2,
+                    max: 12,
+                }}
             />,
         );
 
@@ -325,7 +347,10 @@ describe('Booking order', () => {
                 game={game}
                 showId={9}
                 showName="Backlash"
-                order={order({ confirmed: true, editable: false })}
+                order={order({
+                    confirmed: true,
+                    editable: false,
+                })}
             />,
         );
 

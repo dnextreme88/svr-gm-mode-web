@@ -196,7 +196,10 @@ export function FactionPromptModal({
                             save: saveId,
                             factionPrompt: prompt.id,
                         }),
-                        { name: trimmed, type },
+                        {
+                            name: trimmed,
+                            type,
+                        },
                     )
                 }
             />

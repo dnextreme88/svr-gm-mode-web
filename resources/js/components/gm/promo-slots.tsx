@@ -264,7 +264,10 @@ function PromoEditor({
                 }
 
                 return rivalOf != null && rivals(rivalOf, w.id)
-                    ? { wrestler: w, note: 'Rivals: keeps the heat' }
+                    ? {
+                          wrestler: w,
+                          note: 'Rivals: keeps the heat',
+                      }
                     : { wrestler: w };
             });
 
@@ -282,7 +285,11 @@ function PromoEditor({
 
             return twin === undefined
                 ? { pair }
-                : { pair, disabled: true, note: `In Promo ${twin}` };
+                : {
+                      pair,
+                      disabled: true,
+                      note: `In Promo ${twin}`,
+                  };
         })
         .sort((p, q) =>
             `${p.pair[0].name} ${p.pair[1].name}`.localeCompare(

@@ -5,7 +5,10 @@ import { describe, expect, it, vi } from 'vitest';
 import Financials from '@/pages/gm/financials';
 
 const { router } = vi.hoisted(() => ({
-    router: { post: vi.fn(), get: vi.fn() },
+    router: {
+        post: vi.fn(),
+        get: vi.fn(),
+    },
 }));
 
 const match = (name: string, cost: number) => ({
@@ -21,7 +24,10 @@ const props = {
         id: 1,
         budget: 14_470_000,
         player_brand: 'smackdown',
-        deficit: { blocked: false, weeks: 0 },
+        deficit: {
+            blocked: false,
+            weeks: 0,
+        },
     },
     brand: 'smackdown',
     balance: 14_470_000,
@@ -109,7 +115,11 @@ const props = {
                 label: 'Fan attendance gate',
                 amount: 1_215_500,
             },
-            { group: 'promos', label: 'Promos', amount: 150_000 },
+            {
+                group: 'promos',
+                label: 'Promos',
+                amount: 150_000,
+            },
             {
                 group: 'contract_upkeep',
                 label: 'Superstar salaries',

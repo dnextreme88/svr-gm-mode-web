@@ -39,7 +39,12 @@ export function UnsavedChangesProvider({ children }: { children: ReactNode }) {
     }, []);
 
     return (
-        <UnsavedChangesContext.Provider value={{ report, unsaved }}>
+        <UnsavedChangesContext.Provider
+            value={{
+                report,
+                unsaved,
+            }}
+        >
             {children}
             <ConfirmDialog
                 open={guard.pending !== null && unsaved.length > 0}

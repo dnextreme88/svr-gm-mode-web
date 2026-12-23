@@ -56,7 +56,10 @@ export default function PpvEntrants() {
                   : current,
         );
 
-    const url = gm.ppv.entrants.store.url({ save: game.id, show: show.id });
+    const url = gm.ppv.entrants.store.url({
+        save: game.id,
+        show: show.id,
+    });
     const { busy, track } = useBusy();
 
     return (
@@ -121,7 +124,10 @@ export default function PpvEntrants() {
                 {/* The Rumble and the 5 vs 5 are Match 7 of their PPV's card
                     (house rule, 2026-11-15). */}
                 <Link
-                    href={gm.card.show.url({ save: game.id, show: show.id })}
+                    href={gm.card.show.url({
+                        save: game.id,
+                        show: show.id,
+                    })}
                     className="gm-btn gm-btn-ghost gm-btn-sm"
                 >
                     Back to the card

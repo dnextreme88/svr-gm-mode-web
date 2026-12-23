@@ -157,7 +157,10 @@ export default function CardPage() {
         const brand = rivalOf(slot?.stipulation_brand);
 
         return slot?.stipulation && brand
-            ? { titles: slot.stipulation_title_names ?? [], brand }
+            ? {
+                  titles: slot.stipulation_title_names ?? [],
+                  brand,
+              }
             : null;
     };
     const reminderSlot =
@@ -166,7 +169,10 @@ export default function CardPage() {
     // Cards are booked in date order (Sunday PPV first), and a confirmed
     // card is read-only until it's unlocked.
     const booking = show.status === 'booking' && booking_order.editable;
-    const ids = { save: game.id, show: show.id };
+    const ids = {
+        save: game.id,
+        show: show.id,
+    };
 
     // Confirming a proposal goes through the normal booking endpoint (§24).
     const saveProposals = async (proposals: ProposalView[]) => {

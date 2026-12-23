@@ -3,9 +3,18 @@ import { cn } from '@/lib/utils';
 
 /** On-screen sizes: inline text, table rows, featured names. */
 const sizes = {
-    sm: { px: 24, file: 64 },
-    md: { px: 32, file: 64 },
-    lg: { px: 48, file: 96 },
+    sm: {
+        px: 24,
+        file: 64,
+    },
+    md: {
+        px: 32,
+        file: 64,
+    },
+    lg: {
+        px: 48,
+        file: 96,
+    },
 } as const;
 
 /**
@@ -46,7 +55,10 @@ export function SuperstarPortrait({
                 placeholder && 'rounded-full bg-[#8a8f98] ring-1 ring-white/20',
                 className,
             )}
-            style={{ width: px, height: px }}
+            style={{
+                width: px,
+                height: px,
+            }}
         />
     );
 }

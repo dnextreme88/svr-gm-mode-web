@@ -54,8 +54,14 @@ type Props = GamePageProps & {
 };
 
 const tabs = [
-    { key: 'results', label: 'Results' },
-    { key: 'records', label: 'Records book' },
+    {
+        key: 'results',
+        label: 'Results',
+    },
+    {
+        key: 'records',
+        label: 'Records book',
+    },
 ] as const;
 
 type TabKey = (typeof tabs)[number]['key'];

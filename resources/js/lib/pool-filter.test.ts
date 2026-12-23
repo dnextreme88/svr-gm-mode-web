@@ -7,7 +7,12 @@ const row = (
     roster_type: RosterType,
     weight_class: WeightClass,
     specialties: MatchFamily[] = [],
-) => ({ name, roster_type, weight_class, specialties });
+) => ({
+    name,
+    roster_type,
+    weight_class,
+    specialties,
+});
 
 const pool = [
     row('Rey Mysterio', 'superstar', 'cruiserweight'),

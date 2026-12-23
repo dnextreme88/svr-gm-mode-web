@@ -8,21 +8,45 @@ const records = {
         {
             key: 'main_events',
             label: 'Most PPV main events',
-            rows: [{ name: 'Edge', brand: 'raw', count: 3 }],
+            rows: [
+                {
+                    name: 'Edge',
+                    brand: 'raw',
+                    count: 3,
+                },
+            ],
         },
-        { key: 'openers', label: 'Most Match 1 openers', rows: [] },
+        {
+            key: 'openers',
+            label: 'Most Match 1 openers',
+            rows: [],
+        },
     ],
     rumble_winners: [
-        { season: 1, name: 'Batista', brand: 'smackdown', eliminations: 4 },
+        {
+            season: 1,
+            name: 'Batista',
+            brand: 'smackdown',
+            eliminations: 4,
+        },
     ],
-    survivor_series: [{ season: 1, winner: 'raw' }],
+    survivor_series: [
+        {
+            season: 1,
+            winner: 'raw',
+        },
+    ],
     interbrand_series: [],
     mitb: [],
     ppv_shows: [],
 };
 
 const props = {
-    game: { id: 1, player_brand: 'raw', rival_brand: 'smackdown' },
+    game: {
+        id: 1,
+        player_brand: 'raw',
+        rival_brand: 'smackdown',
+    },
     shows: [],
     attendance: [],
     shared_ppvs: [],
@@ -31,8 +55,14 @@ const props = {
 
 vi.mock('@inertiajs/react', () => ({
     Head: () => null,
-    usePage: () => ({ props, url: '/gm/saves/1/reports' }),
-    router: { visit: vi.fn(), replace: vi.fn() },
+    usePage: () => ({
+        props,
+        url: '/gm/saves/1/reports',
+    }),
+    router: {
+        visit: vi.fn(),
+        replace: vi.fn(),
+    },
 }));
 
 describe('Reports tabs (house rule, 2026-11-21)', () => {

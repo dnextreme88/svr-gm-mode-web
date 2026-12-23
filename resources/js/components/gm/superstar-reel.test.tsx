@@ -7,9 +7,18 @@ import {
 } from '@/components/gm/superstar-reel';
 
 const pool = [
-    { id: 1, name: 'Edge' },
-    { id: 2, name: 'Kane' },
-    { id: 3, name: 'Carlito' },
+    {
+        id: 1,
+        name: 'Edge',
+    },
+    {
+        id: 2,
+        name: 'Kane',
+    },
+    {
+        id: 3,
+        name: 'Carlito',
+    },
 ];
 
 describe('SuperstarReel', () => {

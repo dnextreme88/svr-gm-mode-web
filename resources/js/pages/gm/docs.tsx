@@ -366,17 +366,50 @@ type Props = {
 };
 
 const tabs = [
-    { key: 'matches', label: 'Match types' },
-    { key: 'injuries', label: 'Fatigue & injuries' },
-    { key: 'morale', label: 'Morale' },
-    { key: 'stipulations', label: 'Stipulations' },
-    { key: 'promos', label: 'Promos' },
-    { key: 'news', label: 'News & email' },
-    { key: 'schedule', label: 'Booking and Scheduling' },
-    { key: 'attendance', label: 'Fan attendance' },
-    { key: 'rosters', label: 'Rosters & draft' },
-    { key: 'rival', label: 'Rival GM' },
-    { key: 'factions', label: 'Factions' },
+    {
+        key: 'matches',
+        label: 'Match types',
+    },
+    {
+        key: 'injuries',
+        label: 'Fatigue & injuries',
+    },
+    {
+        key: 'morale',
+        label: 'Morale',
+    },
+    {
+        key: 'stipulations',
+        label: 'Stipulations',
+    },
+    {
+        key: 'promos',
+        label: 'Promos',
+    },
+    {
+        key: 'news',
+        label: 'News & email',
+    },
+    {
+        key: 'schedule',
+        label: 'Booking and Scheduling',
+    },
+    {
+        key: 'attendance',
+        label: 'Fan attendance',
+    },
+    {
+        key: 'rosters',
+        label: 'Rosters & draft',
+    },
+    {
+        key: 'rival',
+        label: 'Rival GM',
+    },
+    {
+        key: 'factions',
+        label: 'Factions',
+    },
 ] as const;
 
 type TabKey = (typeof tabs)[number]['key'];
@@ -880,7 +913,10 @@ type InjurySortKey = 'injury' | 'duration';
 const INJURY_SORT_KEYS: readonly InjurySortKey[] = ['injury', 'duration'];
 
 /** By duration, shortest first, unless the player sorts otherwise. */
-const INJURY_DEFAULT_SORT = { key: 'duration', dir: 'asc' } as const;
+const INJURY_DEFAULT_SORT = {
+    key: 'duration',
+    dir: 'asc',
+} as const;
 
 /**
  * Sort an injury list (2026-11-20): by name, or by duration (shortest
@@ -1544,7 +1580,10 @@ type NewsSortKey = 'event' | 'priority';
 const NEWS_SORT_KEYS: readonly NewsSortKey[] = ['event', 'priority'];
 
 /** Biggest news first (house rule, 2026-11-21). */
-const NEWS_DEFAULT_SORT = { key: 'priority', dir: 'desc' } as const;
+const NEWS_DEFAULT_SORT = {
+    key: 'priority',
+    dir: 'desc',
+} as const;
 
 const NEWS_CARDS = ['all', 'brand', 'wwe', 'either'] as const;
 
@@ -1605,7 +1644,10 @@ function NewsEventsTable({
                     // Priority opens on the biggest news first.
                     setSort((s) =>
                         s?.key !== key && key === 'priority'
-                            ? { key, dir: 'desc' }
+                            ? {
+                                  key,
+                                  dir: 'desc',
+                              }
                             : nextSort(s, key),
                     )
                 }
@@ -3693,7 +3735,11 @@ export default function Docs() {
     const setTab = (next: TabKey) => setTabParam(next);
     const [direction, setDirection] = useState<'left' | 'right'>('right');
     const tabRefs = useRef(new Map<TabKey, HTMLButtonElement>());
-    const [indicator, setIndicator] = useState({ left: 0, top: 0, width: 0 });
+    const [indicator, setIndicator] = useState({
+        left: 0,
+        top: 0,
+        width: 0,
+    });
 
     // Slide the active-tab underline under the selected tab, and keep it
     // there when the tabs reflow (window resize, wrapping on phones).
@@ -3729,7 +3775,10 @@ export default function Docs() {
         }
 
         // On a phone the tabs scroll sideways: keep the chosen one in view.
-        el?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+        el?.scrollIntoView?.({
+            block: 'nearest',
+            inline: 'nearest',
+        });
     };
     // The ARIA tabs pattern: one Tab stop, the arrow keys (and Home / End)
     // move between tabs.

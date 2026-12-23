@@ -291,7 +291,10 @@ export function championsProgress(championships: ChampionshipRow[]): {
             assigned: sum.assigned + (c.holder ? needed(c) : 0),
             total: sum.total + needed(c),
         }),
-        { assigned: 0, total: 0 },
+        {
+            assigned: 0,
+            total: 0,
+        },
     );
 }
 
@@ -314,7 +317,10 @@ function TitleCard({
                 : [...current, id].slice(-needed),
         );
 
-    const target = { save: saveId, championship: championship.id };
+    const target = {
+        save: saveId,
+        championship: championship.id,
+    };
 
     const vacantButton = allowVacant && (
         <ActionButton

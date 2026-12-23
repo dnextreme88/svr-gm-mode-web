@@ -237,7 +237,10 @@ export default function Redraft() {
             block: 'center',
             behavior: prefersReducedMotion() ? 'auto' : 'smooth',
         });
-        setHighlight({ id, brand: rival });
+        setHighlight({
+            id,
+            brand: rival,
+        });
         await sleep(1200);
         setHighlight(null);
     };
@@ -278,12 +281,18 @@ export default function Redraft() {
         const row = id === null ? undefined : rows.current.get(id);
 
         if (!fast && row) {
-            row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            row.scrollIntoView({
+                block: 'center',
+                behavior: 'smooth',
+            });
             await sleep(600);
         }
 
         if (id !== null) {
-            setHighlight({ id, brand: pick.brand });
+            setHighlight({
+                id,
+                brand: pick.brand,
+            });
         }
 
         await sleep(fast ? 0 : 1000);
@@ -302,7 +311,11 @@ export default function Redraft() {
                     ...current,
                     [pick.from]: current[pick.from].filter((w) => w.id !== id),
                     [pick.brand]: [
-                        { ...moving, brand: pick.brand, locked: 'Drafted' },
+                        {
+                            ...moving,
+                            brand: pick.brand,
+                            locked: 'Drafted',
+                        },
                         ...current[pick.brand],
                     ],
                 };
@@ -335,7 +348,11 @@ export default function Redraft() {
 
         await new Promise<void>((resolve) => {
             reelDone.current = resolve;
-            setReel({ pool, result, pick });
+            setReel({
+                pool,
+                result,
+                pick,
+            });
         });
         setReel(null);
     }, []);

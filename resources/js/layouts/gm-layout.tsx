@@ -26,21 +26,37 @@ function navItems(game: GameShell): NavItem[] {
     const id = game.id;
 
     return [
-        { label: 'Schedule', href: gm.schedule.url(id), match: '/schedule' },
+        {
+            label: 'Schedule',
+            href: gm.schedule.url(id),
+            match: '/schedule',
+        },
         {
             label: 'Email',
             href: gm.email.url(id),
             match: '/email',
             badge: game.unread_emails,
         },
-        { label: 'Rosters', href: gm.rosters.index.url(id), match: '/rosters' },
-        { label: 'Reports', href: gm.reports.url(id), match: '/reports' },
+        {
+            label: 'Rosters',
+            href: gm.rosters.index.url(id),
+            match: '/rosters',
+        },
+        {
+            label: 'Reports',
+            href: gm.reports.url(id),
+            match: '/reports',
+        },
         {
             label: 'Title History',
             href: gm.titles.history.url(id),
             match: '/titles',
         },
-        { label: 'Rivalry', href: gm.rivalries.url(id), match: '/rivalries' },
+        {
+            label: 'Rivalry',
+            href: gm.rivalries.url(id),
+            match: '/rivalries',
+        },
         {
             label: 'Factions',
             href: gm.factions.index.url(id),
@@ -61,8 +77,16 @@ function navItems(game: GameShell): NavItem[] {
             href: gm.financials.url(id),
             match: '/financials',
         },
-        { label: 'News', href: gm.news.url(id), match: '/news' },
-        { label: 'Docs', href: gm.saves.docs.url(id), match: '/docs' },
+        {
+            label: 'News',
+            href: gm.news.url(id),
+            match: '/news',
+        },
+        {
+            label: 'Docs',
+            href: gm.saves.docs.url(id),
+            match: '/docs',
+        },
     ];
 }
 
@@ -423,7 +447,11 @@ function useFits() {
         };
     }, []);
 
-    return { bar, links, fits };
+    return {
+        bar,
+        links,
+        fits,
+    };
 }
 
 function Nav({ game, url }: { game: GameShell; url: string }) {

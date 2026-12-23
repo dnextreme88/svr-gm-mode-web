@@ -173,7 +173,10 @@ export default function Schedule() {
     // of yours opens Simulate to here.
     const open = (air: Air, date: string) => {
         if (air.can_simulate) {
-            setSimulate({ air, date });
+            setSimulate({
+                air,
+                date,
+            });
         }
     };
 
@@ -374,7 +377,11 @@ export default function Schedule() {
                     const aired: number[] = [];
                     let stopped: string | null = null;
                     stopRequested.current = false;
-                    setProgress({ done: 0, total, last: null });
+                    setProgress({
+                        done: 0,
+                        total,
+                        last: null,
+                    });
 
                     // One request per week, so the bar follows the real
                     // simulation; Stop takes effect between weeks.
@@ -419,7 +426,11 @@ export default function Schedule() {
 
                     router.post(
                         gm.simulate.finish.url(game.id),
-                        { week: target, weeks: aired, stopped },
+                        {
+                            week: target,
+                            weeks: aired,
+                            stopped,
+                        },
                         {
                             onFinish: () => {
                                 setProgress(null);

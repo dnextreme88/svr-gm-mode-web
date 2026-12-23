@@ -30,8 +30,16 @@ describe('useUrlParam (UI audit, 2026-11-20)', () => {
 
         expect(result.current[0]).toBeNull();
 
-        act(() => result.current[1]({ key: 'fatigue', dir: 'desc' }));
+        act(() =>
+            result.current[1]({
+                key: 'fatigue',
+                dir: 'desc',
+            }),
+        );
         expect(window.location.search).toBe('?sort=fatigue%3Adesc');
-        expect(result.current[0]).toEqual({ key: 'fatigue', dir: 'desc' });
+        expect(result.current[0]).toEqual({
+            key: 'fatigue',
+            dir: 'desc',
+        });
     });
 });

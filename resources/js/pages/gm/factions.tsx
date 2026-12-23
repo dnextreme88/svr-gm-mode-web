@@ -65,8 +65,14 @@ const STATUS_LABELS: Record<StatusFilter, string> = {
 };
 
 const SECTIONS: Array<{ type: FactionType; title: string }> = [
-    { type: 'tag_team', title: 'Tag teams' },
-    { type: 'stable', title: 'Stables' },
+    {
+        type: 'tag_team',
+        title: 'Tag teams',
+    },
+    {
+        type: 'stable',
+        title: 'Stables',
+    },
 ];
 
 /**

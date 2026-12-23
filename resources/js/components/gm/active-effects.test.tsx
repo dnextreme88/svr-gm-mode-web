@@ -63,7 +63,13 @@ describe('Active Effects (house rule)', () => {
         render(
             <ActiveEffects
                 context={empty}
-                buriedAlive={[{ id: 1, name: 'Kane', weeks_left: 2 }]}
+                buriedAlive={[
+                    {
+                        id: 1,
+                        name: 'Kane',
+                        weeks_left: 2,
+                    },
+                ]}
             />,
         );
 
@@ -110,7 +116,13 @@ describe('Active Effects (house rule)', () => {
                         cashed_in_here: false,
                     },
                 }}
-                buriedAlive={[{ id: 9, name: 'Heidenreich', weeks_left: 3 }]}
+                buriedAlive={[
+                    {
+                        id: 9,
+                        name: 'Heidenreich',
+                        weeks_left: 3,
+                    },
+                ]}
             />,
         );
 
@@ -208,7 +220,13 @@ describe('Sitting out (2026-11-20)', () => {
             <ActiveEffects
                 context={empty}
                 buriedAlive={[]}
-                sittingOut={[{ id: 7, name: 'Edge', weeks_left: 2 }]}
+                sittingOut={[
+                    {
+                        id: 7,
+                        name: 'Edge',
+                        weeks_left: 2,
+                    },
+                ]}
             />,
         );
 

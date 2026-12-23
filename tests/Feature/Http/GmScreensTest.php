@@ -5,6 +5,7 @@ use App\Enums\SaveStage;
 use App\Models\MatchSlot;
 use App\Models\Save;
 use App\Models\SaveWrestler;
+use App\Services\Ppv\PpvCardService;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\Card;
 use Tests\Support\GameBuilder;
@@ -61,8 +62,28 @@ it('discards unsaved careers, but not saved ones, when a new game starts', funct
         ->and(SaveWrestler::where('save_id', $abandoned->id)->count())->toBe(0);
 });
 
-it('sends the home page to the save list', function () {
-    $this->get('/')->assertRedirect('/gm');
+it('serves the landing page at the home page, with the game at /gm', function () {
+    $this->get('/')->assertOk()->assertInertia(fn ($page) => $page
+        ->component('landing')
+        ->where('stats.roster_cap', config('gm.roster_cap'))
+        ->where('stats.weeks', config('gm.calendar.weeks_per_season'))
+        ->where('stats.redraft_picks', config('gm.ppv.redraft_picks_per_brand'))
+        ->where('stats.buried_alive_weeks', config('gm.buried_alive.sit_out_weeks'))
+        ->where('stats.trade_max', config('gm.trades.max_per_side'))
+        ->where('stats.wrestlemania_matches', PpvCardService::WM_MATCHES)
+        ->has('stats.match_types')
+        ->has('fatigue_config.bar_size'));
+
+    $this->get('/gm')->assertOk();
+});
+
+it('serves the features and pricing pages with the server\'s numbers', function () {
+    foreach (['features', 'pricing'] as $page) {
+        $this->get(route($page))->assertOk()->assertInertia(fn ($inertia) => $inertia
+            ->component($page)
+            ->where('stats.roster_cap', config('gm.roster_cap'))
+            ->has('stats.match_types'));
+    }
 });
 
 it('makes AI draft picks one at a time through the step endpoint', function () {

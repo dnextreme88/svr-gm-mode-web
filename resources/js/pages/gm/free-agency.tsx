@@ -58,7 +58,10 @@ export default function FreeAgency() {
     );
     const sign = (id: number, length: number) =>
         router.post(
-            gm.freeAgency.sign.url({ save: game.id, saveWrestler: id }),
+            gm.freeAgency.sign.url({
+                save: game.id,
+                saveWrestler: id,
+            }),
             { length_weeks: length },
             { preserveScroll: true, ...track(`sign:${id}`) },
         );

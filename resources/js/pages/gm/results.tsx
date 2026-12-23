@@ -94,10 +94,22 @@ const PROMO_STATUS: Record<
     NonNullable<ResultPromo['status']>,
     { label: string; className: string }
 > = {
-    succeeded: { label: 'Succeeded', className: 'text-zone-safe' },
-    failed: { label: 'Failed', className: 'text-zone-serious' },
-    fizzled: { label: 'Fizzled', className: 'text-zone-serious' },
-    backfired: { label: 'Backfired', className: 'text-zone-serious' },
+    succeeded: {
+        label: 'Succeeded',
+        className: 'text-zone-safe',
+    },
+    failed: {
+        label: 'Failed',
+        className: 'text-zone-serious',
+    },
+    fizzled: {
+        label: 'Fizzled',
+        className: 'text-zone-serious',
+    },
+    backfired: {
+        label: 'Backfired',
+        className: 'text-zone-serious',
+    },
 };
 
 /**
@@ -118,15 +130,24 @@ function rowsFor(show: ShowResult): Row[] {
                 break;
             }
 
-            rows.push({ kind: 'promo', promo: promos.splice(index, 1)[0] });
+            rows.push({
+                kind: 'promo',
+                promo: promos.splice(index, 1)[0],
+            });
         }
 
-        rows.push({ kind: 'match', outcome });
+        rows.push({
+            kind: 'match',
+            outcome,
+        });
     }
 
     return [
         ...rows,
-        ...promos.map((promo) => ({ kind: 'promo' as const, promo })),
+        ...promos.map((promo) => ({
+            kind: 'promo' as const,
+            promo,
+        })),
     ];
 }
 
@@ -330,7 +351,10 @@ export default function Results() {
 
     const showNight = (next: Night) => {
         const items = reel
-            .map((item, index) => ({ item, index }))
+            .map((item, index) => ({
+                item,
+                index,
+            }))
             .filter(({ item }) => nightOf(item.show) === next);
         const first =
             items.find(({ item }) => !isWaiting(item.outcome)) ?? items[0];
@@ -467,7 +491,10 @@ export default function Results() {
     // House rule: the briefcase holder joins the world title match up next.
     const cashIn = (match: PendingMatch) =>
         post(
-            gm.results.cashIn.url({ save: game.id, week: week_number }),
+            gm.results.cashIn.url({
+                save: game.id,
+                week: week_number,
+            }),
             { slot_id: match.id },
             'cash-in',
         );
@@ -509,9 +536,15 @@ export default function Results() {
     };
 
     const answerCashIn = (yes: boolean) =>
-        post(gm.results.cashInOffer.url({ save: game.id, week: week_number }), {
-            cash_in: yes ? 1 : 0,
-        });
+        post(
+            gm.results.cashInOffer.url({
+                save: game.id,
+                week: week_number,
+            }),
+            {
+                cash_in: yes ? 1 : 0,
+            },
+        );
 
     const decide = (
         match: PendingMatch,
@@ -520,7 +553,10 @@ export default function Results() {
     ) => {
         setDecided(match.id);
         post(
-            gm.results.decide.url({ save: game.id, week: week_number }),
+            gm.results.decide.url({
+                save: game.id,
+                week: week_number,
+            }),
             {
                 slot_id: match.id,
                 winner_side: side,

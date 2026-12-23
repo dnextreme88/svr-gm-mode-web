@@ -42,3 +42,4 @@ Dated implementation and upgrade plans for this site. Each plan is a Markdown fi
 | **2026-11-21** | [Winning Odds, Rival Trade Offers, Guided Tour, Records Book & Draft Balance](20261121-winning-odds-trade-offers-tour-records.md) |
 | **2026-11-21** | [Winning Odds: Weight Class Rule, Manager & Faction Bonuses](20261121-winning-odds-weight-and-manager.md) |
 | **2026-11-21** | [News Tiers, Re-draft Picks Headline & Season Welcome](20261121-news-tiers-and-welcome.md) |
+| **2026-11-25** | [Landing Page & Its Design System](20261125-landing-page-design-system.md) |

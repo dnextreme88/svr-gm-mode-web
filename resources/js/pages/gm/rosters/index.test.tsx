@@ -18,7 +18,10 @@ const wrestler = {
     losses: 1,
     win_streak: 2,
     loss_streak: 0,
-    contract: { weeks_remaining: 12, weekly_cost: 8000 },
+    contract: {
+        weeks_remaining: 12,
+        weekly_cost: 8000,
+    },
     popularity: null,
     specialties: ['ladder'],
 };
@@ -39,7 +42,11 @@ const props = {
     brand: 'raw',
     pending: 0,
     wrestlers: [
-        { ...wrestler, mitb_winner: true, rumble_winner: true },
+        {
+            ...wrestler,
+            mitb_winner: true,
+            rumble_winner: true,
+        },
         {
             ...wrestler,
             id: 2,
@@ -50,7 +57,10 @@ const props = {
             morale: 'happy',
             wins: 5,
             losses: 0,
-            contract: { weeks_remaining: 3, weekly_cost: 9000 },
+            contract: {
+                weeks_remaining: 3,
+                weekly_cost: 9000,
+            },
             specialties: [],
         },
         {
@@ -63,7 +73,10 @@ const props = {
             morale: 'upset',
             wins: 0,
             losses: 4,
-            contract: { weeks_remaining: 30, weekly_cost: 7000 },
+            contract: {
+                weeks_remaining: 30,
+                weekly_cost: 7000,
+            },
             specialties: [],
         },
     ],

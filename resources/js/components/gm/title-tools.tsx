@@ -67,7 +67,10 @@ export function TitleCycler({
     const current =
         own ??
         (draft.titleChampionshipId !== null && bookedTitleName
-            ? { id: draft.titleChampionshipId, name: bookedTitleName }
+            ? {
+                  id: draft.titleChampionshipId,
+                  name: bookedTitleName,
+              }
             : undefined);
     // The rival's title on its slot of an interbrand card.
     const rivals = !own && current !== undefined && rivalBrand !== null;

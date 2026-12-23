@@ -24,7 +24,11 @@ const pick = (
 });
 
 const props = {
-    game: { id: 3, player_brand: 'raw', budget: 9_500_000 },
+    game: {
+        id: 3,
+        player_brand: 'raw',
+        budget: 9_500_000,
+    },
     pool: [],
     picks: [
         pick(1, 'raw', 'John Cena', 'superstar', 'heavyweight'),
@@ -35,7 +39,10 @@ const props = {
     ],
     next_brand: 'raw',
     max_picks: 30,
-    picks_made: { raw: 3, smackdown: 2 },
+    picks_made: {
+        raw: 3,
+        smackdown: 2,
+    },
     draft_order: ['raw', 'smackdown'],
     contract_length: 52,
     player_done: false,
@@ -108,7 +115,11 @@ describe('Stop drafting (house rule, 2026-11-07)', () => {
 describe('End of the draft', () => {
     it('says the draft picks are finished, then opens the champions', () => {
         vi.useFakeTimers();
-        page.props = { ...props, player_done: true, concluded: true };
+        page.props = {
+            ...props,
+            player_done: true,
+            concluded: true,
+        };
         render(<Draft />);
 
         expect(screen.getByTestId('draft-concluded')).toHaveTextContent(
@@ -134,7 +145,10 @@ describe('brand cards (house rule, 2026-11-12)', () => {
     it('shows one card per brand, Raw first, with picks, budget and the turn line', () => {
         page.props = {
             ...props,
-            budgets: { raw: 9_500_000, smackdown: 11_250_000 },
+            budgets: {
+                raw: 9_500_000,
+                smackdown: 11_250_000,
+            },
         };
         render(<Draft />);
 
@@ -236,7 +250,10 @@ describe('Contract length (house rule, 2026-11-15)', () => {
         );
         expect(post).toHaveBeenCalledWith(
             expect.stringContaining('/draft/pick'),
-            { save_wrestler_id: 77, length: 24 },
+            {
+                save_wrestler_id: 77,
+                length: 24,
+            },
             expect.anything(),
         );
     });

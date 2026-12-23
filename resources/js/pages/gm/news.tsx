@@ -17,7 +17,10 @@ type Props = GamePageProps & {
 
 export default function News() {
     const { game, pages, continue_to, wrap_up } = usePage<Props>().props;
-    const next = continue_to ?? { name: 'Inbox', url: gm.email.url(game.id) };
+    const next = continue_to ?? {
+        name: 'Inbox',
+        url: gm.email.url(game.id),
+    };
 
     return (
         <>

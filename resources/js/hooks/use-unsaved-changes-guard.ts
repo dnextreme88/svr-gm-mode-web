@@ -69,7 +69,11 @@ export function useUnsavedChangesGuard(active: boolean) {
 
     const stay = useCallback(() => setPending(null), []);
 
-    return { pending, proceed, stay };
+    return {
+        pending,
+        proceed,
+        stay,
+    };
 }
 
 /**

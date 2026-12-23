@@ -21,8 +21,14 @@ const night = (overrides: Partial<AttendancePoint>): AttendancePoint => ({
 });
 
 const points: AttendancePoint[] = [
-    night({ week: 1, crowd: 8000 }),
-    night({ week: 2, crowd: 10000 }),
+    night({
+        week: 1,
+        crowd: 8000,
+    }),
+    night({
+        week: 2,
+        crowd: 10000,
+    }),
     night({
         week: 1,
         name: 'Friday Night Smackdown',
@@ -56,14 +62,26 @@ describe('AttendanceChart', () => {
             <AttendanceChart
                 points={points}
                 sharedPpvs={[
-                    { key: 'summerslam', name: 'SummerSlam', week: 21 },
+                    {
+                        key: 'summerslam',
+                        name: 'SummerSlam',
+                        week: 21,
+                    },
                     {
                         key: 'survivor_series',
                         name: 'Survivor Series',
                         week: 35,
                     },
-                    { key: 'royal_rumble', name: 'Royal Rumble', week: 44 },
-                    { key: 'wrestlemania', name: 'WrestleMania', week: 52 },
+                    {
+                        key: 'royal_rumble',
+                        name: 'Royal Rumble',
+                        week: 44,
+                    },
+                    {
+                        key: 'wrestlemania',
+                        name: 'WrestleMania',
+                        week: 52,
+                    },
                 ]}
             />,
         );
@@ -116,7 +134,10 @@ describe('AttendanceChart', () => {
                 brands: ['raw', 'smackdown'],
                 crowd: 30000,
             }),
-            night({ week: 4, crowd: 9500 }),
+            night({
+                week: 4,
+                crowd: 9500,
+            }),
         ];
 
         // Backlash (Raw, week 4) comes before Raw's week 4 show, and the
@@ -214,7 +235,11 @@ describe('AttendanceChart', () => {
             <AttendanceChart
                 points={[
                     ...points,
-                    night({ season: 2, week: 1, crowd: 14000 }),
+                    night({
+                        season: 2,
+                        week: 1,
+                        crowd: 14000,
+                    }),
                 ]}
             />,
         );

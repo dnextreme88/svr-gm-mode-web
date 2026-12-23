@@ -29,17 +29,43 @@ const complaint = {
 };
 
 const baseProps = {
-    game: { id: 1, player_brand: 'raw', unread_emails: 1 },
+    game: {
+        id: 1,
+        player_brand: 'raw',
+        unread_emails: 1,
+    },
     emails: [trade, complaint],
-    selected: { ...trade, sender_wrestler_id: null, body, payload: {} },
+    selected: {
+        ...trade,
+        sender_wrestler_id: null,
+        body,
+        payload: {},
+    },
     categories: [
-        { template: 'trade', total: 1, unread: 0 },
-        { template: 'morale_complaint', total: 3, unread: 1 },
+        {
+            template: 'trade',
+            total: 1,
+            unread: 0,
+        },
+        {
+            template: 'morale_complaint',
+            total: 3,
+            unread: 1,
+        },
     ],
-    filters: { category: null, view: 'all' },
+    filters: {
+        category: null,
+        view: 'all',
+    },
     wrestlers: [
-        { name: 'Kane', brand: 'raw' },
-        { name: 'Batista', brand: 'smackdown' },
+        {
+            name: 'Kane',
+            brand: 'raw',
+        },
+        {
+            name: 'Batista',
+            brand: 'smackdown',
+        },
     ],
 };
 
@@ -59,7 +85,10 @@ vi.mock('@inertiajs/react', () => ({
         <a href={href}>{children}</a>
     ),
     router,
-    usePage: () => ({ props, url }),
+    usePage: () => ({
+        props,
+        url,
+    }),
 }));
 
 beforeEach(() => {
@@ -142,7 +171,10 @@ describe('Inbox', () => {
             ...baseProps,
             emails: [complaint],
             selected: null,
-            filters: { category: 'morale_complaint', view: 'all' },
+            filters: {
+                category: 'morale_complaint',
+                view: 'all',
+            },
         };
         render(<Inbox />);
 
@@ -167,7 +199,10 @@ describe('Inbox', () => {
             ...baseProps,
             emails: [],
             selected: null,
-            filters: { category: 'trade', view: 'unread' },
+            filters: {
+                category: 'trade',
+                view: 'unread',
+            },
         };
         render(<Inbox />);
 
@@ -207,7 +242,11 @@ describe('Inbox at the end of an aired week (house rule, 2026-11-17)', () => {
     it('pops the week’s new emails in and offers Return to schedule', () => {
         props = {
             ...baseProps,
-            filters: { category: null, view: 'all', wrap: true },
+            filters: {
+                category: null,
+                view: 'all',
+                wrap: true,
+            },
             new_week: 3,
         };
 
@@ -229,7 +268,11 @@ describe('Inbox at the end of an aired week (house rule, 2026-11-17)', () => {
     it('keeps the wrap-up in the inbox’s links', () => {
         props = {
             ...baseProps,
-            filters: { category: null, view: 'all', wrap: true },
+            filters: {
+                category: null,
+                view: 'all',
+                wrap: true,
+            },
             new_week: 3,
         };
 

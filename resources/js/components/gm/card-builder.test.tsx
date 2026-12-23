@@ -193,7 +193,10 @@ function wrestler(
 }
 
 const roster = [
-    wrestler(10, 'Edge', { fatigue: 60, specialties: ['tlc', 'ladder'] }),
+    wrestler(10, 'Edge', {
+        fatigue: 60,
+        specialties: ['tlc', 'ladder'],
+    }),
     wrestler(11, 'Kane'),
     wrestler(12, 'Lita', {
         roster_type: 'diva',
@@ -202,7 +205,11 @@ const roster = [
     wrestler(13, 'Ric Flair', {
         bookable: false,
         blocked_reason: 'Seriously injured',
-        injury: { label: 'Torn ACL', severity: 'serious', weeks_left: 30 },
+        injury: {
+            label: 'Torn ACL',
+            severity: 'serious',
+            weeks_left: 30,
+        },
     }),
     wrestler(14, 'Trish Stratus', {
         roster_type: 'diva',
@@ -326,7 +333,13 @@ function setup(
         );
     };
 
-    return { onSave, onClear, user, pickType, pickWrestler };
+    return {
+        onSave,
+        onClear,
+        user,
+        pickType,
+        pickWrestler,
+    };
 }
 
 /** A picker button reads its label, then its value (UI audit, 2026-11-20). */
@@ -760,7 +773,13 @@ describe('CardBuilder', () => {
                 fatigueConfig={config}
                 onSave={vi.fn()}
                 onClear={vi.fn()}
-                promoFatigue={[{ wrestlerId: 11, beforePosition: 2, bars: 2 }]}
+                promoFatigue={[
+                    {
+                        wrestlerId: 11,
+                        beforePosition: 2,
+                        bars: 2,
+                    },
+                ]}
             />,
         );
         const label = 'Match type for match 2';
@@ -858,7 +877,10 @@ describe('CardBuilder', () => {
 
         expect(onSave).toHaveBeenCalledWith(
             1,
-            expect.objectContaining({ sides: [[10], [11]], referee_id: 14 }),
+            expect.objectContaining({
+                sides: [[10], [11]],
+                referee_id: 14,
+            }),
         );
     });
 
@@ -910,7 +932,11 @@ describe('CardBuilder', () => {
 
     it('tracks booked matches on a progress bar', () => {
         setup([
-            { ...emptySlot(1), match_type_id: 1, sides: [[10], [11]] },
+            {
+                ...emptySlot(1),
+                match_type_id: 1,
+                sides: [[10], [11]],
+            },
             emptySlot(2),
         ]);
 
@@ -1218,14 +1244,23 @@ describe('WrestleMania interbrand series (house rule, 2026-11-15)', () => {
         render(
             <UnsavedChangesProvider>
                 <CardBuilder
-                    show={{ ...show, brand: null, show_type: 'ppv' }}
+                    show={{
+                        ...show,
+                        brand: null,
+                        show_type: 'ppv',
+                    }}
                     slots={[slot]}
                     matchTypes={matchTypes}
                     roster={roster}
                     fatigueConfig={config}
                     onSave={vi.fn()}
                     onClear={vi.fn()}
-                    series={{ 5: { sides: [0], eligible: [10] } }}
+                    series={{
+                        5: {
+                            sides: [0],
+                            eligible: [10],
+                        },
+                    }}
                     onSaveSeries={onSaveSeries}
                 />
             </UnsavedChangesProvider>,

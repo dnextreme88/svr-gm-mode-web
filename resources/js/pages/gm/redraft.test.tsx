@@ -55,7 +55,10 @@ const baseProps = {
         immunity_needed: 1,
         manual_needed: 1,
         handpick_wrestler_ids: [] as number[],
-        crowds: { raw: 410_000, smackdown: 380_000 },
+        crowds: {
+            raw: 410_000,
+            smackdown: 380_000,
+        },
     },
     rosters: {
         raw: [
@@ -242,8 +245,14 @@ describe('WrestleMania Re-Draft', () => {
             },
         ];
         requestJson
-            .mockResolvedValueOnce({ pick: picks[0], done: false })
-            .mockResolvedValueOnce({ pick: picks[1], done: true });
+            .mockResolvedValueOnce({
+                pick: picks[0],
+                done: false,
+            })
+            .mockResolvedValueOnce({
+                pick: picks[1],
+                done: true,
+            });
         const user = userEvent.setup();
         render(<Redraft />);
 
@@ -311,11 +320,18 @@ describe('WrestleMania Re-Draft', () => {
         };
         let release: () => void = () => {};
         requestJson
-            .mockResolvedValueOnce({ pick: manual, done: false })
+            .mockResolvedValueOnce({
+                pick: manual,
+                done: false,
+            })
             .mockImplementationOnce(
                 () =>
                     new Promise((resolve) => {
-                        release = () => resolve({ pick: random, done: true });
+                        release = () =>
+                            resolve({
+                                pick: random,
+                                done: true,
+                            });
                     }),
             );
         const user = userEvent.setup();

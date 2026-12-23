@@ -17,7 +17,10 @@ describe('groupSide', () => {
         );
 
         expect(items).toEqual([
-            { kind: 'member', member: 'Kane' },
+            {
+                kind: 'member',
+                member: 'Kane',
+            },
             {
                 kind: 'faction',
                 name: 'Team Xtreme',
@@ -28,7 +31,10 @@ describe('groupSide', () => {
 
     it('leaves a side alone when the faction is not all on it', () => {
         expect(groupSide(['Matt Hardy'], (n) => n, [teamXtreme])).toEqual([
-            { kind: 'member', member: 'Matt Hardy' },
+            {
+                kind: 'member',
+                member: 'Matt Hardy',
+            },
         ]);
     });
 });

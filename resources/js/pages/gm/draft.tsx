@@ -265,12 +265,18 @@ export default function Draft() {
         const row = id === null ? undefined : rows.current.get(id);
 
         if (!fast && row) {
-            row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            row.scrollIntoView({
+                block: 'center',
+                behavior: 'smooth',
+            });
             await sleep(600);
         }
 
         if (id !== null) {
-            setHighlight({ id, brand: pick.brand });
+            setHighlight({
+                id,
+                brand: pick.brand,
+            });
         }
 
         await sleep(fast ? 0 : 950);
@@ -390,8 +396,14 @@ export default function Draft() {
         setBusy(true);
         router.post(
             gm.draft.pick.url(game.id),
-            { save_wrestler_id: id, length: lengthFor(id) },
-            { preserveScroll: true, onFinish: () => setBusy(false) },
+            {
+                save_wrestler_id: id,
+                length: lengthFor(id),
+            },
+            {
+                preserveScroll: true,
+                onFinish: () => setBusy(false),
+            },
         );
     };
     // A stable handler, so the pool's rows only re-render when their own

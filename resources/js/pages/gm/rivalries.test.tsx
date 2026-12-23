@@ -111,10 +111,22 @@ describe('Heat colours (house rule, 2026-11-20)', () => {
     it('is yellow to 40, orange from 50, red from 80', () => {
         props.heat_colors = [50, 80];
         props.rivalries = [
-            row({ id: 1, heat: 40 }),
-            row({ id: 2, heat: 50 }),
-            row({ id: 3, heat: 70 }),
-            row({ id: 4, heat: 80 }),
+            row({
+                id: 1,
+                heat: 40,
+            }),
+            row({
+                id: 2,
+                heat: 50,
+            }),
+            row({
+                id: 3,
+                heat: 70,
+            }),
+            row({
+                id: 4,
+                heat: 80,
+            }),
         ];
         render(<Rivalries />);
 

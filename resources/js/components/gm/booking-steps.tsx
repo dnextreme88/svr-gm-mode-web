@@ -132,7 +132,10 @@ export function BookingAction({
                 aria-busy={busy !== null || undefined}
                 onClick={() =>
                     router.post(
-                        gm.card.unlock.url({ save: game.id, show: showId }),
+                        gm.card.unlock.url({
+                            save: game.id,
+                            show: showId,
+                        }),
                         {},
                         track('unlock'),
                     )
@@ -190,7 +193,10 @@ export function BookingAction({
                 onCancel={() => setConfirming(false)}
                 onConfirm={() =>
                     router.post(
-                        gm.card.confirm.url({ save: game.id, show: showId }),
+                        gm.card.confirm.url({
+                            save: game.id,
+                            show: showId,
+                        }),
                         {},
                         {
                             ...track('confirm'),

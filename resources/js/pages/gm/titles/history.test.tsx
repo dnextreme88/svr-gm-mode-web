@@ -70,7 +70,10 @@ const reign = {
 };
 
 const props = {
-    game: { id: 1, player_brand: 'raw' },
+    game: {
+        id: 1,
+        player_brand: 'raw',
+    },
     titles: [
         {
             id: 1,
@@ -99,8 +102,14 @@ const props = {
             ],
         },
     ],
-    hall: { raw: [], smackdown: [] },
-    records: { overall: {}, per_title: {} },
+    hall: {
+        raw: [],
+        smackdown: [],
+    },
+    records: {
+        overall: {},
+        per_title: {},
+    },
     briefcases: [],
 };
 
@@ -118,7 +127,10 @@ vi.mock('@inertiajs/react', () => ({
         visit: (url: string) => visit(url),
         replace: (options: unknown) => replace(options),
     },
-    usePage: () => ({ props, url: '/gm/saves/1/titles' }),
+    usePage: () => ({
+        props,
+        url: '/gm/saves/1/titles',
+    }),
 }));
 
 describe('Title History lineage', () => {
@@ -236,9 +248,18 @@ describe('Title History stats (house rule, 2026-11-21)', () => {
                 title_matches: 5,
                 ppv_title_matches: 2,
                 vacated: 3,
-                vacated_reasons: { injured: 2, released: 1 },
-                most_type: { types: ['Hardcore — Single'], value: 3 },
-                least_type: { types: ['Ladder — Single'], value: 1 },
+                vacated_reasons: {
+                    injured: 2,
+                    released: 1,
+                },
+                most_type: {
+                    types: ['Hardcore — Single'],
+                    value: 3,
+                },
+                least_type: {
+                    types: ['Ladder — Single'],
+                    value: 1,
+                },
                 champions: 4,
                 teams: null,
                 defenses: 7,
@@ -285,7 +306,11 @@ describe('Title History stats (house rule, 2026-11-21)', () => {
                             won_ppv: null,
                         },
                     ],
-                    attained: { season: 1, season_week: 10, ppv: null },
+                    attained: {
+                        season: 1,
+                        season_week: 10,
+                        ppv: null,
+                    },
                 },
             ],
         },

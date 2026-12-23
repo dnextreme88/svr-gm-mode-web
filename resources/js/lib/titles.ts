@@ -273,7 +273,10 @@ export function stipulationOptions(
         );
 
         if (eligible) {
-            options.push({ value: 'last_chance', label: 'Last Chance Match' });
+            options.push({
+                value: 'last_chance',
+                label: 'Last Chance Match',
+            });
         }
     }
 
