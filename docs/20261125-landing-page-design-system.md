@@ -9,7 +9,7 @@
 ## Decisions
 
 - **Hybrid look:** a neutral shell (nav, stats, plain sections, footer) that follows light or dark, and broadcast bands (hero, features, closing call to action) that always use the GM arena look.
-- **Fan project:** no brand logos, belts or PPV logos on the page, and no real superstars in the sample match. The footer says it's fan-made and not affiliated with or endorsed by WWE.
+- **Fan project:** no belts or PPV logos on the page (the Pick your brand cards are the one place with the brand logos), and no real superstars in the sample match. The footer says it's fan-made and not affiliated with or endorsed by WWE.
 - **Honest copy:** the numbers come from the server (`LandingController`: match types, PPVs and promos from the catalog; season weeks, roster cap and budget from `config/gm.php`). Deferred systems (Popularity, Match Rating, Power 25) are listed only as "coming later". The "original, and what's new" section lists what SVR 2006 GM Mode had and what this version adds, both taken from the frozen spec's house-rule markings.
 
 ## Tokens (`resources/css/landing.css`)
@@ -26,7 +26,7 @@
 
 ## Components (`resources/js/components/landing/sections.tsx`)
 
-`LandingNav`, `Hero` (with a sample main event built from the real `FatigueMeter`, `StreakMeter` and `WinningOdds`), `StatStrip`, `BrandDuel` (red vs blue, no logos), `WeekLoop` (Draft, Book, Air, News, Re-draft), `FeatureShowcase` and `FeatureCard`, `FeaturesList` (five main features from each version, linking to `/features`), `PricingSummary` (linking to `/pricing`), `CtaBand`, `LandingFooter`, and `ChyronTag` (the in-game chyron, used inside cards only). Buttons are `.gm-btn` and `.gm-btn-ghost`, so slants and focus rings match the game.
+`LandingNav`, `Hero` (with a sample main event built from the real `FatigueMeter`, `StreakMeter` and `WinningOdds`), `StatStrip`, `BrandDuel` (each brand's logo on its card), `WeekLoop` (Draft through the WrestleMania season draft), `FeatureShowcase` and `FeatureCard`, `FeaturesList` (five main features from each version, linking to `/features`), `PricingSummary` (linking to `/pricing`), `CtaBand`, `LandingFooter`, `Section fill` (`screen` for the hero, the GM Playbook and the feature showcase, `half` for the rest: at least that much of the screen tall, rising and fading in the first time it scrolls into view; reduced motion skips it), `CountUp` (the By the Numbers stats count up from 0 when they come into view), and `ChyronTag` (the in-game chyron, used inside cards only). Buttons are `.gm-btn` and `.gm-btn-ghost`, so slants and focus rings match the game.
 
 House rules that carry over: no eyebrow headings, "superstars" never "wrestlers", `pluralize` for counts, no information only on hover, 44px touch targets.
 

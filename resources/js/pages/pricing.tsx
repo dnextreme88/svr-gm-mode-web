@@ -88,15 +88,17 @@ function Plan({
             <p className="mt-2 font-condensed text-3xl font-bold">{price}</p>
             <p className="mt-2 text-lp-muted">{summary}</p>
             <ul className="mt-6 mb-8 space-y-3">
-                {items.map((item) => (
-                    <li key={item} className="flex gap-3">
-                        <span
-                            aria-hidden
-                            className="mt-2 size-2 shrink-0 bg-raw"
-                        />
-                        <span>{item}</span>
-                    </li>
-                ))}
+                {[...items]
+                    .sort((a, b) => a.localeCompare(b))
+                    .map((item) => (
+                        <li key={item} className="flex gap-3">
+                            <span
+                                aria-hidden
+                                className="mt-2 size-2 shrink-0 bg-raw"
+                            />
+                            <span>{item}</span>
+                        </li>
+                    ))}
             </ul>
             <div className="mt-auto">{action}</div>
         </article>

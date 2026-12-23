@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\EmailTemplate;
+use App\Enums\NewsEventType;
 use App\Models\MatchType;
 use App\Models\PpvEvent;
 use App\Models\PromoType;
+use App\Models\Wrestler;
 use App\Services\Ppv\PpvCardService;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -40,7 +43,7 @@ class LandingController extends Controller
     }
 
     /**
-     * @return array{match_types: int, ppvs: int, promos: int, weeks: int, roster_cap: int, budget: int, redraft_picks: int, buried_alive_weeks: int, trade_max: int, shared_ppv_matches: int, wrestlemania_matches: int, rematch_weeks: int}
+     * @return array{match_types: int, ppvs: int, promos: int, weeks: int, roster_cap: int, budget: int, redraft_picks: int, buried_alive_weeks: int, trade_max: int, shared_ppv_matches: int, wrestlemania_matches: int, rematch_weeks: int, superstars: int, news_kinds: int, email_kinds: int}
      */
     private function stats(): array
     {
@@ -57,6 +60,9 @@ class LandingController extends Controller
             'shared_ppv_matches' => PpvCardService::SHARED_PPV_MATCHES,
             'wrestlemania_matches' => PpvCardService::WM_MATCHES,
             'rematch_weeks' => (int) config('gm.titles.rematch_clause_weeks'),
+            'superstars' => Wrestler::count(),
+            'news_kinds' => count(NewsEventType::cases()),
+            'email_kinds' => count(EmailTemplate::cases()),
         ];
     }
 }

@@ -289,12 +289,8 @@ export default function Saves({
 
             <div className="mb-10 animate-gm-rise text-center">
                 <h1 className="gm-heading text-6xl font-bold md:text-8xl">
-                    General Manager
+                    General Manager Mode
                 </h1>
-                <p className="mt-3 text-ink-dim">
-                    Smackdown vs Raw 2006 GM Mode: draft a roster, book the
-                    shows, protect the gold. One season ends at WrestleMania.
-                </p>
             </div>
 
             {loading && (

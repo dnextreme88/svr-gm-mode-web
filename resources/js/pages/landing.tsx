@@ -23,12 +23,12 @@ export default function Landing({
     return (
         <MarketingShell title="Run the brand. Win the war." current="landing">
             <Hero fatigue={fatigue_config} />
-            <StatStrip stats={stats} />
             <BrandDuel />
+            <PricingSummary />
+            <StatStrip stats={stats} />
+            <FeaturesList stats={stats} />
             <WeekLoop />
             <FeatureShowcase stats={stats} fatigue={fatigue_config} />
-            <FeaturesList stats={stats} />
-            <PricingSummary />
             <CtaBand stats={stats} />
         </MarketingShell>
     );

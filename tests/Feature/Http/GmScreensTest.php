@@ -1,10 +1,13 @@
 <?php
 
 use App\Enums\Brand;
+use App\Enums\EmailTemplate;
+use App\Enums\NewsEventType;
 use App\Enums\SaveStage;
 use App\Models\MatchSlot;
 use App\Models\Save;
 use App\Models\SaveWrestler;
+use App\Models\Wrestler;
 use App\Services\Ppv\PpvCardService;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\Support\Card;
@@ -72,6 +75,9 @@ it('serves the landing page at the home page, with the game at /gm', function ()
         ->where('stats.trade_max', config('gm.trades.max_per_side'))
         ->where('stats.wrestlemania_matches', PpvCardService::WM_MATCHES)
         ->where('stats.rematch_weeks', config('gm.titles.rematch_clause_weeks'))
+        ->where('stats.superstars', Wrestler::count())
+        ->where('stats.news_kinds', count(NewsEventType::cases()))
+        ->where('stats.email_kinds', count(EmailTemplate::cases()))
         ->has('stats.match_types')
         ->has('fatigue_config.bar_size'));
 
