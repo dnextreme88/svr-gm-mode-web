@@ -20,7 +20,7 @@ use Inertia\Response;
 
 /**
  * Royal Rumble entrants, the Survivor Series team, and the post-WrestleMania
- * re-draft (§10, §13, §23).
+ * WrestleMania season draft (§10, §13, §23).
  */
 class PpvController extends Controller
 {

@@ -2033,9 +2033,10 @@ function NewsAndEmail({
                             the PPV itself (“Backlash is 1 week away”). Then a
                             Slander or Interference result. Then other
                             cross-brand news (trades, defections, the
-                            re-draft…). The week’s biggest crowd (see Fan
-                            attendance) is the last resort, when there’s nothing
-                            else. Last, tickets on sale for whatever airs next.
+                            WrestleMania season draft…). The week’s biggest
+                            crowd (see Fan attendance) is the last resort, when
+                            there’s nothing else. Last, tickets on sale for
+                            whatever airs next.
                         </li>
                         <li>
                             {news.stories_per_brand} stories per brand under the
@@ -3116,8 +3117,8 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         <li data-testid="wrestlemania-week">
                             WrestleMania week has no weekly shows. WrestleMania
                             ends the season: after its main event come the
-                            re-draft, then the News, then the Schedule welcomes
-                            you to the new season.
+                            WrestleMania season draft, then the News, then the
+                            Schedule welcomes you to the new season.
                         </li>
                         <li>Both buttons ask you to confirm first.</li>
                     </ul>
@@ -3185,15 +3186,15 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                 </ul>
             </Panel>
 
-            <Panel title="WrestleMania re-draft">
+            <Panel title="WrestleMania season draft">
                 <ul
                     data-testid="redraft-rules"
                     className="list-disc space-y-2 pl-4 text-sm text-ink"
                 >
                     <li>
-                        Right after WrestleMania’s main event the re-draft page
-                        opens (WrestleMania week has no weekly shows). Each
-                        brand drafts{' '}
+                        Right after WrestleMania’s main event the WrestleMania
+                        season draft page opens (WrestleMania week has no weekly
+                        shows). Each brand drafts{' '}
                         {pluralize(calendar.redraft_picks, 'superstar')} from
                         the other, one pick at a time, taking turns. Every pick
                         is a swap, so the roster cap doesn’t apply.
@@ -3202,9 +3203,9 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         Each random pick spins a reel through the superstars the
                         picking brand could take, stops on the one drawn, then
                         moves them across. Skip animation skips it. A
-                        superstar’s profile lists every re-draft that moved
-                        them: from, to, the season and that brand’s pick
-                        (“3/10”).
+                        superstar’s profile lists every WrestleMania season
+                        draft that moved them: from, to, the season and that
+                        brand’s pick (“3/10”).
                     </li>
                     <li>
                         Picks are random from the other brand’s non-champions.
@@ -3239,9 +3240,10 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         or took, then the list highlights them. Each brand’s
                         card at the top of the page names who it protected and
                         who it took. Continue opens WrestleMania week’s news:
-                        the re-draft is the WWE headline, and each brand’s card
-                        leads with its last WrestleMania match. The News’s
-                        Continue opens the Schedule and the new season.
+                        the WrestleMania season draft is the WWE headline, and
+                        each brand’s card leads with its last WrestleMania
+                        match. The News’s Continue opens the Schedule and the
+                        new season.
                     </li>
                 </ul>
             </Panel>

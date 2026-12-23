@@ -102,7 +102,7 @@ vi.mock('@inertiajs/react', () => ({
 const rulesKey = () =>
     `gm.redraft-rules.${baseProps.game.id}.${baseProps.series.career}.${baseProps.series.season}`;
 
-describe('WrestleMania Re-Draft', () => {
+describe('WrestleMania Season Draft', () => {
     beforeEach(() => {
         props = baseProps;
         post.mockReset();
@@ -355,7 +355,7 @@ describe('WrestleMania Re-Draft', () => {
 
         release();
         const reel = await screen.findByRole('dialog', {
-            name: 'Re-draft pick 2',
+            name: 'WrestleMania season draft pick 2',
         });
         await waitFor(() =>
             expect(reel).toHaveTextContent('Smackdown drafts Edge!'),

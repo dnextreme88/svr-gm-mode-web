@@ -344,7 +344,7 @@ class DocsController extends Controller
         $slotFirst = (int) $emails['slot_tip_offset'];
 
         $rows = [
-            ['Welcome', $jrTazz, 'At the start of every season: after the titles are awarded in season 1, and after the re-draft later on.', ['welcome.first' => 'First season', 'welcome.next' => 'Later seasons']],
+            ['Welcome', $jrTazz, 'At the start of every season: after the titles are awarded in season 1, and after the WrestleMania season draft later on.', ['welcome.first' => 'First season', 'welcome.next' => 'Later seasons']],
             ['Superstar specialties', $jrTazz, "Every {$emails['specialty_tip_every_weeks']} weeks (season weeks 1 and 27). Explains specialties and sometimes names one of your specialists.", ['specialty_tip' => 'The tip', 'specialty_tip.mention' => 'Naming one of your specialists (sometimes added)']],
             ['Varied matches', $jrTazz, "Every {$emails['variety_tip_weeks']} weeks: why the fans want a different kind of match in each slot from one week to the next. When this week's card repeated last week's, it says how many slots did.", ['booking.variety' => 'The tip', 'booking.variety.repeats' => 'This week had repeats (added)']],
             ['Match 1 and the Main Event', $jrTazz, "Every {$slotWeeks} weeks from season week {$slotFirst}: why the opener and the main event draw the crowd, and what to put there.", ['booking.slots' => 'The tip']],
@@ -371,7 +371,7 @@ class DocsController extends Controller
             ]],
             ['Rival Slander', $jrTazz, 'After the rival GM’s Slander promo airs against your show: a warning if it landed, relief if it fell flat.', ['rival_slander.success' => 'It landed', 'rival_slander.failure' => 'It fell flat']],
             ['PPV reminder', $vince, "{$emails['ppv_reminder_weeks_before']} weeks before SummerSlam and the Royal Rumble, {$emails['ppv_reminder_weeks_overrides']['survivor_series']} weeks before Survivor Series and {$emails['ppv_reminder_weeks_overrides']['wrestlemania']} weeks before WrestleMania, at the end of the week before their Qualifying Matches begin.", ['ppv_reminder.summerslam' => 'SummerSlam', 'ppv_reminder.survivor_series' => 'Survivor Series', 'ppv_reminder.royal_rumble' => 'Royal Rumble', 'ppv_reminder.wrestlemania' => 'WrestleMania']],
-            ['Re-draft reminder', $vince, 'Right after WrestleMania, explaining the re-draft rules.', ['draft_reminder' => 'The rules']],
+            ['WrestleMania season draft reminder', $vince, 'Right after WrestleMania, explaining the WrestleMania season draft rules.', ['draft_reminder' => 'The rules']],
             ['Injury report', $trainer, 'Every injury or escalation: who, what, how serious and how many weeks out.', ['injury.fresh' => 'A new injury', 'injury.escalated' => 'A minor injury got worse', 'injury.serious' => 'Then, if serious', 'injury.minor' => 'Then, if minor']],
             ['Cleared to return', $trainer, 'The week a serious injury heals: the superstar can be booked again from next week.', ['injury.cleared' => 'The news']],
             ['Morale complaint', $superstar, 'When one of their complaints reaches Unsatisfied or Upset (losing streak, contract demand, no title match, not being used).', ['morale.losing_streak' => 'Losing streak', 'morale.contract_extension' => 'Contract demand', 'morale.title_match' => 'No title match', 'morale.inactivity' => 'Not being used', 'morale.unsatisfied' => 'Then, if Unsatisfied', 'morale.upset' => 'Then, if Upset']],

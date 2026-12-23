@@ -385,7 +385,7 @@ describe('Season welcome (house rule, 2026-11-16)', () => {
 
     beforeEach(() => window.localStorage.clear());
 
-    it('welcomes the new season after the re-draft, once per browser', async () => {
+    it('welcomes the new season after the WrestleMania season draft, once per browser', async () => {
         page.welcome_season = 2;
         const user = userEvent.setup();
         const { unmount } = render(<Schedule />);

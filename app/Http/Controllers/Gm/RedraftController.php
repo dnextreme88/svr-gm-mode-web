@@ -21,7 +21,7 @@ use Inertia\Inertia;
 use Inertia\Response;
 
 /**
- * The post-WrestleMania re-draft page (house rule, 2026-11-15): the
+ * The post-WrestleMania season draft page (house rule, 2026-11-15): the
  * immunity tag, the manual draft pick, then 5 animated picks each way.
  * Continue writes WrestleMania week's news and opens it.
  */
@@ -131,9 +131,9 @@ class RedraftController extends Controller
     }
 
     /**
-     * The re-draft only exists between WrestleMania's main event and
+     * The WrestleMania season draft only exists between WrestleMania's main event and
      * Continue (house rule, 2026-11-16): any other time, typing the URL
-     * gets the 404 page, not a peek at next season's re-draft.
+     * gets the 404 page, not a peek at next season's WrestleMania season draft.
      */
     private function assertRunning(Save $save): void
     {

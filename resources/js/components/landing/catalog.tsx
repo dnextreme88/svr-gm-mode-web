@@ -125,7 +125,7 @@ export function webAppFeatures(
                 },
                 {
                     kind: 'changed',
-                    text: `Ability to draft up to ${stats.roster_cap} picks (the original allows up to 20), each signed between 1, 3, 6, 9, and 12 months`,
+                    text: `Ability to draft up to ${pluralize(stats.roster_cap, 'pick')} (the original allows up to 20), each signed between 1, 3, 6, 9, and 12 months`,
                 },
                 {
                     kind: 'changed',

@@ -22,7 +22,7 @@ use Tests\Support\GameBuilder;
 | House rule (2026-11-16): a PPV night the player booked opens the News
 | before the weekly show, so the weekly show is booked with the PPV's news
 | in hand. WrestleMania week has no weekly shows: its main event closes the
-| season into the re-draft, then the News, then the Schedule welcomes the
+| season into the WrestleMania season draft, then the News, then the Schedule welcomes the
 | new season.
 */
 
@@ -74,7 +74,7 @@ it('gives WrestleMania week no weekly shows', function () {
         ->toBe([ShowType::Ppv]);
 });
 
-it('closes the season into the re-draft on WrestleMania’s main event, then the News, then welcomes the new season', function () {
+it('closes the season into the WrestleMania season draft on WrestleMania’s main event, then the News, then welcomes the new season', function () {
     $save = GameBuilder::inSeason(size: 16, player: Brand::Smackdown);
     GameBuilder::giveTitle($save, 'wwe', ['John Cena']);
     GameBuilder::giveTitle($save, 'world_heavyweight', ['Batista']);
@@ -93,7 +93,7 @@ it('closes the season into the re-draft on WrestleMania’s main event, then the
 
     $this->get(route('gm.news', $save))->assertRedirect(route('gm.redraft.show', $save));
 
-    // Every pick, then Continue (what the re-draft page does).
+    // Every pick, then Continue (what the WrestleMania season draft page does).
     app(ReDraftService::class)->run($save->refresh());
     expect($save->refresh()->stage)->toBe(SaveStage::InSeason);
 

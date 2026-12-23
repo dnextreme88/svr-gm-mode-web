@@ -625,8 +625,8 @@ export default function GmLayout({ children }: { children: ReactNode }) {
     // matches being decided, or a PPV night aired with the weekly show still
     // to book, or the week just finished with the News still to open), the
     // header and menu bar are hidden so the player stays on the show.
-    // Results of past weeks keep them. The re-draft (2026-11-16) hides them
-    // too: it only opens while the re-draft runs, and nothing there should
+    // Results of past weeks keep them. The WrestleMania season draft (2026-11-16) hides them
+    // too: it only opens while the WrestleMania season draft runs, and nothing there should
     // be clicked away from mid-pick. They come back on the News.
     // House rule (2026-11-17): after an aired week the player goes through
     // its Financials, the News and the inbox before the Schedule, with the

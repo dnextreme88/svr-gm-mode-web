@@ -455,7 +455,7 @@ for
     }
 
     /**
-     * Vince explains the WrestleMania re-draft.
+     * Vince explains the WrestleMania season draft.
      */
     public function draftReminder(Save $save, Brand $brand, int $week): Email
     {
@@ -465,7 +465,7 @@ for
             $save,
             $brand,
             EmailTemplate::DraftReminder,
-            'The re-draft is open',
+            'The WrestleMania season draft is open',
             [],
             $this->text($save, 'draft_reminder', $brand, $week, ['picks' => $picks]),
             $week,

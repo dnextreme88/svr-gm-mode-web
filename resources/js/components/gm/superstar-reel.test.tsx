@@ -38,7 +38,9 @@ describe('SuperstarReel', () => {
         );
 
         expect(
-            screen.getByRole('dialog', { name: 'Re-draft pick 2' }),
+            screen.getByRole('dialog', {
+                name: 'WrestleMania season draft pick 2',
+            }),
         ).toBeInTheDocument();
         expect(screen.getByText('Smackdown is drafting…')).toBeInTheDocument();
         // The spinning line pulses (2026-11-17); the landed one doesn't.

@@ -109,7 +109,7 @@ export const ContendershipVoidReasonLabels: Record<ContendershipVoidReason, stri
     'released': 'was released',
     'contract_expired': 'saw their contract run out',
     'traded': 'was traded',
-    'redrafted': 'moved brands in the re-draft',
+    'redrafted': 'moved brands in the WrestleMania season draft',
     'defected': 'defected to the other brand',
     'loser_leaves': 'lost a Loser Leaves Show match',
     'serious_injury': 'suffered a serious injury',
@@ -163,7 +163,7 @@ export const DraftPhase = {
 export type DraftPhase = (typeof DraftPhase)[keyof typeof DraftPhase];
 export const DraftPhaseLabels: Record<DraftPhase, string> = {
     'initial': 'Initial',
-    'wrestlemania_reset': 'WrestleMania Re-Draft',
+    'wrestlemania_reset': 'WrestleMania Season Draft',
 };
 
 export const DraftPickSource = {

@@ -407,7 +407,7 @@ export function WeekLoop() {
             'Headlines, stories and emails from JR, Tazz, Vince and your rival.',
         ],
         [
-            'Re-draft',
+            'Season draft',
             'After WrestleMania, each brand drafts 10 superstars from the other.',
         ],
     ];
@@ -580,8 +580,8 @@ export function FeatureShowcase({
                 >
                     A weekly News page and inbox, a crowd and gate for every
                     show, full title lineages and a pay-per-view records book.
-                    WrestleMania closes the season with a re-draft between the
-                    brands.
+                    WrestleMania closes the season with a WrestleMania season
+                    draft between the brands.
                 </FeatureCard>
             </div>
         </Section>

@@ -1170,7 +1170,7 @@ describe('Docs page', () => {
         );
     });
 
-    it('explains the re-draft and who earns each tag', async () => {
+    it('explains the WrestleMania season draft and who earns each tag', async () => {
         const user = userEvent.setup();
         render(<Docs />);
 

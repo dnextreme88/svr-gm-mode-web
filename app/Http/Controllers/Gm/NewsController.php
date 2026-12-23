@@ -23,7 +23,7 @@ class NewsController extends Controller
     public function __invoke(Request $request, Save $save, NewsComposer $composer, CalendarService $calendar): Response|RedirectResponse
     {
         // House rule (2026-11-15): WrestleMania week's news is written when the
-        // re-draft ends, so the re-draft comes first (the results' Continue
+        // WrestleMania season draft ends, so the WrestleMania season draft comes first (the results' Continue
         // lands here).
         if ($save->stage === SaveStage::Redrafting) {
             return to_route('gm.redraft.show', $save);
@@ -43,7 +43,7 @@ class NewsController extends Controller
 
     /**
      * Where Continue goes (house rule, 2026-11-16): after a PPV night the
-     * player booked, to their weekly show to book; after the re-draft, to
+     * player booked, to their weekly show to book; after the WrestleMania season draft, to
      * the Schedule, which welcomes the new season; otherwise the inbox.
      *
      * @return array{name: string, url: string}

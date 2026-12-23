@@ -291,7 +291,7 @@ describe('On air (house rule, 2026-11-12)', () => {
         expect(screen.queryByRole('navigation')).toBeNull();
     });
 
-    it('hides them on the re-draft, so nothing is clicked away mid-pick', () => {
+    it('hides them on the WrestleMania season draft, so nothing is clicked away mid-pick', () => {
         pageState.component = 'gm/redraft';
         renderAt(1100, 1400);
 

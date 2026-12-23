@@ -48,7 +48,7 @@ type Props = GamePageProps & {
     seasons: number[];
     months: Month[];
     initial_month: string;
-    /** The new season to welcome, after the re-draft's News (2026-11-16). */
+    /** The new season to welcome, after the WrestleMania season draft's News (2026-11-16). */
     welcome_season?: number | null;
     /** The guided tour (house rule, 2026-11-21). */
     tour?: { career: number; auto: boolean };
@@ -303,14 +303,14 @@ export default function Schedule() {
                 title={`Welcome to Season ${welcome_season ?? season}`}
                 message={
                     <p data-testid="season-welcome">
-                        The re-draft is done and the rosters are set. Season{' '}
-                        {welcome_season ?? season} starts this week, and with a
-                        shaken up roster on both brands, rivalries are broken
-                        up, superstars bidding goodbye to their former home
-                        while welcoming new superstars from the other brand,
-                        this season is sure to bring up fresh and exciting
-                        matches! You may start booking your first show of the
-                        season from the calendar.
+                        The WrestleMania season draft is done and the rosters
+                        are set. Season {welcome_season ?? season} starts this
+                        week, and with a shaken up roster on both brands,
+                        rivalries are broken up, superstars bidding goodbye to
+                        their former home while welcoming new superstars from
+                        the other brand, this season is sure to bring up fresh
+                        and exciting matches! You may start booking your first
+                        show of the season from the calendar.
                     </p>
                 }
                 cancelLabel="Let’s go"

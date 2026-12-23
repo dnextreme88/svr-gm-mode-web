@@ -50,7 +50,7 @@ use Illuminate\Support\Facades\DB;
  * 1. WrestleMania week of season 1, Matt Hardy (Smackdown) the Royal
  *    Rumble winner.
  * 2. The same, with Jeff Hardy (Raw) the Royal Rumble winner.
- * 3. Season 2, week 1, after the re-draft.
+ * 3. Season 2, week 1, after the WrestleMania season draft.
  *
  * In the WrestleMania careers the Hardy is signed before the season (both
  * start in Free Agency), wins the Rumble as its booked winner, and is kept
@@ -179,7 +179,7 @@ class DemoSaves extends Command
 
     /**
      * Air weeks until `$target` opens. `$each` runs before each week is
-     * booked and aired. A re-draft on the way is run with both GMs' tags
+     * booked and aired. A WrestleMania season draft on the way is run with both GMs' tags
      * on their most valuable superstars.
      *
      * @param  (callable(Save, int): void)|null  $each

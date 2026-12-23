@@ -356,7 +356,7 @@ class MitbService
 
     /**
      * Void a briefcase when its holder leaves the brand (trade, defection,
-     * re-draft, Loser Leaves Show, release or expiry).
+     * WrestleMania season draft, Loser Leaves Show, release or expiry).
      */
     public function voidFor(SaveWrestler $wrestler, string $reason, int $week): ?MoneyInTheBank
     {

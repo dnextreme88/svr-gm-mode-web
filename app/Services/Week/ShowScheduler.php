@@ -33,7 +33,7 @@ class ShowScheduler
     public function ensureWeek(Save $save, int $week): Collection
     {
         // House rule (2026-11-16): WrestleMania week has no weekly shows.
-        // The season ends on WrestleMania's main event, then the re-draft.
+        // The season ends on WrestleMania's main event, then the WrestleMania season draft.
         foreach ($this->calendar->isWrestleManiaWeek($week) ? [] : Brand::cases() as $brand) {
             $show = $this->ensureShow($save, $week, $brand, ShowType::Weekly, null, $brand === Brand::Raw ? 'Monday Night Raw' : 'Friday Night Smackdown');
             // House rule (2026-11-17): one match is a fixed Qualifying Match in

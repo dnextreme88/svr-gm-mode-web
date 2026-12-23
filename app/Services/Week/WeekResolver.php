@@ -524,7 +524,7 @@ class WeekResolver
 
         // The PPV night is over: wait for the player to book the weekly show.
         // WrestleMania week has none (house rule, 2026-11-16), so its night
-        // closes the week straight into the re-draft.
+        // closes the week straight into the WrestleMania season draft.
         if (($context->data['phase'] ?? null) === self::PHASE_PPV && $this->hasWeeklyShows($context)) {
             $context->data['phase'] = self::PHASE_PPV_DONE;
             // House rule (2026-11-17): the PPV night's news is in, so its match
