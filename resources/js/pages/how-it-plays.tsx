@@ -163,7 +163,7 @@ function topics(
             title: 'Fan attendance',
             lead: 'Every show draws a crowd, and the crowd pays the bills.',
             body: [
-                `A weekly show draws between ${crowd(rules.weekly_crowd[0])} and ${crowd(rules.weekly_crowd[1])} fans, and the biggest pay-per-views up to ${crowd(rules.shared_ppv_crowd[1])}. Ticket sales are your income.`,
+                `A weekly show draws between ${crowd(rules.weekly_crowd[0])} and ${crowd(rules.weekly_crowd[1])} fans, and the biggest pay-per-views up to ${crowd(rules.shared_ppv_crowd[1])}. Ticket sales and television money are your income.`,
                 'Fans come for a full card, a strong main event and opening match (titles, gimmick matches, rivals facing off), hot rivalries, Legends, promos that land and superstars on a winning streak. Booking the same kind of match in the same spot as last week turns some of them away.',
                 'The brand with the bigger crowd each week earns a bonus. Over the season, the crowd race decides who gets the best spots on the shared pay-per-views and the immunity tag in the WrestleMania season draft.',
                 'Every show, match and promo costs money too, and injured superstars run up medical bills. The Financials page shows where it all went.',
