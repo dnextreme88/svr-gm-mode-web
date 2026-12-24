@@ -75,16 +75,39 @@ it('pays no bonus on a tie', function () {
     expect(weekLedgerOf($save->id, LedgerCategory::AttendanceBonus))->toHaveCount(0);
 });
 
-it('charges $50,000 production per weekly show, once a night', function () {
+it('charges $50,000 production per weekly show, once a night, in three lines', function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
 
     app(WeekResolver::class)->resolve($save->refresh());
 
-    $production = weekLedgerOf($save->id, LedgerCategory::ShowProduction);
+    foreach ([[LedgerCategory::ArenaCost, -18_000], [LedgerCategory::CrewCost, -20_000], [LedgerCategory::MiscellaneousCost, -12_000]] as [$category, $amount]) {
+        expect(weekLedgerOf($save->id, $category)->pluck('amount')->all())->toBe([$amount, $amount]);
+    }
 
-    expect($production)->toHaveCount(2)
-        ->and($production->every(fn (LedgerEntry $e): bool => $e->amount === -50_000))->toBeTrue();
+    expect(weekLedgerOf($save->id, LedgerCategory::ShowProduction))->toHaveCount(0);
+});
+
+it('pays TV money for each weekly show’s draw score, never for a PPV (house rule, 2026-12-24)', function () {
+    GameBuilder::passiveRival();
+    $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
+    // Week 4 is Backlash (Raw).
+    $save->update(['current_week' => 4]);
+
+    app(WeekResolver::class)->resolve($save->refresh());
+
+    $shows = Show::where('save_id', $save->id)->where('week_number', 4)->get();
+    $raw = $shows->first(fn (Show $s): bool => $s->brand === Brand::Raw && ! $s->isPpv());
+    $television = weekLedgerOf($save->id, LedgerCategory::TelevisionRevenue);
+    $arena = weekLedgerOf($save->id, LedgerCategory::ArenaCost)->where('brand', Brand::Raw);
+    $score = $raw->attendance_breakdown['score'];
+
+    expect($shows->contains(fn (Show $s): bool => $s->isPpv()))->toBeTrue()
+        ->and($television)->toHaveCount(2)
+        ->and($television->firstWhere('brand', Brand::Raw)->amount)->toBe(50_000 + 1_500 * $score)
+        ->and($television->firstWhere('brand', Brand::Raw)->show_id)->toBe($raw->id)
+        // The PPV night costs double.
+        ->and($arena->pluck('amount')->sort()->values()->all())->toBe([-36_000, -18_000]);
 });
 
 it('charges medical rehab every week for each injured superstar', function () {

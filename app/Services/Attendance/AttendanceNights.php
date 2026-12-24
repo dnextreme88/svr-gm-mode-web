@@ -11,7 +11,7 @@ use Illuminate\Support\Collection;
  * A week's aired nights with their crowds (house rule, 2026-11-01): each
  * weekly show is a night, and a PPV's cards together are one.
  *
- * @phpstan-type Night array{key: string, week: int, name: string, ppv: bool, brands: list<Brand>, crowd: int, gate: int, kind: string, show_ids: list<int>}
+ * @phpstan-type Night array{key: string, week: int, name: string, ppv: bool, brands: list<Brand>, crowd: int, score: int, gate: int, kind: string, show_ids: list<int>}
  */
 class AttendanceNights
 {
@@ -50,6 +50,7 @@ class AttendanceNights
                 'ppv' => $first->isPpv(),
                 'brands' => $brands,
                 'crowd' => (int) $first->attendance,
+                'score' => (int) ($first->attendance_breakdown['score'] ?? 0),
                 'gate' => (int) ($first->attendance_breakdown['gate'] ?? 0),
                 'kind' => (string) ($first->attendance_breakdown['kind'] ?? 'weekly'),
                 'show_ids' => array_values(array_map(fn (Show $s): int => $s->id, $cards->all())),

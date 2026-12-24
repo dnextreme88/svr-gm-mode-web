@@ -29,17 +29,27 @@ enum LedgerCategory: string
     // House rule (2026-11-17): contracts are paid in full when signed;
     // releasing early or renegotiating gives back the unused weeks.
     case ContractRefund = 'contract_refund';
+    // House rule (2026-12-24): the original's income statement. Production is
+    // three lines; ShowProduction is only on books from before this.
+    case TelevisionRevenue = 'television_revenue';
+    case ArenaCost = 'arena_cost';
+    case CrewCost = 'crew_cost';
+    case MiscellaneousCost = 'miscellaneous_cost';
 
     public function label(): string
     {
         return match ($this) {
             self::LoserLeavesRefund => 'Loser Leaves Show refund',
             self::ContractUpkeep => 'Superstar salaries',
-            self::SigningFee => 'Contract signing',
-            self::ContractRefund => 'Contract refund',
-            self::ShowIncome => 'Fan attendance gate',
+            self::SigningFee => 'Superstar Contracts',
+            self::ContractRefund => 'Contract Termination',
+            self::ShowIncome => 'Live Attendance',
+            self::MatchCost => 'Match Costs',
             self::ShowProduction => 'Show production',
             self::AttendanceBonus => 'Fan attendance bonus',
+            self::ArenaCost => 'Arena Costs',
+            self::CrewCost => 'Crew',
+            self::MiscellaneousCost => 'Miscellaneous',
             default => Str::of($this->name)->headline()->toString(),
         };
     }

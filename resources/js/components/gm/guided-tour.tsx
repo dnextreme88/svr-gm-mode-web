@@ -96,7 +96,7 @@ export const TOUR_STEPS: TourStep[] = [
         tab: 'Financials',
         title: 'Your money',
         body: [
-            'Every week’s income and costs: the gate from each show, production, match and promo prices, contracts and medical bills.',
+            'Every week’s income and costs: the gate and TV money from each show, production, match and promo prices, contracts and medical bills.',
             'Stay out of the red: a long deficit forces you to cut costs.',
         ],
     },

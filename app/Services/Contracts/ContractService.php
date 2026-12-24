@@ -274,7 +274,7 @@ class ContractService
 
     /**
      * House rule (2026-11-17): a contract is paid in full the moment it's
-     * signed (the budget drops at once, a Contract signing line on the
+     * signed (the budget drops at once, a Superstar Contracts line on the
      * Financials report); there are no weekly salaries. A signing needs the
      * whole value in the bank.
      */
