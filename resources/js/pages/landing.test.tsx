@@ -8,6 +8,7 @@ import {
 } from '@/components/landing/catalog';
 import { sampleOdds, scramble } from '@/components/landing/sections';
 import Features from '@/pages/features';
+import HowItPlays from '@/pages/how-it-plays';
 import Landing from '@/pages/landing';
 import Pricing from '@/pages/pricing';
 
@@ -268,5 +269,78 @@ describe('features and pricing pages', () => {
             sorted(basicPlan(props.stats)),
             sorted(PREMIUM_PLAN),
         ]);
+    });
+});
+
+describe('how it plays page', () => {
+    const rules = {
+        weekly_matches: 6,
+        weekly_promos: 2,
+        ppv_matches: 5,
+        recovery_bars: 3,
+        losing_streak: 4,
+        unused_weeks: 4,
+        title_wait_weeks: 5,
+        rivalry_meetings: 2,
+        rivalry_window_weeks: 4,
+        rival_rivalries: 7,
+        faction_min: 2,
+        faction_max: 5,
+        faction_wins: 3,
+        weekly_crowd: [5000, 20000] as [number, number],
+        shared_ppv_crowd: [20000, 50000] as [number, number],
+    };
+
+    it('sums up every docs tab in order, alternating backgrounds', () => {
+        render(<HowItPlays {...props} rules={rules} />);
+
+        const titles = [
+            'Match types',
+            'Fatigue & injuries',
+            'Morale',
+            'Stipulations',
+            'Promos',
+            'News & email',
+            'Booking and Scheduling',
+            'Fan attendance',
+            'Rosters & draft',
+            'Rival GM',
+            'Factions',
+        ];
+
+        expect(
+            screen
+                .getAllByRole('heading', { level: 2 })
+                .map((h) => h.textContent)
+                .slice(0, titles.length),
+        ).toEqual(titles);
+        titles.forEach((title, i) =>
+            expect(
+                screen
+                    .getByRole('region', { name: title })
+                    .classList.contains('bg-lp-surface-alt'),
+            ).toBe(i % 2 === 1),
+        );
+    });
+
+    it('quotes the server numbers and marks its nav link', () => {
+        render(
+            <HowItPlays {...props} rules={{ ...rules, rival_rivalries: 9 }} />,
+        );
+
+        expect(screen.getByText(/up to 9 rivalries/)).toBeInTheDocument();
+        // The injury line is one bar past the safe line.
+        expect(
+            screen.getByText(/Finishing at 80% or more always means an injury/),
+        ).toBeInTheDocument();
+        expect(
+            screen.getByText(/between 5,000 and 20,000 fans/),
+        ).toBeInTheDocument();
+        expect(
+            within(screen.getByRole('navigation', { name: 'Main' })).getByRole(
+                'link',
+                { name: 'How it plays' },
+            ),
+        ).toHaveAttribute('aria-current', 'page');
     });
 });

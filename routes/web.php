@@ -7,5 +7,6 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [LandingController::class, 'home'])->name('home');
 Route::get('/features', [LandingController::class, 'features'])->name('features');
 Route::get('/pricing', [LandingController::class, 'pricing'])->name('pricing');
+Route::get('/how-it-plays', [LandingController::class, 'howItPlays'])->name('how-it-plays');
 
 require __DIR__.'/gm.php';

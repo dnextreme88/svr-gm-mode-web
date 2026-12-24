@@ -93,6 +93,18 @@ it('serves the features and pricing pages with the server\'s numbers', function 
     }
 });
 
+it('serves the how it plays page with the numbers it quotes', function () {
+    $this->get(route('how-it-plays'))->assertOk()->assertInertia(fn ($inertia) => $inertia
+        ->component('how-it-plays')
+        ->where('stats.roster_cap', config('gm.roster_cap'))
+        ->where('fatigue_config.safe_max', config('gm.fatigue.safe_max'))
+        ->where('rules.weekly_matches', config('gm.card.weekly_match_slots'))
+        ->where('rules.recovery_bars', config('gm.fatigue.rest_recovery_bars'))
+        ->where('rules.losing_streak', config('gm.morale.losing_streak.0'))
+        ->where('rules.rival_rivalries', config('gm.ai.rivalries.max_per_brand'))
+        ->where('rules.weekly_crowd', config('gm.attendance.ranges.weekly')));
+});
+
 it('makes AI draft picks one at a time through the step endpoint', function () {
     $save = GameBuilder::newSave(Brand::Raw);
 

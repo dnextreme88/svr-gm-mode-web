@@ -12,7 +12,7 @@ import {
     WebAppFeatureItem,
     webAppFeatures,
 } from '@/components/landing/catalog';
-import { features, pricing } from '@/routes';
+import { features, howItPlays, pricing } from '@/routes';
 import gm from '@/routes/gm';
 import type { FatigueConfig, WinningOddsSide } from '@/types/gm';
 
@@ -183,8 +183,8 @@ export function StartButton({ size = 'md' }: { size?: 'sm' | 'md' }) {
     );
 }
 
-/** The marketing pages, each a link here. Hash links go through `/` so they work from every page. */
-type MarketingPage = 'landing' | 'features' | 'pricing';
+/** The marketing pages, each a link here. */
+type MarketingPage = 'landing' | 'how-it-plays' | 'features' | 'pricing';
 
 function navLinks(): Array<{
     label: string;
@@ -194,7 +194,8 @@ function navLinks(): Array<{
     return [
         {
             label: 'How it plays',
-            href: '/#week',
+            href: howItPlays.url(),
+            page: 'how-it-plays',
         },
         {
             label: 'Features',
