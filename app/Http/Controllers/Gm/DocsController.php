@@ -118,7 +118,8 @@ class DocsController extends Controller
                 'salaries' => Wrestler::query()->get()->groupBy(fn (Wrestler $w): string => $w->roster_type->value)
                     ->map(fn ($group): int => (int) $group->max('monthly_salary'))->all(),
                 'months' => array_map('intval', (array) config('gm.contracts.months')),
-                'show_cost' => array_map('intval', (array) config('gm.finances.show_cost')),
+                'show_cost' => (array) config('gm.finances.show_cost'),
+                'television' => array_map('intval', (array) config('gm.finances.television')),
                 'medical' => array_map('intval', (array) config('gm.finances.medical')),
                 'attendance_bonus' => (int) config('gm.finances.attendance_bonus'),
                 'ticket_prices' => array_map('intval', (array) config('gm.attendance.ticket_prices')),

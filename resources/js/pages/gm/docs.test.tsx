@@ -159,8 +159,20 @@ const props = {
             52: 12,
         },
         show_cost: {
-            weekly: 50000,
-            ppv: 100000,
+            weekly: {
+                arena: 18000,
+                crew: 20000,
+                miscellaneous: 12000,
+            },
+            ppv: {
+                arena: 36000,
+                crew: 40000,
+                miscellaneous: 24000,
+            },
+        },
+        television: {
+            base: 50000,
+            per_point: 1500,
         },
         medical: {
             minor: 5000,

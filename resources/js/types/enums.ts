@@ -379,23 +379,31 @@ export const LedgerCategory = {
     AttendanceBonus: 'attendance_bonus',
     InterferenceResult: 'interference_result',
     ContractRefund: 'contract_refund',
+    TelevisionRevenue: 'television_revenue',
+    ArenaCost: 'arena_cost',
+    CrewCost: 'crew_cost',
+    MiscellaneousCost: 'miscellaneous_cost',
 } as const;
 export type LedgerCategory = (typeof LedgerCategory)[keyof typeof LedgerCategory];
 export const LedgerCategoryLabels: Record<LedgerCategory, string> = {
     'starting_budget': 'Starting Budget',
-    'signing_fee': 'Contract signing',
+    'signing_fee': 'Superstar Contracts',
     'contract_upkeep': 'Superstar salaries',
     'promo_cost': 'Promo Cost',
     'promo_income': 'Promo Income',
-    'match_cost': 'Match Cost',
+    'match_cost': 'Match Costs',
     'loser_leaves_refund': 'Loser Leaves Show refund',
-    'show_income': 'Fan attendance gate',
+    'show_income': 'Live Attendance',
     'show_production': 'Show production',
     'medical_rehab': 'Medical Rehab',
     'release_fee': 'Release Fee',
     'attendance_bonus': 'Fan attendance bonus',
     'interference_result': 'Interference Result',
-    'contract_refund': 'Contract refund',
+    'contract_refund': 'Contract Termination',
+    'television_revenue': 'Television Revenue',
+    'arena_cost': 'Arena Costs',
+    'crew_cost': 'Crew',
+    'miscellaneous_cost': 'Miscellaneous',
 };
 
 export const MatchFamily = {

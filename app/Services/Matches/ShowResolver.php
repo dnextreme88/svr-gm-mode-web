@@ -143,7 +143,8 @@ class ShowResolver
     /**
      * House rule (2026-11-15): each brand on a night pays its production
      * once the night's last card closes (a weekly show, or a PPV night's
-     * cards together): `gm.finances.show_cost`.
+     * cards together): `gm.finances.show_cost`, one line each for the arena,
+     * the crew and miscellaneous (house rule, 2026-12-24).
      */
     private function chargeProduction(Show $show, WeekContext $context): void
     {
@@ -156,12 +157,19 @@ class ShowResolver
         $brands = $cards->contains(fn (Show $card): bool => $card->brand === null)
             ? Brand::cases()
             : array_values(array_unique(array_map(fn (Show $card): Brand => $card->brand ?? Brand::Raw, $cards->all()), SORT_REGULAR));
-        $cost = (int) config('gm.finances.show_cost.'.($show->isPpv() ? 'ppv' : 'weekly'));
+        $costs = (array) config('gm.finances.show_cost.'.($show->isPpv() ? 'ppv' : 'weekly'));
+        $parts = [
+            [LedgerCategory::ArenaCost, (int) $costs['arena']],
+            [LedgerCategory::CrewCost, (int) $costs['crew']],
+            [LedgerCategory::MiscellaneousCost, (int) $costs['miscellaneous']],
+        ];
         $name = $show->isPpv() ? ($show->ppvEvent->name ?? $show->name) : $show->name;
 
         foreach ($brands as $brand) {
-            if ($cost > 0) {
-                $this->ledger->post($context->save, $brand, LedgerCategory::ShowProduction, -$cost, "Production: {$name}", $context->week, null, $show->id);
+            foreach ($parts as [$category, $cost]) {
+                if ($cost > 0) {
+                    $this->ledger->post($context->save, $brand, $category, -$cost, "{$category->label()}: {$name}", $context->week, null, $show->id);
+                }
             }
         }
     }

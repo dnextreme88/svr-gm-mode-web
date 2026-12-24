@@ -14,14 +14,31 @@ const { router } = vi.hoisted(() => ({
 const match = (name: string, cost: number) => ({
     category: 'match_cost',
     group: 'match_cost',
-    label: 'Match Cost',
+    label: 'Match Costs',
     memo: `${name} (Backlash)`,
     amount: -cost,
+});
+
+const entry = (memo: string, amount: number) => ({
+    memo,
+    amount,
+});
+
+const line = (
+    key: string,
+    label: string,
+    entries: Array<ReturnType<typeof entry>> = [],
+) => ({
+    key,
+    label,
+    entries,
+    amount: entries.reduce((sum, e) => sum + e.amount, 0),
 });
 
 const props = {
     game: {
         id: 1,
+        week: 6,
         budget: 14_470_000,
         player_brand: 'smackdown',
         deficit: {
@@ -47,7 +64,7 @@ const props = {
                     {
                         category: 'show_income',
                         group: 'show_income',
-                        label: 'Fan attendance gate',
+                        label: 'Live Attendance',
                         memo: 'Gate: Backlash (24,310 fans)',
                         amount: 1_215_500,
                     },
@@ -109,23 +126,47 @@ const props = {
                 ],
             },
         ],
-        totals: [
+        from: 'April 24',
+        to: 'April 30',
+        sections: [
             {
-                group: 'show_income',
-                label: 'Fan attendance gate',
-                amount: 1_215_500,
+                key: 'income',
+                label: 'Income',
+                lines: [
+                    line('television', 'Television Revenue'),
+                    line('attendance', 'Live Attendance', [
+                        entry('Gate: Backlash (24,310 fans)', 1_215_500),
+                    ]),
+                    line('advertising', 'Advertising Income', [
+                        entry('Advertising payout', 200_000),
+                    ]),
+                ],
             },
             {
-                group: 'promos',
-                label: 'Promos',
-                amount: 150_000,
+                key: 'show_cost',
+                label: 'Show Cost',
+                lines: [
+                    line('matches', 'Match Costs', [
+                        entry('Ladder (Backlash)', -30_000),
+                        entry('Hardcore (Backlash)', -40_000),
+                    ]),
+                    line('promos', 'Promo Costs', [
+                        entry('Slander Promotion promo', -50_000),
+                    ]),
+                ],
             },
             {
-                group: 'contract_upkeep',
-                label: 'Superstar salaries',
-                amount: -480_000,
+                key: 'production',
+                label: 'Production Costs',
+                lines: [
+                    line('arena', 'Arena Costs', [
+                        entry('Arena Costs: Backlash', -36_000),
+                    ]),
+                ],
             },
         ],
+        beginning_balance: 13_774_500,
+        ending_balance: 14_470_000,
         starting_budget: 0,
         income: 1_415_500,
         expenses: -720_000,
@@ -160,8 +201,56 @@ vi.mock('@inertiajs/react', () => ({
 }));
 
 describe('Financials', () => {
-    it('groups the week by night, then week-wide lines', () => {
+    it('opens on the income statement (house rule, 2026-12-24)', () => {
         render(<Financials />);
+
+        const statement = screen.getByTestId('income-statement');
+        expect(statement).toHaveTextContent('for the week of April 24');
+        expect(statement).toHaveTextContent('Beginning Balance$13,774,500');
+        expect(statement).toHaveTextContent(
+            'End of Week Balance (April 30)$14,470,000',
+        );
+        expect(statement).toHaveTextContent('Total Income+$1,415,500');
+        expect(statement).toHaveTextContent('Total Expenses−$720,000');
+        expect(statement).toHaveTextContent('Net Profit+$695,500');
+        // A line with nothing on it still shows.
+        expect(
+            screen.getByText('Television Revenue').closest('li'),
+        ).toHaveTextContent('Television Revenue$0');
+        expect(screen.queryByTestId('night-4:ppv')).toBeNull();
+    });
+
+    it('opens a statement line to its entries', async () => {
+        const user = userEvent.setup();
+        render(<Financials />);
+
+        const toggle = screen.getByRole('button', { name: /Match Costs/ });
+        expect(toggle).toHaveTextContent('−$70,000');
+        await user.click(toggle);
+        expect(toggle).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByTestId('statement-matches')).toHaveTextContent(
+            'Ladder (Backlash)',
+        );
+    });
+
+    it('calls the balance of a week still being played “so far”', () => {
+        props.game.week = 4;
+
+        try {
+            render(<Financials />);
+
+            expect(screen.getByTestId('income-statement')).toHaveTextContent(
+                'Balance so far',
+            );
+        } finally {
+            props.game.week = 6;
+        }
+    });
+
+    it('groups the week by night, then week-wide lines', async () => {
+        const user = userEvent.setup();
+        render(<Financials />);
+        await user.click(screen.getByRole('button', { name: 'By night' }));
 
         const ppv = screen.getByTestId('night-4:ppv');
         expect(ppv).toHaveTextContent('Backlash');
@@ -178,6 +267,7 @@ describe('Financials', () => {
     it('adds a night’s promos into one line that opens to show each', async () => {
         const user = userEvent.setup();
         render(<Financials />);
+        await user.click(screen.getByRole('button', { name: 'By night' }));
 
         const promos = screen.getByTestId('statement-promos');
         const toggle = within(promos).getByRole('button', { name: /Promos/ });

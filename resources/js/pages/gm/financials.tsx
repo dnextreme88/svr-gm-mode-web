@@ -33,14 +33,41 @@ type Group = {
     total: number;
 };
 
+type Entry = Pick<Line, 'memo' | 'amount'>;
+
+/** One row of the statement; several entries fold open beneath it. */
+type Row = {
+    group: string;
+    label: string;
+    lines: Entry[];
+    total: number;
+};
+
+type Section = {
+    key: string;
+    label: string;
+    lines: Array<{
+        key: string;
+        label: string;
+        amount: number;
+        entries: Entry[];
+    }>;
+};
+
 type Statement = {
     week: number;
     season: number;
     season_week: number;
     /** The week's nights: "Backlash + Friday Night Smackdown". */
     title: string;
+    /** The week's Sunday and Saturday: "April 24", "April 30". */
+    from: string;
+    to: string;
     groups: Group[];
-    totals: Array<{ group: string; label: string; amount: number }>;
+    /** The original's income statement: income first, then the expenses. */
+    sections: Section[];
+    beginning_balance: number;
+    ending_balance: number;
     /** The opening balance granted that week; not counted as income. */
     starting_budget?: number;
     income: number;
@@ -79,12 +106,7 @@ const choiceCopy: Record<string, { title: string; body: string }> = {
 
 /** A night's lines, one row per group (every promo line adds up to "Promos"). */
 function rowsOf(lines: Line[]) {
-    const rows: Array<{
-        group: string;
-        label: string;
-        lines: Line[];
-        total: number;
-    }> = [];
+    const rows: Row[] = [];
 
     for (const line of lines) {
         let row = rows.find((r) => r.group === line.group);
@@ -125,10 +147,11 @@ const COST_SHADES = [
 
 /** Where the week's money came from and went, as two stacked bars. */
 function SplitBars({ statement }: { statement: Statement }) {
-    const income = statement.totals
+    const lines = statement.sections.flatMap((s) => s.lines);
+    const income = lines
         .filter((t) => t.amount > 0)
         .sort((a, b) => b.amount - a.amount);
-    const costs = statement.totals
+    const costs = lines
         .filter((t) => t.amount < 0)
         .sort((a, b) => a.amount - b.amount);
     const scale = Math.max(1, statement.income, Math.abs(statement.expenses));
@@ -151,7 +174,7 @@ function SplitBars({ statement }: { statement: Statement }) {
             >
                 {items.map((t, i) => (
                     <span
-                        key={t.group}
+                        key={t.key}
                         className={cn(
                             'h-full min-w-1',
                             shades[Math.min(i, shades.length - 1)],
@@ -164,7 +187,7 @@ function SplitBars({ statement }: { statement: Statement }) {
             <ul className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-ink-dim">
                 {items.map((t, i) => (
                     <li
-                        key={t.group}
+                        key={t.key}
                         className="inline-flex items-center gap-1.5"
                     >
                         <span
@@ -192,8 +215,7 @@ function SplitBars({ statement }: { statement: Statement }) {
     );
 }
 
-/** One row of a night's statement; several lines fold open beneath it. */
-function StatementRow({ row }: { row: ReturnType<typeof rowsOf>[number] }) {
+function StatementRow({ row }: { row: Row }) {
     const [open, setOpen] = useState(false);
     const id = useId();
     const many = row.lines.length > 1;
@@ -201,7 +223,11 @@ function StatementRow({ row }: { row: ReturnType<typeof rowsOf>[number] }) {
         <span
             className={cn(
                 'gm-num text-right',
-                n >= 0 ? 'text-zone-safe' : 'text-zone-serious',
+                n === 0
+                    ? 'text-ink-dim'
+                    : n > 0
+                      ? 'text-zone-safe'
+                      : 'text-zone-serious',
                 extra,
             )}
         >
@@ -213,10 +239,20 @@ function StatementRow({ row }: { row: ReturnType<typeof rowsOf>[number] }) {
         return (
             <li className="flex items-baseline justify-between gap-3 px-4 py-2 text-sm">
                 <span>
-                    <span className="font-semibold">{row.label}</span>
-                    <span className="block text-xs text-ink-dim">
-                        {row.lines[0].memo}
+                    <span
+                        className={
+                            row.lines.length > 0
+                                ? 'font-semibold'
+                                : 'text-ink-dim'
+                        }
+                    >
+                        {row.label}
                     </span>
+                    {row.lines.length > 0 && (
+                        <span className="block text-xs text-ink-dim">
+                            {row.lines[0].memo}
+                        </span>
+                    )}
                 </span>
                 {amount(row.total)}
             </li>
@@ -258,6 +294,125 @@ function StatementRow({ row }: { row: ReturnType<typeof rowsOf>[number] }) {
     );
 }
 
+/** A total under the statement's income or expenses. */
+function TotalRow({
+    label,
+    amount,
+    className,
+}: {
+    label: string;
+    amount: number;
+    className?: string;
+}) {
+    return (
+        <div
+            className={cn(
+                'flex items-baseline justify-between gap-3 border-t border-white/15 px-4 py-2 text-sm font-semibold',
+                className,
+            )}
+        >
+            <span>{label}</span>
+            <span
+                className={cn(
+                    'gm-num',
+                    amount >= 0 ? 'text-zone-safe' : 'text-zone-serious',
+                )}
+            >
+                {formatSignedMoney(amount)}
+            </span>
+        </div>
+    );
+}
+
+/** The week laid out like the original game's income statement (2026-12-24). */
+function IncomeStatement({
+    statement,
+    open,
+}: {
+    statement: Statement;
+    /** The week is still being played, so its books aren't closed. */
+    open: boolean;
+}) {
+    const [income, ...expenses] = statement.sections;
+    const rows = (section: Section) => (
+        <ul className="divide-y divide-white/5">
+            {section.lines.map((line) => (
+                <StatementRow
+                    key={line.key}
+                    row={{
+                        group: line.key,
+                        label: line.label,
+                        lines: line.entries,
+                        total: line.amount,
+                    }}
+                />
+            ))}
+        </ul>
+    );
+    const heading =
+        'bg-white/[0.03] px-4 py-2 font-condensed text-sm font-semibold tracking-wider text-ink uppercase';
+    const balances: Array<[string, number]> = [
+        ['Beginning Balance', statement.beginning_balance],
+        [
+            open ? 'Balance so far' : `End of Week Balance (${statement.to})`,
+            statement.ending_balance,
+        ],
+    ];
+
+    return (
+        <div data-testid="income-statement">
+            <header className="space-y-3 p-4">
+                <div>
+                    <h2 className="gm-heading text-xl">Income Statement</h2>
+                    <p className="mt-1 text-sm text-ink-dim">
+                        for the week of {statement.from}
+                    </p>
+                </div>
+                <dl className="space-y-1 text-sm">
+                    {balances.map(([label, amount]) => (
+                        <div
+                            key={label}
+                            className="flex items-baseline justify-between gap-3"
+                        >
+                            <dt>{label}</dt>
+                            <dd
+                                className={cn(
+                                    'gm-num',
+                                    amount < 0 && 'text-zone-serious',
+                                )}
+                            >
+                                {formatMoney(amount)}
+                            </dd>
+                        </div>
+                    ))}
+                </dl>
+            </header>
+            <section aria-label="Income">
+                <h3 className={heading}>Income</h3>
+                {rows(income)}
+                <TotalRow label="Total Income" amount={statement.income} />
+            </section>
+            <section aria-label="Expenses">
+                <h3 className={heading}>Expenses</h3>
+                {expenses.map((section) => (
+                    <div key={section.key}>
+                        <h4 className="px-4 pt-3 pb-1 text-sm text-ink-dim">
+                            {section.label}
+                        </h4>
+                        {rows(section)}
+                    </div>
+                ))}
+                <TotalRow label="Total Expenses" amount={statement.expenses} />
+            </section>
+            <TotalRow
+                label={statement.net >= 0 ? 'Net Profit' : 'Net Loss'}
+                amount={statement.net}
+                className="bg-white/[0.03] py-3 text-lg"
+            />
+        </div>
+    );
+}
+
 export default function Financials() {
     const { game, statement, history, deficit_choices } =
         usePage<Props>().props;
@@ -266,6 +421,7 @@ export default function Financials() {
     const mine = brand === game.player_brand;
     const balance = props.balance ?? game.budget;
     const [choosing, setChoosing] = useState<string | null>(null);
+    const [byNight, setByNight] = useState(false);
 
     const seasons = [...new Set(history.map((h) => h.season))].sort(
         (a, b) => b - a,
@@ -277,7 +433,7 @@ export default function Financials() {
     const next =
         index >= 0 && index < history.length - 1 ? history[index + 1] : null;
     const latest = history[history.length - 1];
-    const closing = history[index]?.balance ?? balance;
+    const closing = statement.ending_balance;
     const wrapUp = props.wrap_up === true;
 
     /** The page for a week of a brand; switching brand keeps the week. */
@@ -538,11 +694,35 @@ export default function Financials() {
                 )}
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:items-start">
-                    <Panel
-                        title={`Week ${statement.season_week} statement`}
-                        bodyClassName="p-0"
-                    >
-                        {statement.groups.length === 0 ? (
+                    <Panel bodyClassName="p-0">
+                        <div
+                            role="group"
+                            aria-label="Statement view"
+                            className="flex gap-1 border-b border-white/6 p-1"
+                        >
+                            {[false, true].map((nights) => (
+                                <button
+                                    key={String(nights)}
+                                    type="button"
+                                    aria-pressed={byNight === nights}
+                                    onClick={() => setByNight(nights)}
+                                    className={cn(
+                                        'min-h-11 px-3 py-1 font-condensed text-sm font-semibold tracking-wider uppercase sm:min-h-0',
+                                        byNight === nights
+                                            ? 'bg-brand text-white'
+                                            : 'text-ink-dim hover:text-ink',
+                                    )}
+                                >
+                                    {nights ? 'By night' : 'Statement'}
+                                </button>
+                            ))}
+                        </div>
+                        {!byNight ? (
+                            <IncomeStatement
+                                statement={statement}
+                                open={statement.week >= game.week}
+                            />
+                        ) : statement.groups.length === 0 ? (
                             <div className="p-4">
                                 <EmptyState>
                                     No transactions this week.
@@ -550,9 +730,6 @@ export default function Financials() {
                             </div>
                         ) : (
                             <>
-                                <div className="border-b border-white/6 p-4">
-                                    <SplitBars statement={statement} />
-                                </div>
                                 {statement.groups.map((g) => (
                                     <section
                                         key={g.key}
@@ -618,18 +795,25 @@ export default function Financials() {
                         )}
                     </Panel>
 
-                    <Panel title={`Season ${season}, week by week`}>
-                        {seasonWeeks.length === 0 ? (
-                            <EmptyState>No weeks on the books yet.</EmptyState>
-                        ) : (
-                            <FinanceTrend
-                                weeks={seasonWeeks}
-                                selected={statement.week}
-                                onSelect={go}
-                                season={season}
-                            />
-                        )}
-                    </Panel>
+                    <div className="space-y-6">
+                        <Panel title="Where the money went">
+                            <SplitBars statement={statement} />
+                        </Panel>
+                        <Panel title={`Season ${season}, week by week`}>
+                            {seasonWeeks.length === 0 ? (
+                                <EmptyState>
+                                    No weeks on the books yet.
+                                </EmptyState>
+                            ) : (
+                                <FinanceTrend
+                                    weeks={seasonWeeks}
+                                    selected={statement.week}
+                                    onSelect={go}
+                                    season={season}
+                                />
+                            )}
+                        </Panel>
+                    </div>
                 </div>
             </div>
         </>

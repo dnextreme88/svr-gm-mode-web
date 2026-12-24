@@ -145,7 +145,12 @@ type Props = {
     finances?: {
         salaries: Record<string, number>;
         months: Record<string, number>;
-        show_cost: { weekly: number; ppv: number };
+        /** Production per brand per night, by part (house rule, 2026-12-24). */
+        show_cost: Record<
+            'weekly' | 'ppv',
+            { arena: number; crew: number; miscellaneous: number }
+        >;
+        television: { base: number; per_point: number };
         medical: { minor: number; serious: number };
         attendance_bonus: number;
         ticket_prices: Record<string, number>;
@@ -2612,8 +2617,8 @@ function FinancesDocs({
                     A contract costs the superstar’s monthly salary times its
                     months, and it’s paid in full the moment it’s signed:
                     drafting, Free Agency, renewing or re-signing. Your budget
-                    drops right away, and the Financials report lists it as a
-                    Contract signing. There are no weekly salaries. Releasing
+                    drops right away, and the Financials report lists it under
+                    Superstar Contracts. There are no weekly salaries. Releasing
                     someone early gives back the weeks left on their contract,
                     and so does re-signing them (the new contract is then paid
                     in full).
@@ -2665,11 +2670,34 @@ function FinancesDocs({
                         {formatMoney(finances.attendance_bonus)} Fan attendance
                         bonus. A tie pays nobody.
                     </li>
-                    <li>
-                        Production: {formatMoney(finances.show_cost.weekly)} for
-                        every weekly show and{' '}
-                        {formatMoney(finances.show_cost.ppv)} for every PPV
-                        night each brand is on.
+                    <li data-testid="television-docs">
+                        Television revenue: every weekly show earns{' '}
+                        {formatMoney(finances.television.base)} plus{' '}
+                        {formatMoney(finances.television.per_point)} for each
+                        point of its draw score (see Fan attendance), so a
+                        better card pays more. PPVs earn none.
+                    </li>
+                    <li data-testid="production-docs">
+                        Production costs, for each brand on the night:
+                        <ul className="mt-1 list-disc space-y-1 pl-4">
+                            {(
+                                [
+                                    ['arena', 'Arena Costs'],
+                                    ['crew', 'Crew'],
+                                    ['miscellaneous', 'Miscellaneous'],
+                                ] as const
+                            ).map(([part, label]) => (
+                                <li key={part}>
+                                    {label}:{' '}
+                                    {formatMoney(
+                                        finances.show_cost.weekly[part],
+                                    )}{' '}
+                                    a weekly show,{' '}
+                                    {formatMoney(finances.show_cost.ppv[part])}{' '}
+                                    a PPV night
+                                </li>
+                            ))}
+                        </ul>
                     </li>
                     <li>
                         Every match’s price and every promo’s cost (Advertising
@@ -2684,8 +2712,11 @@ function FinancesDocs({
                         one.
                     </li>
                     <li>
-                        The Financials page shows any week of either brand: a
-                        PPV week holds the PPV night and the weekly show.
+                        The Financials page shows any week of either brand.
+                        Statement is the whole week as an income statement, from
+                        its beginning balance to its net profit or loss. By
+                        night splits the same money between the PPV night, the
+                        weekly show and the week-wide lines.
                     </li>
                 </ul>
             </Panel>

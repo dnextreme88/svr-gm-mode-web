@@ -123,8 +123,15 @@ return [
     | crowd. Deficit enforcement kicks in after this many weeks below $0.
     */
     'finances' => [
-        // Production cost per brand per night: a weekly show, a PPV night.
-        'show_cost' => ['weekly' => 50_000, 'ppv' => 100_000],
+        // Production cost per brand per night: $50,000 a weekly show, $100,000
+        // a PPV night, split like the original game (house rule, 2026-12-24).
+        'show_cost' => [
+            'weekly' => ['arena' => 18_000, 'crew' => 20_000, 'miscellaneous' => 12_000],
+            'ppv' => ['arena' => 36_000, 'crew' => 40_000, 'miscellaneous' => 24_000],
+        ],
+        // House rule (2026-12-24): TV money for each weekly show (never a PPV),
+        // base + per_point × its draw score. ASSUMPTION: both numbers.
+        'television' => ['base' => 50_000, 'per_point' => 1_500],
         // Medical rehab per injured superstar per week.
         'medical' => ['minor' => 5_000, 'serious' => 10_000],
         // To the brand whose nights drew the bigger crowd that week (a tie pays nobody).
