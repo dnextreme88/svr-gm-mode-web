@@ -230,9 +230,11 @@ export default function HowItPlays({
                     How it plays
                 </h1>
                 <p className="mt-6 max-w-2xl text-lp-body-lg text-ink-dim">
-                    Everything you need to know to run your brand, in plain
-                    words. The full rules are in the game's documentation once
-                    you start a career.
+                    Everything you need to know to run your brand. What you see
+                    here is equivalent to the game's Report pages, though not
+                    verbatim, it's more expanded to fit the web app version and
+                    the features it brings. The full rules are in the game's
+                    documentation once you start a career.
                 </p>
             </Section>
             {topics(stats, rules, fatigue_config).map((topic, i) => (

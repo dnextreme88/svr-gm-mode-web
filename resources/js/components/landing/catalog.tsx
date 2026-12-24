@@ -404,29 +404,30 @@ export function webAppFeatures(
 /** Basic: everything in the game today. */
 export function basicPlan(stats: LandingStats): string[] {
     return [
-        'Raw or Smackdown against a rival GM, across full seasons',
-        `${pluralize(stats.match_types, 'match type')} and every stipulation`,
-        `${pluralize(stats.ppvs, 'pay-per-view')}, from the Royal Rumble to WrestleMania`,
-        'Live results with Book to Win and visible winning odds',
-        'Fatigue, injuries, morale, contracts, trades and factions',
+        `${pluralize(stats.ppvs, 'pay-per-view')}, spanning from the Royal Rumble until Armageddon`,
+        `${pluralize(stats.match_types, 'match type')} and every stipulation from the get-go`,
+        'Fatigue, injuries, morale, contracts, and trades',
+        'Raw or Smackdown against a rival GM, across full seasons with unlimited play',
+        'Rival AI GM to replicate the feel of the original GM mode simulation with improved logic',
         'Rivalry heat, promos, News, emails and title histories',
+        'Simulate and skip to a specific week/PPV',
     ];
 }
 
 /** Premium: planned systems (CLAUDE.md's Deferred and TODOS), not built yet. */
 export const PREMIUM_PLAN = [
-    'Popularity for every superstar',
-    'Match Rating: star ratings for every match',
-    'The Power 25 ranking',
-    'A third brand, ECW, with its four titles',
-    'Face and heel alignment, with Turn promos',
-    'Rival GM difficulty: Normal or Easy',
-    'GM of the Year for the brand that draws the most fans',
-    'New match types: Championship Scramble, Iron Survivor, WarGames and Mixed Tag',
-    'Draft matches and Elimination Chamber Qualifying Matches',
-    'Money in the Bank cash-ins on any title',
-    'Factions that grow by adding new members',
+    'A third brand, ECW (based off SVR 2008), with custom four titles',
     'Controller support',
+    'Face and heel alignments',
+    'Factions that grow by adding new members',
+    'GM Mode settings (as seen on SVR 2007 and SVR 2008 but obviously tailor-made for the web app)',
+    'Match Ratings and Show Ratings',
+    'Money in the Bank cash-ins on any title',
+    'New match types: Championship Scramble, Iron Survivor, Mixed Tag Team, and WarGames',
+    'Rival GM difficulty: Normal or Easy',
+    'Popularity feature',
+    'Power 25 ranking',
+    'WrestleMania Draft matches and Elimination Chamber Qualifying Matches',
 ];
 
 const MARKERS: Record<
