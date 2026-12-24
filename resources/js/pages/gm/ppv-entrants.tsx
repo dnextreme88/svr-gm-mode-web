@@ -142,11 +142,11 @@ export default function PpvEntrants() {
             <BookingSteps game={game} order={booking_order} />
             <p className="-mt-3 mb-6 max-w-2xl text-sm text-ink-dim">
                 {rumble
-                    ? 'Fifteen from each brand. No titles are on the line; the winner’s brand gets the WrestleMania main event.'
+                    ? "Fifteen from each brand. No titles are on the line; the winner's brand gets the WrestleMania main event."
                     : 'Raw vs. Smackdown as the Survivor Series main event. Eliminations by pinfall, submission, DQ or count-out. No titles can be defended.'}
                 {!rumble &&
                     qualified.length > 0 &&
-                    ` ${qualified.length} of your team qualified on the weekly shows and can’t be changed; pick the other ${needed}.`}
+                    ` ${qualified.length} of your team qualified on the weekly shows and can't be changed; pick the other ${needed}.`}
             </p>
             {/* Why the other boxes are greyed out (UI audit, 2026-11-20). */}
             <p
@@ -227,7 +227,7 @@ export default function PpvEntrants() {
                 <Panel title="Rival entrants">
                     {rival.length === 0 ? (
                         <p className="text-sm text-ink-faint">
-                            The rival GM hasn’t announced yet.
+                            The rival GM hasn't announced yet.
                         </p>
                     ) : (
                         <ul className="space-y-1 text-sm">

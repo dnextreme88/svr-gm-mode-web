@@ -63,7 +63,7 @@ describe('Rivalries rules', () => {
 });
 
 describe('Brand column (house rule, 2026-11-15)', () => {
-    it('shows the rivalry’s brand logo before the rivalry', () => {
+    it("shows the rivalry's brand logo before the rivalry", () => {
         props.rivalries = [
             {
                 id: 1,
@@ -173,7 +173,7 @@ describe('Match history (house rule, 2026-11-20)', () => {
         props.rivalries = [];
     });
 
-    it('opens the rivals’ matches with their week, PPV and outcome', async () => {
+    it("opens the rivals' matches with their week, PPV and outcome", async () => {
         const user = userEvent.setup();
         props.rivalries = [
             row({

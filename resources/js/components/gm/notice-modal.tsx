@@ -32,7 +32,7 @@ export function NoticeModal({
                 <ul className="space-y-2" aria-label="Notices">
                     {notices.map((n) => (
                         <li key={n.id}>
-                            {n.contenders} won’t get their{' '}
+                            {n.contenders} won't get their{' '}
                             <strong className="text-gold-hot">{n.title}</strong>{' '}
                             match: {n.reason}.
                         </li>

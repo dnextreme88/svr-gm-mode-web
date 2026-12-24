@@ -77,7 +77,7 @@ it('writes polite and arrogant emails at even odds', function () {
     expect($tones->unique()->sort()->values()->all())->toBe(['arrogant', 'polite']);
 });
 
-it('talks about the SummerSlam crowd race from the rival’s side', function (int $rawCrowd, int $smackdownCrowd, string $key) {
+it("talks about the SummerSlam crowd race from the rival's side", function (int $rawCrowd, int $smackdownCrowd, string $key) {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     $this->mock(SummerSlamMainEvent::class, fn ($mock) => $mock->shouldReceive('totals')->andReturn([
         'raw' => ['crowd' => $rawCrowd, 'score' => 0],

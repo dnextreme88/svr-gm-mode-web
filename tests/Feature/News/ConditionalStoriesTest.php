@@ -221,7 +221,7 @@ describe("Undertaker's lights-out", function () {
         expect(conditionalTriggers(ConditionalStory::UndertakerLightsOut))->toBeEmpty();
     })->with(['heat 59', 'no promo', 'they meet', 'steel cage']);
 
-    it('plays out in the rival’s Gauntlet bout', function () {
+    it("plays out in the rival's Gauntlet bout", function () {
         $save = GameBuilder::inSeason(raw: ['Undertaker', 'Randy Orton', 'Rey Mysterio', 'Edge', 'Kane', 'Carlito', 'Snitsky'], smackdown: ['Batista']);
         conditionalRivalry($save, 'Undertaker', 'Randy Orton');
         $slot = Card::book($save, Card::show($save), 1, Card::type('gauntlet', '6-Man Gauntlet'), [['Randy Orton'], ['Rey Mysterio'], ['Edge'], ['Kane'], ['Carlito'], ['Snitsky']]);

@@ -843,7 +843,7 @@ export function GrandSlamTable({ slams }: { slams: GrandSlam[] }) {
                 A Grand Slam champion has won a world title (WWE or World
                 Heavyweight), a secondary title (Intercontinental or United
                 States) and a tag team title (WWE or World Tag Team), on either
-                brand. The Cruiserweight and Women’s titles don’t count.
+                brand. The Cruiserweight and Women's titles don't count.
             </p>
             <div className="gm-scroll max-h-[60vh] overflow-auto">
                 <table className="gm-table" data-testid="grand-slam-table">

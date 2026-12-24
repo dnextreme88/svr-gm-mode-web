@@ -76,7 +76,7 @@ export function TitleShotReminder({
                               setError(
                                   e instanceof Error && e.message
                                       ? e.message
-                                      : 'Couldn’t book the title match. Try again, or book it by hand.',
+                                      : "Couldn't book the title match. Try again, or book it by hand.",
                               );
                           } finally {
                               setBooking(false);

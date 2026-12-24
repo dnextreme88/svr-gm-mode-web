@@ -103,7 +103,7 @@ describe('Booking order', () => {
 
         // House rule (2026-11-12): no switching between the week's cards.
         expect(
-            screen.queryByRole('list', { name: 'This week’s cards' }),
+            screen.queryByRole('list', { name: "This week's cards" }),
         ).toBeNull();
         expect(screen.getByRole('status')).toHaveTextContent(
             'Weeks start on Sunday, so Backlash airs first. This show is booked once its results are in.',
@@ -180,7 +180,7 @@ describe('Booking order', () => {
         const dialog = screen.getByRole('dialog');
         expect(dialog).toHaveTextContent('Backlash airs now');
         expect(dialog).toHaveTextContent(
-            'The weekly show is booked once the PPV’s results are in.',
+            "The weekly show is booked once the PPV's results are in.",
         );
 
         await user.click(
@@ -209,7 +209,7 @@ describe('Booking order', () => {
         await user.click(screen.getByRole('button', { name: /Air week 4/ }));
         const dialog = screen.getByRole('dialog');
         expect(dialog).toHaveTextContent('Monday Night Raw airs now');
-        expect(dialog).not.toHaveTextContent('PPV’s results');
+        expect(dialog).not.toHaveTextContent("PPV's results");
 
         await user.click(
             within(dialog).getByRole('button', { name: 'Air week 4' }),
@@ -296,7 +296,7 @@ describe('Booking order', () => {
         expect(screen.queryByTestId('repeat-warning')).toBeNull();
     });
 
-    it('won’t air the week while slots have unsaved changes, and lists them', async () => {
+    it("won't air the week while slots have unsaved changes, and lists them", async () => {
         const user = userEvent.setup();
 
         function Dirty({ slot }: { slot: string }) {

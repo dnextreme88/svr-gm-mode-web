@@ -79,7 +79,7 @@ it('skips Winner Takes All with fewer than two singles champions', function () {
     expect(MatchSlot::where('show_id', $show->id)->where('stipulation', Stipulation::WinnerTakesAll)->exists())->toBeFalse();
 });
 
-it('turns a fitting non-title match into a #1 Contender’s Match when the roll hits', function () {
+it("turns a fitting non-title match into a #1 Contender's Match when the roll hits", function () {
     $save = stipSave();
     config(['gm.ai.titles.number_one_contender_chance' => 1.0]);
     GameBuilder::giveTitle($save, 'wwe', ['Edge']);
@@ -104,7 +104,7 @@ it('turns a fitting non-title match into a #1 Contender’s Match when the roll 
     expect($slots->groupBy('show_id')->every(fn ($onCard) => $onCard->pluck('stipulation_championship_id')->duplicates()->isEmpty()))->toBeTrue();
 });
 
-it('books no #1 Contender’s Match when the roll misses', function () {
+it("books no #1 Contender's Match when the roll misses", function () {
     $save = stipSave();
     GameBuilder::giveTitle($save, 'wwe', ['Edge']);
 

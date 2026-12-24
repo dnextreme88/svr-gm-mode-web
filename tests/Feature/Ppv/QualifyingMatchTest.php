@@ -123,7 +123,7 @@ it('makes the qualifier a Normal Triple Threat before WrestleMania, and leaves o
     expect(MatchSlot::where('show_id', weeklyShow($other, Brand::Raw, 29)->id)->where('fixed_kind', FixedSlotKind::QualifyingMatch)->exists())->toBeFalse();
 });
 
-it('won’t let the qualifier be booked, cleared or moved like a normal slot', function () {
+it("won't let the qualifier be booked, cleared or moved like a normal slot", function () {
     $save = qualifierSave(30);
     $show = weeklyShow($save, Brand::Raw, 30);
     $cards = app(CardService::class);
@@ -165,7 +165,7 @@ it('books the qualifier through the series endpoint', function () {
     expect(qualifierSlot($show)->sides())->toBe([[$ids[0]], [$ids[1]], [$ids[2]]]);
 });
 
-it('won’t air the week until the player books the qualifier', function () {
+it("won't air the week until the player books the qualifier", function () {
     $save = qualifierSave(30);
     $show = weeklyShow($save, Brand::Raw, 30);
 
@@ -232,7 +232,7 @@ it('locks Survivor Series qualifiers onto the 5 vs 5 and leaves the open spots t
     expect($side)->toBe(collect([...$men, ...$others])->sort()->values()->all());
 });
 
-it('opens a seriously injured qualifier’s spot on the Survivor Series card', function () {
+it("opens a seriously injured qualifier's spot on the Survivor Series card", function () {
     $save = qualifierSave(35);
     $men = menOf($save, Brand::Raw, 2);
 
@@ -274,7 +274,7 @@ it('seats Money in the Bank qualifiers on the ladder and locks their spots', fun
     expect(fn () => app(PpvCardService::class)->setSeriesEntrants($show, 7, Brand::Raw, [$open, $men[0], collect($options['eligible'])->diff($men)->values()[1]]))->toThrow(GameRuleException::class);
 });
 
-it('keeps the rival’s qualifiers out of heavy matches until the PPV', function () {
+it("keeps the rival's qualifiers out of heavy matches until the PPV", function () {
     $save = qualifierSave(31);
     $id = menOf($save, Brand::Smackdown, 1)[0];
     PpvQualifier::create(['match_slot_id' => anySlot($save), 'save_id' => $save->id, 'season' => 1, 'ppv' => PpvKey::SurvivorSeries, 'brand' => Brand::Smackdown, 'save_wrestler_id' => $id, 'week_number' => 30]);
@@ -293,7 +293,7 @@ it('keeps the rival’s qualifiers out of heavy matches until the PPV', function
     }
 });
 
-it('randomizes the player’s qualifier with men only, never Divas (house rule, 2026-11-17)', function () {
+it("randomizes the player's qualifier with men only, never Divas (house rule, 2026-11-17)", function () {
     $save = qualifierSave(30);
     $show = weeklyShow($save, Brand::Raw, 30);
 

@@ -265,7 +265,7 @@ describe('Schedule calendar', () => {
         expect(show).toHaveAccessibleName(/this week, to book/);
     });
 
-    it('doesn’t highlight the rival’s show this week', () => {
+    it("doesn't highlight the rival's show this week", () => {
         render(<Schedule />);
 
         const cell = document.querySelector('[data-date="2005-04-29"]');
@@ -273,7 +273,7 @@ describe('Schedule calendar', () => {
         expect(cell?.className).not.toContain('gm-current-week');
     });
 
-    it('opens an aired show’s results, the rival’s included', () => {
+    it("opens an aired show's results, the rival's included", () => {
         render(<Schedule />);
 
         // A real link (UI audit, 2026-11-20): Cmd / Ctrl-click opens a tab.
@@ -282,7 +282,7 @@ describe('Schedule calendar', () => {
         ).toHaveAttribute('href', '/results/1?brand=smackdown&show=2');
     });
 
-    it('won’t simulate to the rival’s show nights', async () => {
+    it("won't simulate to the rival's show nights", async () => {
         const user = userEvent.setup();
         render(<Schedule />);
 
@@ -393,7 +393,7 @@ describe('Season welcome (house rule, 2026-11-16)', () => {
         const dialog = screen.getByRole('dialog');
         expect(dialog).toHaveTextContent('Welcome to Season 2');
         await user.click(
-            within(dialog).getByRole('button', { name: 'Let’s go' }),
+            within(dialog).getByRole('button', { name: "Let's go" }),
         );
         expect(screen.queryByRole('dialog')).toBeNull();
 

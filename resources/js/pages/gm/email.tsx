@@ -467,7 +467,7 @@ export default function Inbox() {
                 open={confirming === 'all'}
                 danger
                 title="Delete emails"
-                message={`Delete ${scopeText}? This can’t be undone.`}
+                message={`Delete ${scopeText}? This can't be undone.`}
                 confirmLabel="Delete"
                 busy={busy === 'delete-all'}
                 busyText="Deleting…"
@@ -478,7 +478,7 @@ export default function Inbox() {
                 open={confirming === 'one' && selected !== null}
                 danger
                 title="Delete email"
-                message={`Delete “${selected?.subject ?? ''}”? This can’t be undone.`}
+                message={`Delete "${selected?.subject ?? ''}"? This can't be undone.`}
                 confirmLabel="Delete"
                 busy={busy === 'delete-one'}
                 busyText="Deleting…"

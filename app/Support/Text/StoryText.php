@@ -33,7 +33,7 @@ final class StoryText
         $text = preg_replace('/[.!?]+/', '.', $text) ?? $text;
 
         // preg_match_all only fails on a bad pattern or invalid UTF-8.
-        $count = preg_match_all('/\.(?=["”’\')]*(\s|$))/u', $text);
+        $count = preg_match_all('/\.(?=["\x{201D}\x{2019}\')]*(\s|$))/u', $text);
 
         return $count === false ? 0 : $count;
     }

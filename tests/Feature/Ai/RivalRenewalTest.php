@@ -189,7 +189,7 @@ it('falls back to an 80% re-sign for everyone else', function () {
     expect(renewed($save, 'Edge'))->toBeNull();
 });
 
-it('decides nothing before the contract’s final week', function () {
+it("decides nothing before the contract's final week", function () {
     $save = renewSave();
     Contract::where('save_id', $save->id)->update(['weeks_remaining' => 2]);
 

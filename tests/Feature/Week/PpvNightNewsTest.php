@@ -29,7 +29,7 @@ use Tests\Support\GameBuilder;
 const NIGHT_BACKLASH = 4;
 const NIGHT_MANIA = 52;
 
-it('opens the News after the player’s PPV night with only that night’s news, then Continue books the weekly show', function () {
+it("opens the News after the player's PPV night with only that night's news, then Continue books the weekly show", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane', 'Christian', 'Chris Jericho'], smackdown: ['Batista', 'JBL']);
     $save->update(['current_week' => NIGHT_BACKLASH]);
     app(ShowScheduler::class)->ensureWeek($save, NIGHT_BACKLASH);
@@ -74,7 +74,7 @@ it('gives WrestleMania week no weekly shows', function () {
         ->toBe([ShowType::Ppv]);
 });
 
-it('closes the season into the WrestleMania season draft on WrestleMania’s main event, then the News, then welcomes the new season', function () {
+it("closes the season into the WrestleMania season draft on WrestleMania's main event, then the News, then welcomes the new season", function () {
     $save = GameBuilder::inSeason(size: 16, player: Brand::Smackdown);
     GameBuilder::giveTitle($save, 'wwe', ['John Cena']);
     GameBuilder::giveTitle($save, 'world_heavyweight', ['Batista']);

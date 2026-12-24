@@ -17,7 +17,7 @@ it('shows no attendance before anything has aired', function () {
     expect(app(GamePresenter::class)->shell($save)['last_attendance'])->toBeNull();
 });
 
-it('shows the crowd at the player brand’s latest aired show, not the rival’s', function () {
+it("shows the crowd at the player brand's latest aired show, not the rival's", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     Card::show($save, Brand::Raw)->update(['status' => ShowStatus::Aired, 'attendance' => 15_050]);
     Card::show($save, Brand::Smackdown)->update(['status' => ShowStatus::Aired, 'attendance' => 19_000]);

@@ -7,11 +7,11 @@ type Props = { status: number };
 const COPY: Record<number, { title: string; body: string }> = {
     403: {
         title: 'Not allowed',
-        body: 'That page isn’t open to you right now.',
+        body: "That page isn't open to you right now.",
     },
     404: {
         title: 'Page not found',
-        body: 'There’s no page here. The career or show may have been deleted, or the link is out of date.',
+        body: "There's no page here. The career or show may have been deleted, or the link is out of date.",
     },
     500: {
         title: 'Something went wrong',

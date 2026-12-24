@@ -124,7 +124,7 @@ describe('Royal Rumble', function () {
         expect(app(PpvCardService::class)->rumbleEntrantsFor(interbrandShow($save, RUMBLE_WEEK), Brand::Raw))->toBe(12);
     });
 
-    it('never picks a Diva as a random entrant and doesn’t count Divas toward the 15', function () {
+    it("never picks a Diva as a random entrant and doesn't count Divas toward the 15", function () {
         $save = ppvSave(RUMBLE_WEEK, size: 12);
 
         foreach (['Trish Stratus', 'Lita', 'Victoria'] as $diva) {
@@ -212,7 +212,7 @@ describe('WrestleMania', function () {
         return $save->refresh();
     }
 
-    it('is one 8-match card: the Rumble winner’s brand books 1, 3 and the main event, the other brand 2, 4, then the series 5–7 (house rule, 2026-11-15)', function () {
+    it("is one 8-match card: the Rumble winner's brand books 1, 3 and the main event, the other brand 2, 4, then the series 5–7 (house rule, 2026-11-15)", function () {
         $save = maniaSave(); // Edge, Raw, won the Rumble
         $show = interbrandShow($save, MANIA_WEEK);
         $slots = MatchSlot::where('show_id', $show->id)->orderBy('position')->get();
@@ -235,7 +235,7 @@ describe('WrestleMania', function () {
             ->and($slots->firstWhere('position', 8)->owner_brand)->toBe(Brand::Smackdown);
     });
 
-    it('puts the Royal Rumble winner against their brand’s world champion with the title on the line', function () {
+    it("puts the Royal Rumble winner against their brand's world champion with the title on the line", function () {
         $save = maniaSave('Edge');
         $main = MatchSlot::with('participants.saveWrestler.wrestler')->where('show_id', interbrandShow($save, MANIA_WEEK)->id)->where('position', 8)->sole();
 
@@ -245,7 +245,7 @@ describe('WrestleMania', function () {
             ->and($main->participants->map(fn ($p) => $p->saveWrestler->wrestler->name)->sort()->values()->all())->toBe(['Edge', 'John Cena']);
     });
 
-    it('falls back to a normal slot for the winner’s brand when either is seriously injured', function () {
+    it("falls back to a normal slot for the winner's brand when either is seriously injured", function () {
         $save = GameBuilder::inSeason(size: 16);
         GameBuilder::giveTitle($save, 'wwe', ['John Cena']);
         Season::where('save_id', $save->id)->update(['royal_rumble_winner_id' => GameBuilder::wrestler($save, 'Edge')->id]);
@@ -260,7 +260,7 @@ describe('WrestleMania', function () {
             ->and($main->participants()->count())->toBe(0);
     });
 
-    it('has the rival pick its series entrants and leaves the player’s spots empty, all bookable non-champions (house rule, 2026-11-15)', function () {
+    it("has the rival pick its series entrants and leaves the player's spots empty, all bookable non-champions (house rule, 2026-11-15)", function () {
         $save = GameBuilder::inSeason(size: 16);
         GameBuilder::giveTitle($save, 'wwe', ['John Cena']);
         GameBuilder::giveTitle($save, 'world_heavyweight', ['Batista']);
@@ -289,7 +289,7 @@ describe('WrestleMania', function () {
             ->and(count($ids))->toBe(count(array_unique($ids)));
     });
 
-    it('scores the series 2 of 3, counting Money in the Bank for the retriever’s brand', function () {
+    it("scores the series 2 of 3, counting Money in the Bank for the retriever's brand", function () {
         $save = maniaSave();
         $show = interbrandShow($save, MANIA_WEEK);
         $series = app(PpvCardService::class)->seriesSlots($show);
@@ -314,7 +314,7 @@ describe('WrestleMania', function () {
             ->and(MoneyInTheBank::where('save_wrestler_id', $mitbWinner)->sole()->brand)->toBe(Brand::Smackdown);
     });
 
-    it('resets the season after WrestleMania without a new budget grant and expires last year’s briefcase', function () {
+    it("resets the season after WrestleMania without a new budget grant and expires last year's briefcase", function () {
         $save = maniaSave();
         $old = app(MitbService::class)->award($save, GameBuilder::wrestler($save, 'Kane'), 10);
 
@@ -563,7 +563,7 @@ describe('WrestleMania season draft', function () {
         expect($picked->count())->toBeGreaterThan(1);
     });
 
-    it('voids a drafted briefcase holder’s Money in the Bank', function () {
+    it("voids a drafted briefcase holder's Money in the Bank", function () {
         $save = redraftSave(Brand::Raw, size: 3);
         $briefcases = SaveWrestler::where('save_id', $save->id)->where('brand', Brand::Smackdown)->where('id', '!=', GameBuilder::wrestler($save, 'Batista')->id)->get()
             ->map(fn ($w) => app(MitbService::class)->award($save, $w, 52));
@@ -597,7 +597,7 @@ describe('WrestleMania season draft', function () {
             ->and(NewsEvent::where('save_id', $save->id)->where('type', NewsEventType::RedraftResults)->exists())->toBeFalse();
     });
 
-    it('puts the WrestleMania season draft first and each brand’s last WrestleMania match on its card', function () {
+    it("puts the WrestleMania season draft first and each brand's last WrestleMania match on its card", function () {
         $save = maniaSave();
         resolveWeek($save);
         $service = app(ReDraftService::class);
@@ -638,7 +638,7 @@ describe('WrestleMania season draft', function () {
         expect($save->refresh()->stage)->toBe(SaveStage::InSeason);
     });
 
-    it('lists every WrestleMania season draft move on the superstar’s profile: from, to, season and that brand’s pick', function () {
+    it("lists every WrestleMania season draft move on the superstar's profile: from, to, season and that brand's pick", function () {
         $save = redraftSave(Brand::Raw, immunity: Brand::Raw);
         app(ReDraftService::class)->run($save);
         $picks = redraftPicks($save)->where('skipped', false)->values();

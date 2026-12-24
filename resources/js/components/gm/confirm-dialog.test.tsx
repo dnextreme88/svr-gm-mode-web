@@ -49,7 +49,7 @@ describe('ConfirmDialog', () => {
         expect(onCancel).toHaveBeenCalled();
     });
 
-    it('focuses Cancel first in a danger dialog, so Enter doesn’t destroy (UI audit, 2026-11-20)', () => {
+    it("focuses Cancel first in a danger dialog, so Enter doesn't destroy (UI audit, 2026-11-20)", () => {
         render(
             <ConfirmDialog
                 open

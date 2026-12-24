@@ -16,7 +16,7 @@ use Tests\Support\GameBuilder;
 | to the headlines and stories and the ticker lists the week before's show.
 */
 
-it('lists every match on the brand’s weekly show, in card order', function () {
+it("lists every match on the brand's weekly show, in card order", function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane', 'Carlito', 'Chris Masters'], smackdown: ['Batista']);
     $show = Card::show($save, Brand::Raw);
@@ -35,7 +35,7 @@ it('lists every match on the brand’s weekly show, in card order', function () 
     ]);
 });
 
-it('lists the week before’s weekly show in a week the brand is on a PPV', function () {
+it("lists the week before's weekly show in a week the brand is on a PPV", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     $calendar = app(CalendarService::class);
     $ppvWeek = collect(range(2, 10))->first(fn (int $w): bool => $calendar->ppvForWeek($w, Brand::Raw) !== null);

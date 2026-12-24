@@ -89,7 +89,7 @@ it('keeps the title with the champion when the challenger wins the PPV main even
         ->and(ppvHeadline($save)['summary'])->toStartWith('Backlash main event: John Cena defeats Edge by disqualification, but the WWE Championship stays put!');
 });
 
-it('puts every PPV’s buzz on the WWE card, brand PPVs included', function () {
+it("puts every PPV's buzz on the WWE card, brand PPVs included", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     $save->update(['current_week' => PPV_WEEK - 1]);
 

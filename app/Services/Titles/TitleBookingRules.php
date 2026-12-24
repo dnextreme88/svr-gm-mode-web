@@ -171,7 +171,7 @@ class TitleBookingRules
         }
 
         if ($this->lastChance->isLockedOut($reign, $contenders)) {
-            throw new GameRuleException('A Last Chance loser can’t chase this champion again until the title changes hands.');
+            throw new GameRuleException("A Last Chance loser can't chase this champion again until the title changes hands.");
         }
 
         if ($this->contention->contendership($show->game, $championship->id) !== null) {
@@ -188,7 +188,7 @@ class TitleBookingRules
     private function validateWinnerTakesAll(Show $show, int $position, Booking $booking, Collection $wrestlers, ?Brand $brand): void
     {
         if ($booking->titleChampionshipId !== null) {
-            throw new GameRuleException('Winner Takes All puts every champion’s titles on the line: don’t pick one title.');
+            throw new GameRuleException("Winner Takes All puts every champion's titles on the line: don't pick one title.");
         }
 
         $sides = $booking->matchType->sides;
@@ -207,7 +207,7 @@ class TitleBookingRules
                 $wrestler = $wrestlers->get($id);
 
                 throw new GameRuleException($wrestler?->wrestler->roster_type === RosterType::Diva
-                    ? 'The Women’s Championship can’t be contested in Winner Takes All.'
+                    ? "The Women's Championship can't be contested in Winner Takes All."
                     : "{$wrestler?->name()} doesn't hold a title: everyone in Winner Takes All must be a champion.");
             }
         }
@@ -227,7 +227,7 @@ class TitleBookingRules
             }
 
             if ($this->contention->contendership($save, $championshipId) !== null || $this->contention->earnedShot($save, $championshipId) !== null) {
-                throw new GameRuleException("The {$championship->name} has a title shot waiting, so it can’t be put up in Winner Takes All.");
+                throw new GameRuleException("The {$championship->name} has a title shot waiting, so it can't be put up in Winner Takes All.");
             }
         }
     }
@@ -241,7 +241,7 @@ class TitleBookingRules
     private function validateNumberOneContender(Show $show, int $position, Booking $booking, Collection $wrestlers, ?Brand $brand): void
     {
         if ($booking->titleChampionshipId !== null) {
-            throw new GameRuleException('A #1 Contender’s Match has no title on the line.');
+            throw new GameRuleException("A #1 Contender's Match has no title on the line.");
         }
 
         $championship = $booking->stipulationChampionshipId === null ? null : Championship::find($booking->stipulationChampionshipId);
@@ -265,14 +265,14 @@ class TitleBookingRules
 
         if (array_unique($sides) !== [$size] || count($sides) < 2 || ($championship->is_tag && count($sides) > 3 && ! $gauntlet)) {
             throw new GameRuleException($championship->is_tag
-                ? "A #1 Contender’s Match for the {$championship->name} is 2 vs 2, 2 vs 2 vs 2 or a Tornado Tag Turmoil."
-                : "A #1 Contender’s Match for the {$championship->name} has one superstar per side.");
+                ? "A #1 Contender's Match for the {$championship->name} is 2 vs 2, 2 vs 2 vs 2 or a Tornado Tag Turmoil."
+                : "A #1 Contender's Match for the {$championship->name} has one superstar per side.");
         }
 
         $competitors = $booking->competitorIds();
 
         if (array_intersect($competitors, $reign->holderIds()) !== []) {
-            throw new GameRuleException("{$reign->holderName()} can’t be in a #1 Contender’s Match for their own title.");
+            throw new GameRuleException("{$reign->holderName()} can't be in a #1 Contender's Match for their own title.");
         }
 
         foreach ($competitors as $id) {
@@ -300,7 +300,7 @@ class TitleBookingRules
             ->exists();
 
         if ($another) {
-            throw new GameRuleException("There’s already a #1 Contender’s Match for the {$championship->name} on this card.");
+            throw new GameRuleException("There's already a #1 Contender's Match for the {$championship->name} on this card.");
         }
     }
 

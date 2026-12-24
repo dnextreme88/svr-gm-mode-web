@@ -47,7 +47,7 @@ function liveWeek(string $seed = GameBuilder::SEED): array
     return [$save, $first, $second];
 }
 
-it('waits for the player’s matches and airs the rival’s later show on its own', function () {
+it("waits for the player's matches and airs the rival's later show on its own", function () {
     [$save, $first, $second] = liveWeek();
 
     live()->begin($save);
@@ -68,7 +68,7 @@ it('waits for the player’s matches and airs the rival’s later show on its ow
     expect($smackdown->refresh()->status)->toBe(ShowStatus::Aired);
 });
 
-it('decides the player’s matches in air order only', function () {
+it("decides the player's matches in air order only", function () {
     [$save, $first, $second] = liveWeek();
     live()->begin($save);
 
@@ -226,7 +226,7 @@ it('airs live through HTTP: Air week, decide, Simulate all', function () {
     expect($save->refresh()->current_week)->toBe(2);
 });
 
-it('holds roster moves until the week’s results are in', function () {
+it("holds roster moves until the week's results are in", function () {
     [$save] = liveWeek();
     live()->begin($save);
 

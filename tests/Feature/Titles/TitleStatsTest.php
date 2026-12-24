@@ -75,7 +75,7 @@ it('counts tag reigns by superstar and by team, named individually', function ()
         ->and($stats['defenses'])->toBe(2);
 });
 
-it('names a faction’s reigns by its members, so the records survive it disbanding', function () {
+it("names a faction's reigns by its members, so the records survive it disbanding", function () {
     $save = tagSave();
     // Matt & Jeff Hardy are Team Xtreme; the records still say their names.
     statReign($save, 'world_tag_team', ['Jeff Hardy', 'Matt Hardy'], 1, 3);

@@ -49,7 +49,7 @@ it('fills every card of an empty week', function () {
         ->and($page['ticker'])->toBeEmpty();
 });
 
-it('opens season 1, week 1 with Vince McMahon’s welcome as the WWE headline', function () {
+it("opens season 1, week 1 with Vince McMahon's welcome as the WWE headline", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista', 'JBL']);
 
     quietWeek($save);
@@ -126,7 +126,7 @@ it('spends a week at WWE HQ without champions, and warns when money is low', fun
         ->and($spotlight->payload['budget'])->toContain('$400,000');
 });
 
-it('recaps a superstar’s last match and reports recent injuries', function () {
+it("recaps a superstar's last match and reports recent injuries", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
     Card::book($save, Card::show($save), 1, Card::singles(), [['Edge'], ['Kane']]);
     FixedOutcomes::queue('Edge');

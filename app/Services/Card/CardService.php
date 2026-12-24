@@ -43,7 +43,7 @@ class CardService
         $slot = $this->slot($show, $position);
 
         if ($slot->isFixed()) {
-            throw new GameRuleException('That slot is fixed and can’t be rebooked.');
+            throw new GameRuleException("That slot is fixed and can't be rebooked.");
         }
 
         if ($bookingBrand !== null && $slot->owner_brand !== null && $slot->owner_brand !== $bookingBrand) {
@@ -94,7 +94,7 @@ class CardService
         sort($sorted);
 
         if ($sorted !== $current) {
-            throw new GameRuleException('That order doesn’t match the card’s matches.');
+            throw new GameRuleException("That order doesn't match the card's matches.");
         }
 
         foreach ($order as $index => $from) {
@@ -104,7 +104,7 @@ class CardService
                 && ($bookingBrand === null || $slot->owner_brand === null || $slot->owner_brand === $bookingBrand);
 
             if ($from !== $to && ! $movable) {
-                throw new GameRuleException("Match {$from} can’t move: it’s fixed on this card.");
+                throw new GameRuleException("Match {$from} can't move: it's fixed on this card.");
             }
         }
 
@@ -129,7 +129,7 @@ class CardService
         $slot = $this->slot($show, $position);
 
         if ($slot->isFixed()) {
-            throw new GameRuleException('That slot is fixed and can’t be cleared.');
+            throw new GameRuleException("That slot is fixed and can't be cleared.");
         }
 
         if ($bookingBrand !== null && $slot->owner_brand !== null && $slot->owner_brand !== $bookingBrand) {

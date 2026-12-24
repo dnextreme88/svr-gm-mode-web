@@ -200,7 +200,7 @@ describe('Factions page', () => {
         await user.type(screen.getByRole('searchbox'), 'nobody');
 
         expect(
-            screen.getByText('No faction has a member matching “nobody”.'),
+            screen.getByText('No faction has a member matching "nobody".'),
         ).toBeInTheDocument();
     });
 

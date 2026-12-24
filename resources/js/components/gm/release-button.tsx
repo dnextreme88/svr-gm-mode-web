@@ -50,7 +50,7 @@ export function ReleaseButton({
                     `${name} goes to Free Agency, where any brand can sign them. Any title they hold will be vacated. ${
                         fee !== undefined && fee !== null && fee > 0
                             ? `You get ${formatMoney(fee)} back for the weeks left on their contract.`
-                            : 'You get back what’s left of their contract.'
+                            : "You get back what's left of their contract."
                     }`
                 }
                 confirmLabel="Release"

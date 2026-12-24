@@ -270,7 +270,7 @@ describe('PromoSlots', () => {
         expect(screen.queryByText('Unsaved changes')).toBeNull();
     });
 
-    it('won’t put the same wrestler in two promos of the same type', async () => {
+    it("won't put the same wrestler in two promos of the same type", async () => {
         const { user } = setup([
             {
                 ...emptySlot(1),
@@ -597,7 +597,7 @@ describe('PromoSlots', () => {
 });
 
 describe('Inactive Superstar fatigue (house rule, 2026-11-17)', () => {
-    it('shows the picked superstar’s fatigue beside the picker', () => {
+    it("shows the picked superstar's fatigue beside the picker", () => {
         setup([
             {
                 ...emptySlot(1),

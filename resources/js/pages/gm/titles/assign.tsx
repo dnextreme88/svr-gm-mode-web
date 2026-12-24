@@ -93,7 +93,7 @@ export default function AssignTitles() {
             <p className="-mt-3 mb-6 max-w-2xl text-sm text-ink-dim">
                 {initial
                     ? 'Decide each title in turn: crown a champion or leave it vacant. Each assignment opens reign #1. A superstar can only hold one title.'
-                    : 'Award a vacant title. A superstar can only be awarded a title if they don’t already hold one.'}
+                    : "Award a vacant title. A superstar can only be awarded a title if they don't already hold one."}
             </p>
 
             {initial ? (
@@ -233,7 +233,7 @@ function CrownSteps({
                 <Panel title="Review your champions">
                     <p className="mb-3 text-sm text-ink-dim">
                         Every title is decided. Change any of them, or start the
-                        season when you’re ready.
+                        season when you're ready.
                     </p>
                     <ul
                         className="divide-y divide-white/5"

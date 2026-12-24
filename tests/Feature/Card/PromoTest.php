@@ -107,7 +107,7 @@ it('gambles Merchandise Sponsorship: a drawn payout, paid only on a success', fu
     'falls through' => [0.0, []],
 ]);
 
-it('draws Merchandise’s chance and payout separately, each with equal odds', function () {
+it("draws Merchandise's chance and payout separately, each with equal odds", function () {
     $chances = [];
     $payouts = [];
     $save = GameBuilder::newSave();
@@ -314,7 +314,7 @@ describe('Call-out (house rule, 2026-11-15)', function () {
     });
 });
 
-it('keeps two rival Divas’ rivalry going with a Bikini Contest (house rule, 2026-11-15)', function () {
+it("keeps two rival Divas' rivalry going with a Bikini Contest (house rule, 2026-11-15)", function () {
     $save = GameBuilder::inSeason(raw: ['Trish Stratus', 'Victoria', 'Edge'], smackdown: ['Batista']);
     app(RivalryService::class)->start($save, GameBuilder::wrestler($save, 'Trish Stratus')->id, GameBuilder::wrestler($save, 'Victoria')->id, 1);
     Rivalry::query()->update(['heat' => 30]);

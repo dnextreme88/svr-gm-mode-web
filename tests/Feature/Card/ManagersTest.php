@@ -44,7 +44,7 @@ it('has Randomize fill every manager slot of a w/Manager type', function () {
     }
 });
 
-it('names each side’s manager on the results', function () {
+it("names each side's manager on the results", function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(raw: ['Shelton Benjamin', 'Snitsky', 'Eugene'], smackdown: ['Batista']);
     $slot = Card::book($save, Card::show($save), 1, Card::type('single', 'Single vs. w/ Manager'), [['Shelton Benjamin'], ['Snitsky']], [1 => 'Eugene']);
@@ -77,7 +77,7 @@ it('gives a manager the win or the loss with their side, but no streak or fatigu
         ->and([$kane->fatigue, $eugene->fatigue])->toBe([0, 0]);
 });
 
-it('names each side’s manager on a match still to be decided', function () {
+it("names each side's manager on a match still to be decided", function () {
     $save = GameBuilder::inSeason(raw: ['Shelton Benjamin', 'Snitsky', 'Eugene'], smackdown: ['Batista']);
     $slot = Card::book($save, Card::show($save), 1, Card::type('single', 'Single vs. w/ Manager'), [['Shelton Benjamin'], ['Snitsky']], [1 => 'Eugene']);
 

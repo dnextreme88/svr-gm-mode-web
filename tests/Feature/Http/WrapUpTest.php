@@ -22,7 +22,7 @@ function airedWeek(): Save
     return $save->refresh();
 }
 
-it('opens the week just aired’s Financials in wrap-up mode', function () {
+it("opens the week just aired's Financials in wrap-up mode", function () {
     $save = airedWeek();
 
     $this->get(route('gm.financials', ['save' => $save, 'wrap' => 1]))
@@ -33,7 +33,7 @@ it('opens the week just aired’s Financials in wrap-up mode', function () {
         ->assertInertia(fn (Assert $page) => $page->where('wrap_up', false));
 });
 
-it('keeps wrap-up mode on the rival’s Financials for the week just aired', function () {
+it("keeps wrap-up mode on the rival's Financials for the week just aired", function () {
     $save = airedWeek();
     $rival = $save->player_brand->value === 'raw' ? 'smackdown' : 'raw';
 
@@ -44,7 +44,7 @@ it('keeps wrap-up mode on the rival’s Financials for the week just aired', fun
             ->where('statement.week', $save->current_week - 1));
 });
 
-it('sends the News’ Continue to the inbox in wrap-up mode', function () {
+it("sends the News' Continue to the inbox in wrap-up mode", function () {
     $save = airedWeek();
 
     $this->get(route('gm.news', ['save' => $save, 'wrap' => 1]))
@@ -58,7 +58,7 @@ it('sends the News’ Continue to the inbox in wrap-up mode', function () {
             ->where('continue_to.url', route('gm.email', $save)));
 });
 
-it('marks the week just aired’s emails as new in the inbox in wrap-up mode', function () {
+it("marks the week just aired's emails as new in the inbox in wrap-up mode", function () {
     $save = airedWeek();
 
     $this->get(route('gm.email', ['save' => $save, 'wrap' => 1]))

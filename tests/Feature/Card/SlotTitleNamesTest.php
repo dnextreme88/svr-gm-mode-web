@@ -26,7 +26,7 @@ it('names the title on the line and its brand', function () {
         ->and($view['title_brand'])->toBe('raw');
 });
 
-it('names a stipulation’s title and the brand that booked it', function () {
+it("names a stipulation's title and the brand that booked it", function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(raw: ['Kane', 'Eugene', 'Batista'], smackdown: ['Edge']);
     $reign = GameBuilder::giveTitle($save, 'wwe', ['Batista']);

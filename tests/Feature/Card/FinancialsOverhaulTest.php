@@ -57,12 +57,12 @@ it('charges nothing when a contract simply runs out', function () {
     expect(LedgerEntry::where('save_id', $save->id)->where('category', LedgerCategory::ReleaseFee)->exists())->toBeFalse();
 });
 
-it('refuses a signing the brand can’t cover', function () {
+it("refuses a signing the brand can't cover", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     $save->brand(Brand::Raw)->update(['budget' => 50_000]);
 
     app(ContractService::class)->signFreeAgent($save->refresh(), GameBuilder::wrestler($save, 'Kane'), Brand::Raw, ContractLength::OneYear, 1);
-})->throws(GameRuleException::class, 'can’t afford');
+})->throws(GameRuleException::class, "can't afford");
 
 describe('reordering matches', function () {
     it('moves a match and the others around it', function () {
@@ -85,7 +85,7 @@ describe('reordering matches', function () {
         app(CardService::class)->reorder($show, [2, 1, 3, 4, 5, 6], Brand::Raw);
     })->throws(GameRuleException::class, 'fixed');
 
-    it('refuses an order that isn’t the card’s matches', function () {
+    it("refuses an order that isn't the card's matches", function () {
         $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
 
         app(CardService::class)->reorder(Card::show($save), [1, 2, 3], Brand::Raw);
@@ -119,7 +119,7 @@ describe('Preset and rivalries', function () {
         return $save->refresh();
     }
 
-    it('books up to 3 of the brand’s rivalries, each pair in one match', function () {
+    it("books up to 3 of the brand's rivalries, each pair in one match", function () {
         $save = overhaulRivalSave();
         $result = app(CardRandomizer::class)->preset(Card::show($save), $save->rng('preset.test', 1), Brand::Raw, replace: true);
 
@@ -230,7 +230,7 @@ describe('superstar profile', function () {
             ->and($cashIn['url'])->toContain('match='.$slot->id);
     });
 
-    it('shows the profile’s salary, release fee, injuries and special info', function () {
+    it("shows the profile's salary, release fee, injuries and special info", function () {
         $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
         $edge = GameBuilder::wrestler($save, 'Edge');
 

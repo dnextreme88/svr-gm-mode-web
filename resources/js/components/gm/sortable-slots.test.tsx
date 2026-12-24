@@ -99,7 +99,7 @@ describe('dropTarget (2026-11-15)', () => {
         ['5', rect(800)],
     ]);
 
-    it('lands on the match under the pointer, not the dragged card’s centre', () => {
+    it("lands on the match under the pointer, not the dragged card's centre", () => {
         // Match 5 held by its handle over Match 3's header: the card's centre
         // is down by Match 4, but the pointer is on Match 3.
         const hits = dropTarget({

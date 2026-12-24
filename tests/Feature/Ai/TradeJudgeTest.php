@@ -53,7 +53,7 @@ function judge(): AiTradeJudge
     return app(AiTradeJudge::class);
 }
 
-it('scores each wrestler from the rival’s point of view, by category', function () {
+it("scores each wrestler from the rival's point of view, by category", function () {
     // Raw is the rival, so Divas are its focus class.
     $save = GameBuilder::inSeason(
         raw: ['Trish Stratus', 'Kane'],
@@ -85,7 +85,7 @@ it('scores form: win streaks per 5, a flat losing-streak penalty and minor injur
         ->and(judge()->breakdown($save, Brand::Raw, idsOf($save, 'Kane')))->toMatchArray(['base' => 1, 'minor_injury' => -1]);
 });
 
-it('counts world title reigns on the wrestler’s own brand in bands, and repeat other titles', function () {
+it("counts world title reigns on the wrestler's own brand in bands, and repeat other titles", function () {
     $save = GameBuilder::inSeason(raw: ['Kane'], smackdown: ['Edge', 'Batista', 'Snitsky', 'Orlando Jordan'], player: Brand::Smackdown);
     // SmackDown's world title is the World Heavyweight. Edge's WWE reigns
     // (Raw's world title) don't count toward it, and aren't "other" titles.
@@ -121,7 +121,7 @@ it('accepts an even fair offer at 75%, more the further ahead the rival comes ou
         ->and($unfair['gives']['total'])->toBe(3);
 });
 
-it('values a wrestler whose tag team partner is on the rival’s roster', function () {
+it("values a wrestler whose tag team partner is on the rival's roster", function () {
     // The rival (Raw) has Matt Hardy; Jeff Hardy is the player's.
     $save = GameBuilder::inSeason(raw: ['Matt Hardy', 'Kane'], smackdown: ['Jeff Hardy', 'Snitsky'], player: Brand::Smackdown);
 

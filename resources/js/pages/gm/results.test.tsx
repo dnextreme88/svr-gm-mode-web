@@ -205,7 +205,7 @@ afterEach(() => {
 });
 
 describe('Results page', () => {
-    it('continues to the week’s Financials from the week just aired, and says so (2026-11-17)', async () => {
+    it("continues to the week's Financials from the week just aired, and says so (2026-11-17)", async () => {
         const user = userEvent.setup();
         page.props = {
             ...props,
@@ -305,7 +305,7 @@ describe('Results page', () => {
         );
     });
 
-    it('opens a result’s card from its chevron and steps through with the arrows', async () => {
+    it("opens a result's card from its chevron and steps through with the arrows", async () => {
         const user = userEvent.setup();
         render(<Results />);
 
@@ -438,7 +438,7 @@ describe('Results page', () => {
         );
     });
 
-    it('shows a PPV night’s fatigue in two stages, before anyone recovers', () => {
+    it("shows a PPV night's fatigue in two stages, before anyone recovers", () => {
         vi.useFakeTimers();
         page.props = {
             ...props,
@@ -541,7 +541,7 @@ describe('Results page', () => {
         expect(ryder).toHaveTextContent('60% → 80% → 60%');
     });
 
-    it('animates each wrestler’s fatigue: going in, after the show, after recovery', () => {
+    it("animates each wrestler's fatigue: going in, after the show, after recovery", () => {
         vi.useFakeTimers();
         render(<Results />);
 
@@ -594,7 +594,7 @@ describe('Results page', () => {
         ).toContain('size-6');
     });
 
-    it('draws M1, M2… in the win condition’s grey, not as a red chip', () => {
+    it("draws M1, M2… in the win condition's grey, not as a red chip", () => {
         render(<Results />);
 
         const label = screen.getByTestId('match-label-7-1');
@@ -791,7 +791,7 @@ describe('Results page', () => {
             );
         });
 
-        it('can’t open a match still waiting its turn', async () => {
+        it("can't open a match still waiting its turn", async () => {
             page.props = live();
             const user = userEvent.setup();
             render(<Results />);

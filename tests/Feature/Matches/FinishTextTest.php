@@ -179,7 +179,7 @@ describe('Captain Fall', function () {
             ->toMatch("/^(Tommy Dreamer|Christian)'s team wins as (Christian|Tommy Dreamer), the captain of the opposing team, deliberately gets counted-out\\.$/");
     });
 
-    it('names the weapon behind a captain’s DQ', function () {
+    it("names the weapon behind a captain's DQ", function () {
         onlyFinish(FinishEvent::ForeignObject);
 
         expect(app(MatchResolver::class)->resolve(captainSlot(), new SeededRng('cf-fo'), collect())->summary)

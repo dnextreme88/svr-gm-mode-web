@@ -583,7 +583,7 @@ export default function Financials() {
             <div key={brand} className="animate-gm-fade-in">
                 {!mine && (
                     <p className="-mt-3 mb-6 text-sm text-ink-dim">
-                        You’re looking at the rival GM’s books. They’re
+                        You're looking at the rival GM's books. They're
                         read-only.
                     </p>
                 )}
@@ -591,9 +591,9 @@ export default function Financials() {
                 {mine && game.deficit.blocked && (
                     <Panel title="The board wants a plan" className="mb-6">
                         <p className="mb-4 text-sm text-ink-dim">
-                            You’ve run a deficit for{' '}
+                            You've run a deficit for{' '}
                             {pluralize(game.deficit.weeks, 'week')}. Pick how
-                            you’ll recover before the next show airs.
+                            you'll recover before the next show airs.
                         </p>
                         <div className="grid gap-3 md:grid-cols-3">
                             {deficit_choices.map((choice) => (
@@ -684,12 +684,12 @@ export default function Financials() {
                 {(statement.starting_budget ?? 0) > 0 && (
                     <p className="-mt-3 mb-6 text-sm text-ink-dim">
                         Week {statement.season_week} also opened{' '}
-                        {mine ? 'your' : 'the rival’s'} budget with{' '}
+                        {mine ? 'your' : "the rival's"} budget with{' '}
                         <span className="gm-num text-ink">
                             {formatMoney(statement.starting_budget ?? 0)}
                         </span>
-                        . That’s {mine ? 'your' : 'its'} starting balance, so it
-                        isn’t counted as income.
+                        . That's {mine ? 'your' : 'its'} starting balance, so it
+                        isn't counted as income.
                     </p>
                 )}
 

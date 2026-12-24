@@ -424,7 +424,7 @@ export default function Draft() {
             {concluded && (
                 <LoadingOverlay
                     testId="draft-concluded"
-                    text="Draft picks are finished. You may now assign your brand’s champions."
+                    text="Draft picks are finished. You may now assign your brand's champions."
                 />
             )}
             <SetupSteps current={1} />

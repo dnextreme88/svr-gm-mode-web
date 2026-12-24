@@ -31,7 +31,7 @@ function openComplaint(SaveWrestler $w, MoraleComplaintType $type): ?MoraleCompl
     return MoraleComplaint::where('save_wrestler_id', $w->id)->where('type', $type)->whereNull('resolved_week')->first();
 }
 
-it('answers a title match complaint with a #1 Contender’s Match, even a loss', function () {
+it("answers a title match complaint with a #1 Contender's Match, even a loss", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane', 'John Cena'], smackdown: ['Batista']);
     GameBuilder::giveTitle($save, 'wwe', ['John Cena']);
     $edge = GameBuilder::wrestler($save, 'Edge');

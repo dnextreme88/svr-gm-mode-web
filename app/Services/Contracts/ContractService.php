@@ -284,7 +284,7 @@ class ContractService
         $quote = $this->pricing->quote($wrestler->wrestler, $length);
 
         if ($checkBudget && $this->ledger->budget($save, $brand) < $quote['total']) {
-            throw new GameRuleException("{$brand->label()} can’t afford {$wrestler->name()} for {$length->label()} (\$".number_format($quote['total']).').');
+            throw new GameRuleException("{$brand->label()} can't afford {$wrestler->name()} for {$length->label()} (\$".number_format($quote['total']).').');
         }
 
         $contract = Contract::create([

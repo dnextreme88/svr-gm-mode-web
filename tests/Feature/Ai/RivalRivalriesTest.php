@@ -86,7 +86,7 @@ it('books each of its rivalries 1v1 on its card', function () {
         ->and(sharesSlot($show, $b))->not->toBeNull();
 });
 
-it('gives a rivalry it couldn’t pair a Continue Rivalry promo', function () {
+it("gives a rivalry it couldn't pair a Continue Rivalry promo", function () {
     $save = feudSave();
     $rivalry = app(RivalryService::class)->start($save, GameBuilder::wrestler($save, 'Edge')->id, GameBuilder::wrestler($save, 'Kane')->id, 1);
     $show = Card::show($save, Brand::Raw, ShowType::Weekly, 2);
@@ -143,7 +143,7 @@ it('blows it off on the weekly show after the PPV on a 40 roll', function () {
         ->and($rivalry->refresh()->blowoff_slot_id)->toBe($slot->id);
 });
 
-it('doesn’t plan a blow-off below 60 heat or before 4 matches together', function (int $heat, int $matches) {
+it("doesn't plan a blow-off below 60 heat or before 4 matches together", function (int $heat, int $matches) {
     $save = feudSave();
     config(['gm.ai.rivalries.blowoff_ppv_chance' => 1.0]);
     $rivalry = feud($save, $heat, $matches);

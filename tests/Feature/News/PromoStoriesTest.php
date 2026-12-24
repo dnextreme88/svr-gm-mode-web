@@ -89,7 +89,7 @@ describe('Interview Space', function () {
         config(['gm.promos.success_rates.interview_space' => 1.0]);
     });
 
-    it('falls back to the spotlight interview when there is nothing about the wrestler’s form', function () {
+    it("falls back to the spotlight interview when there is nothing about the wrestler's form", function () {
         $save = GameBuilder::inSeason(raw: ['Rob Van Dam', 'Kane', 'Edge'], smackdown: ['Batista']);
         storyPromo($save, PromoTypeKey::InterviewSpace, 'Rob Van Dam');
 
@@ -163,7 +163,7 @@ describe('Interview Space', function () {
             ->and(app(NewsTemplates::class)->summary(NewsEventType::PromoResult, $story->payload))->toContain('Kane');
     });
 
-    it('draws an unbooked interview from the generic pool plus the wrestler’s form', function () {
+    it("draws an unbooked interview from the generic pool plus the wrestler's form", function () {
         $save = GameBuilder::inSeason(raw: ['Rob Van Dam', 'Kane', 'Edge'], smackdown: ['Batista']);
         GameBuilder::wrestler($save, 'Rob Van Dam')->update(['win_streak' => 4]);
         Card::book($save, Card::show($save), 1, Card::singles(), [['Kane'], ['Edge']]);
@@ -244,7 +244,7 @@ describe('Title Match Hype', function () {
             ->and($story->payload['winner'])->toBe('Kane');
     });
 
-    it('calls a challenger’s DQ win a cheap escape for the champion', function () {
+    it("calls a challenger's DQ win a cheap escape for the champion", function () {
         $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
         $title = GameBuilder::giveTitle($save, 'intercontinental', ['Kane'])->championship_id;
         Card::book($save, Card::show($save), 6, Card::singles(), [['Edge'], ['Kane']], titleId: $title);

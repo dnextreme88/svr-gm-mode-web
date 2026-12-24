@@ -57,7 +57,7 @@ describe('AttendanceChart', () => {
         );
     });
 
-    it('marks the week axis with the shared PPVs’ logos, not week numbers', () => {
+    it("marks the week axis with the shared PPVs' logos, not week numbers", () => {
         const { container } = render(
             <AttendanceChart
                 points={points}
@@ -103,7 +103,7 @@ describe('AttendanceChart', () => {
         expect(yMax([night({ crowd: 41302 })])).toBe(50000);
     });
 
-    it('draws each brand’s weekly shows as its own line and PPVs as diamonds', () => {
+    it("draws each brand's weekly shows as its own line and PPVs as diamonds", () => {
         const { container } = render(<AttendanceChart points={points} />);
 
         expect(
@@ -124,7 +124,7 @@ describe('AttendanceChart', () => {
         );
     });
 
-    it('runs each brand’s line through its PPV nights (house rule, 2026-11-08)', () => {
+    it("runs each brand's line through its PPV nights (house rule, 2026-11-08)", () => {
         const withShared = [
             ...points,
             night({
@@ -185,7 +185,7 @@ describe('AttendanceChart', () => {
         ).toHaveLength(1);
     });
 
-    it('shows a night’s crowd and gate on focus or hover', () => {
+    it("shows a night's crowd and gate on focus or hover", () => {
         render(<AttendanceChart points={points} />);
 
         const backlash = screen.getByRole('img', {

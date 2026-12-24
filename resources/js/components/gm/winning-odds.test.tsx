@@ -26,7 +26,7 @@ const odds: WinningOddsSide[] = [
 ];
 
 describe('WinningOdds', () => {
-    it('shows each side’s chance as a meter', () => {
+    it("shows each side's chance as a meter", () => {
         render(<WinningOdds odds={odds} />);
 
         const meters = screen.getAllByRole('meter');

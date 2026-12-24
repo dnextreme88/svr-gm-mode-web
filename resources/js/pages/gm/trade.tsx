@@ -283,7 +283,7 @@ export default function ProposeTrade() {
                             data-testid="offer-chance-error"
                             className="text-zone-serious"
                         >
-                            Couldn’t work out the rival GM’s odds. Change the
+                            Couldn't work out the rival GM's odds. Change the
                             offer to try again, or send it anyway.
                         </p>
                     )}
@@ -568,11 +568,11 @@ function TradeRules({
                         Uneven trades are fine, even someone for nobody.
                     </li>
                     <li>
-                        Champions and seriously injured superstars can’t be
+                        Champions and seriously injured superstars can't be
                         traded.
                     </li>
                     <li>Neither roster can end up over {rosterCap}.</li>
-                    <li>You can’t trade while a week is airing.</li>
+                    <li>You can't trade while a week is airing.</li>
                     <li>
                         The rival GM answers by email straight away. An accepted
                         trade moves everyone at once, and their contracts go
@@ -611,7 +611,7 @@ function TradeRules({
                                             judge.specialty_value,
                                         ],
                                         [
-                                            'Their tag team partner is on the rival’s roster',
+                                            "Their tag team partner is on the rival's roster",
                                             judge.tag_partner_value,
                                         ],
                                         [
@@ -648,7 +648,7 @@ function TradeRules({
                                 Title history in this career:
                                 <ul className="mt-1 list-[circle] space-y-1 pl-5 marker:text-ink-faint">
                                     <li>
-                                        Their own brand’s world title:{' '}
+                                        Their own brand's world title:{' '}
                                         {worldBands(judge.world_reign_bands)}
                                     </li>
                                     <li>
@@ -801,7 +801,7 @@ function RosterPicker({
             <ul className="gm-scroll max-h-[60vh] divide-y divide-white/5 overflow-y-auto">
                 {visible.length === 0 && (
                     <li className="px-4 py-3 text-sm text-ink-faint">
-                        No one matches “{search}”.
+                        No one matches "{search}".
                     </li>
                 )}
                 {visible.map((w) => {
@@ -884,7 +884,7 @@ function RosterPicker({
                                     <span className="shrink-0 text-right text-xs text-ink-dim">
                                         {w.untradeable}:
                                         <br />
-                                        can’t be traded
+                                        can't be traded
                                     </span>
                                 ) : (
                                     <span className="flex shrink-0 flex-col items-end gap-1">

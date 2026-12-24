@@ -147,9 +147,9 @@ describe('booking', function () {
 
         expect(fn () => promo($save, $key, $args))->toThrow(GameRuleException::class, $message);
     })->with([
-        'interference with a Diva' => [PromoTypeKey::InterferencePromotion, ['a' => 'Lita'], 'can’t take part'],
-        'bikini with a non-Diva' => [PromoTypeKey::DivaBikiniContest, ['a' => 'Lita', 'b' => 'Edge'], 'can’t take part'],
-        'interview with an injured wrestler' => [PromoTypeKey::InterviewSpace, ['a' => 'Kane'], 'can’t take part'],
+        'interference with a Diva' => [PromoTypeKey::InterferencePromotion, ['a' => 'Lita'], "can't take part"],
+        'bikini with a non-Diva' => [PromoTypeKey::DivaBikiniContest, ['a' => 'Lita', 'b' => 'Edge'], "can't take part"],
+        'interview with an injured wrestler' => [PromoTypeKey::InterviewSpace, ['a' => 'Kane'], "can't take part"],
         'title hype with no title match' => [PromoTypeKey::TitleMatchHype, ['championship' => 1], 'Title Match Hype'],
     ]);
 
@@ -158,7 +158,7 @@ describe('booking', function () {
         Card::book($save, Card::show($save), 1, Card::singles(), [['Edge'], ['Kane']]);
 
         promo($save, PromoTypeKey::InactiveSuperstar, ['a' => 'Edge']);
-    })->throws(GameRuleException::class, 'can’t take part');
+    })->throws(GameRuleException::class, "can't take part");
 
     it('airs before the main event by default and only before a real match slot', function () {
         $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);

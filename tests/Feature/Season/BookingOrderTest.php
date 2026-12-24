@@ -69,7 +69,7 @@ it('keeps the weekly show closed until the PPV has aired', function () {
     $this->post(route('gm.card.unlock', [$save, $backlash]))->assertSessionHasErrors('game');
 });
 
-it('doesn’t confirm a night’s last card: that one airs the night', function () {
+it("doesn't confirm a night's last card: that one airs the night", function () {
     $save = backlashWeek();
 
     $this->post(route('gm.card.confirm', [$save, rawCard($save, ShowType::Ppv)]))->assertSessionHasErrors('game');
@@ -130,7 +130,7 @@ it('finishes a week waiting for its weekly show when simulating past it', functi
         ->and(MatchResult::whereHas('matchSlot', fn ($q) => $q->where('show_id', rawCard($save, ShowType::Weekly)->id))->count())->toBeGreaterThan(0);
 });
 
-it('makes a title shot won at a PPV due on that week’s weekly show', function () {
+it("makes a title shot won at a PPV due on that week's weekly show", function () {
     $save = backlashWeek();
     $slot = Card::book($save, rawCard($save, ShowType::Ppv), 1, Card::singles(), [['Edge'], ['Kane']]);
     $title = Championship::where('key', 'wwe')->firstOrFail();
@@ -143,7 +143,7 @@ it('makes a title shot won at a PPV due on that week’s weekly show', function 
     expect($shots->create($save, $title, [GameBuilder::wrestler($save, 'Christian')->id], [GameBuilder::wrestler($save, 'Kane')->id], $weekly, 1)->due_week)->toBe(2);
 });
 
-it('shows the rival’s results from the calendar', function () {
+it("shows the rival's results from the calendar", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista', 'JBL']);
     $smackdown = Card::show($save, Brand::Smackdown);
     Card::book($save, $smackdown, 1, Card::singles(), [['Batista'], ['JBL']]);
@@ -160,7 +160,7 @@ it('shows the rival’s results from the calendar', function () {
 });
 
 describe('the calendar', function () {
-    it('opens on the month of the player’s next show, not the week’s Sunday (fix, 2026-11-17)', function () {
+    it("opens on the month of the player's next show, not the week's Sunday (fix, 2026-11-17)", function () {
         // Week 31 starts Sun Oct 30, 2005: Raw airs Oct 31, Smackdown Nov 4.
         foreach ([[Brand::Smackdown, '2005-11'], [Brand::Raw, '2005-10']] as [$brand, $month]) {
             $save = GameBuilder::inSeason(player: $brand);
@@ -217,7 +217,7 @@ describe('simulation targets on the calendar', function () {
         return $flags;
     }
 
-    it('offers only the player’s own show nights, never the rival’s', function (Brand $player, array $yes, array $no) {
+    it("offers only the player's own show nights, never the rival's", function (Brand $player, array $yes, array $no) {
         $save = GameBuilder::inSeason(player: $player);
         $flags = simulateFlags($save);
 
@@ -243,7 +243,7 @@ describe('simulation targets on the calendar', function () {
         ],
     ]);
 
-    it('doesn’t offer this week or earlier weeks', function () {
+    it("doesn't offer this week or earlier weeks", function () {
         $save = GameBuilder::inSeason();
         $flags = simulateFlags($save);
 
@@ -326,7 +326,7 @@ describe('simulate to a date', function () {
     ]);
 });
 
-it('shows the PPV night’s fatigue so far while the weekly show waits', function () {
+it("shows the PPV night's fatigue so far while the weekly show waits", function () {
     $save = backlashWeek();
     $backlash = rawCard($save, ShowType::Ppv);
     Card::book($save, $backlash, 1, Card::singles(), [['Edge'], ['Kane']]);
@@ -366,7 +366,7 @@ it('sends the weekly show to the PPV card until the PPV night has aired', functi
         ->assertInertia(fn (Assert $page) => $page->component('gm/card'));
 });
 
-it('airs the rival’s brand-only PPV with the weekly shows, in one step', function () {
+it("airs the rival's brand-only PPV with the weekly shows, in one step", function () {
     // Backlash is Raw's PPV; the player runs SmackDown (house rule, 2026-11-12).
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane', 'Christian', 'Chris Jericho'], smackdown: ['Batista', 'JBL'], player: Brand::Smackdown);
     $save->update(['current_week' => BACKLASH]);

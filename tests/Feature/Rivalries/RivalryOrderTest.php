@@ -41,7 +41,7 @@ it('lists every rivalry alphabetically on the Rivalry page, older ones included'
             ->where('rivalries.0.wrestler_b', 'Rob Van Dam'));
 });
 
-it('sends the rivalry rules’ numbers from config', function () {
+it("sends the rivalry rules' numbers from config", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
 
     $this->get(route('gm.rivalries', $save))

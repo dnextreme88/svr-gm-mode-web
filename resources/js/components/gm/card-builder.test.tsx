@@ -581,7 +581,7 @@ describe('CardBuilder', () => {
         expect(screen.queryByText('Captain')).toBeNull();
     });
 
-    it('lays a Tornado Tag Turmoil out as 5 teams in one row, both members labelled by the team’s order', async () => {
+    it("lays a Tornado Tag Turmoil out as 5 teams in one row, both members labelled by the team's order", async () => {
         const { pickType } = setup();
 
         await pickType(1, 10);
@@ -726,7 +726,7 @@ describe('CardBuilder', () => {
         expect(screen.queryByTestId('sides-1-row-1')).not.toBeInTheDocument();
     });
 
-    it('keeps a team’s wrestlers together, with one vs between the teams', async () => {
+    it("keeps a team's wrestlers together, with one vs between the teams", async () => {
         const { pickType } = setup();
 
         await pickType(1, 5);
@@ -1169,7 +1169,7 @@ describe('CardBuilder', () => {
         const kane = screen.getByRole('option', { name: /Kane/ });
 
         expect(kane).toBeDisabled();
-        expect(kane).toHaveTextContent('Can’t book');
+        expect(kane).toHaveTextContent("Can't book");
     });
 
     it('lets only the #1 contender challenge for a title they wait on', async () => {
@@ -1204,7 +1204,7 @@ describe('CardBuilder', () => {
         expect(screen.getByRole('option', { name: /Kane/ })).toBeEnabled();
         expect(
             screen.getByRole('option', { name: /Ric Flair/ }),
-        ).toHaveTextContent('Can’t book');
+        ).toHaveTextContent("Can't book");
     });
 });
 
@@ -1227,7 +1227,7 @@ describe('ordinal', () => {
 });
 
 describe('WrestleMania interbrand series (house rule, 2026-11-15)', () => {
-    it('opens only your spots as pickers, from who’s eligible, and saves them without a Clear', async () => {
+    it("opens only your spots as pickers, from who's eligible, and saves them without a Clear", async () => {
         const user = userEvent.setup();
         const onSaveSeries = vi.fn();
         const slot: CardSlot = {
@@ -1297,7 +1297,7 @@ describe('WrestleMania interbrand series (house rule, 2026-11-15)', () => {
     });
 
     describe('Qualifying Matches (house rule, 2026-11-17)', () => {
-        it('labels the fixed Match 5 and keeps a qualifier’s ladder spot locked', () => {
+        it("labels the fixed Match 5 and keeps a qualifier's ladder spot locked", () => {
             const slot: CardSlot = {
                 ...emptySlot(5),
                 match_type_id: 1,

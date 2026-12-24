@@ -209,8 +209,8 @@ function WeekChip({ game }: { game: GameShell }) {
             className={cn(chip, 'transition-colors hover:bg-white/12')}
             title={
                 game.airing
-                    ? 'Back to this week’s results'
-                    : 'Go to this week’s card'
+                    ? "Back to this week's results"
+                    : "Go to this week's card"
             }
             data-testid="week-chip"
         >

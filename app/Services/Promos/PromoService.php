@@ -57,7 +57,7 @@ class PromoService
         }
 
         if ($show->promoSlotCount() === 0) {
-            throw new GameRuleException('Promos aren’t available on PPV cards.');
+            throw new GameRuleException("Promos aren't available on PPV cards.");
         }
 
         if ($position < 1 || $position > $show->promoSlotCount()) {
@@ -71,7 +71,7 @@ class PromoService
         $beforePosition ??= max(array_diff(range(1, $show->matchSlotCount()), $taken) ?: [$show->matchSlotCount()]);
 
         if ($beforePosition < 1 || $beforePosition > $show->matchSlotCount()) {
-            throw new GameRuleException('A promo has to air before one of the card’s matches.');
+            throw new GameRuleException("A promo has to air before one of the card's matches.");
         }
 
         if (in_array($beforePosition, $taken, true)) {
@@ -98,7 +98,7 @@ class PromoService
 
         foreach (array_filter([$target, $targetB]) as $wrestler) {
             if (! in_array($wrestler->id, $rules['wrestler_ids'], true)) {
-                throw new GameRuleException("{$wrestler->name()} can’t take part in {$type->name}. Needs: {$type->requirement}");
+                throw new GameRuleException("{$wrestler->name()} can't take part in {$type->name}. Needs: {$type->requirement}");
             }
 
             // House rule: a wrestler gets one of each promo per card.

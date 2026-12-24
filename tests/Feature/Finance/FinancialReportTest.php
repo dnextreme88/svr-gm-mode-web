@@ -106,7 +106,7 @@ describe('the income statement (house rule, 2026-12-24)', function () {
     });
 });
 
-it('keeps the starting budget out of the week’s income, expenses and net', function () {
+it("keeps the starting budget out of the week's income, expenses and net", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     LedgerEntry::where('save_id', $save->id)->delete();
     ledger($save, LedgerCategory::StartingBudget, 15_000_000);
@@ -161,7 +161,7 @@ it('still counts the starting budget in the running balance', function () {
         ->and($history[1]['balance'])->toBe(14_892_000);
 });
 
-it('sums the weekly upkeep of the brand’s active contracts', function () {
+it("sums the weekly upkeep of the brand's active contracts", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
 
     $expected = (int) Contract::where('save_id', $save->id)->where('brand', Brand::Raw)->where('status', 'active')->sum('weekly_cost');

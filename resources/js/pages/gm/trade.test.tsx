@@ -124,7 +124,7 @@ describe('Propose Trade', () => {
         requestJson.mockImplementation(async () => assessment(0.9));
     });
 
-    it('explains why the offer can’t go yet', async () => {
+    it("explains why the offer can't go yet", async () => {
         const user = userEvent.setup();
         render(<ProposeTrade />);
 
@@ -167,12 +167,12 @@ describe('Propose Trade', () => {
         expect(offer).not.toHaveTextContent('Batista');
     });
 
-    it('says why a champion can’t be traded and shows the details that matter', () => {
+    it("says why a champion can't be traded and shows the details that matter", () => {
         render(<ProposeTrade />);
 
         const kane = screen.getByTestId('trade-row-3');
         expect(within(kane).getByRole('checkbox')).toBeDisabled();
-        expect(kane).toHaveTextContent('Champion:can’t be traded');
+        expect(kane).toHaveTextContent("Champion:can't be traded");
 
         const edge = screen.getByTestId('trade-row-1');
         expect(edge).toHaveTextContent('4–2');
@@ -196,7 +196,7 @@ describe('Propose Trade', () => {
         expect(screen.getByTestId('trade-row-4')).toBeInTheDocument();
     });
 
-    it('lists the trade rules under the heading, with the rival’s numbers', () => {
+    it("lists the trade rules under the heading, with the rival's numbers", () => {
         render(<ProposeTrade />);
 
         const rules = screen
@@ -205,7 +205,7 @@ describe('Propose Trade', () => {
         expect(rules).toHaveTextContent('Up to 5 superstars on each side');
         expect(rules).toHaveTextContent('Neither roster can end up over 30');
         expect(rules).toHaveTextContent(
-            'Champions and seriously injured superstars can’t be traded',
+            "Champions and seriously injured superstars can't be traded",
         );
 
         const judge = within(rules).getByTestId('trade-judge');
@@ -218,13 +218,13 @@ describe('Propose Trade', () => {
                 'A Legend: +2',
                 'A Diva: +1',
                 'A match specialist: +1',
-                'Their tag team partner is on the rival’s roster: +1',
+                "Their tag team partner is on the rival's roster: +1",
                 'A whole tag team traded together: +1',
                 'A whole stable traded together: +2',
                 'Every 5 wins in a row: +1',
                 'A losing streak of 7 or more: −1',
                 'A minor injury: −1',
-                'Their own brand’s world title: +1 for 1–4 reigns, +2 for 5–7, +3 for 8 or more',
+                "Their own brand's world title: +1 for 1–4 reigns, +2 for 5–7, +3 for 8 or more",
                 'The same other title 2 or more times: +1',
             ]),
         );
@@ -239,7 +239,7 @@ describe('Propose Trade', () => {
         );
     });
 
-    it('shows the rival’s chance of accepting, green at 90% and orange below', async () => {
+    it("shows the rival's chance of accepting, green at 90% and orange below", async () => {
         const user = userEvent.setup();
         render(<ProposeTrade />);
 
@@ -277,7 +277,7 @@ describe('Propose Trade', () => {
         expect(screen.queryByTestId('offer-chance')).toBeNull();
     });
 
-    it('shows orange below 90% and lists each side’s points by category', async () => {
+    it("shows orange below 90% and lists each side's points by category", async () => {
         requestJson.mockImplementation(async () => assessment(0.8));
         const user = userEvent.setup();
         render(<ProposeTrade />);

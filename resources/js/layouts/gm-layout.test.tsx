@@ -145,7 +145,7 @@ describe('GM menu bar', () => {
         ).not.toBeInTheDocument();
     });
 
-    it('folds into a Menu button naming the current page when they don’t fit', async () => {
+    it("folds into a Menu button naming the current page when they don't fit", async () => {
         const user = userEvent.setup();
         renderAt(1230, 900);
         const nav = screen.getByRole('navigation', { name: 'GM menus' });
@@ -438,7 +438,7 @@ describe('Leaving through the GM Mode logo (2026-11-21)', () => {
             vi.fn(async () => ({ json: async () => ({ unsaved }) })),
         );
 
-    it('asks first when the career has progress that isn’t saved', async () => {
+    it("asks first when the career has progress that isn't saved", async () => {
         const user = userEvent.setup();
         stubUnsaved(true);
         renderAt(1100, 1400);

@@ -243,7 +243,7 @@ class ReDraftService
         $pool = $this->handpickPool($save, $series);
 
         if (collect($ids)->contains(fn (int $id): bool => ! $pool->contains('id', $id))) {
-            throw new GameRuleException('The manual pick must be one of the other brand’s non-champions, and not the one it protected.');
+            throw new GameRuleException("The manual pick must be one of the other brand's non-champions, and not the one it protected.");
         }
 
         $series->update(['handpick_wrestler_ids' => $ids]);
@@ -345,7 +345,7 @@ class ReDraftService
         $series = $this->openSeries($save);
 
         if ($this->phase($save, $series) !== 'done') {
-            throw new GameRuleException('The WrestleMania season draft isn’t finished yet.');
+            throw new GameRuleException("The WrestleMania season draft isn't finished yet.");
         }
 
         // House rule (2026-11-21): one Season Draft Picks headline leads the WWE

@@ -235,7 +235,7 @@ describe('StipulationPicker', () => {
 
 // House rule (2026-11-17): on an interbrand card the rival's own title and
 // stipulation show on its slots, in the rival's brand colour.
-describe('the rival’s title and stipulation on an interbrand card', () => {
+describe("the rival's title and stipulation on an interbrand card", () => {
     // Batista (3) is the rival's champion: the player's context knows
     // nothing about his title.
     const rivalSlot: SlotDraft = {
@@ -246,7 +246,7 @@ describe('the rival’s title and stipulation on an interbrand card', () => {
         stipulationChampionshipId: 98,
     };
 
-    it('names the rival’s title in its brand colour', () => {
+    it("names the rival's title in its brand colour", () => {
         render(
             <TitleCycler
                 draft={rivalSlot}
@@ -266,7 +266,7 @@ describe('the rival’s title and stipulation on an interbrand card', () => {
         expect(box.className).not.toContain('from-gold-hot');
     });
 
-    it('names the rival’s stipulation and its title in its brand colour', () => {
+    it("names the rival's stipulation and its title in its brand colour", () => {
         render(
             <StipulationPicker
                 draft={rivalSlot}

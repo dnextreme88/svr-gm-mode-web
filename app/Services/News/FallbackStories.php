@@ -144,7 +144,7 @@ class FallbackStories
                 'budget.good' => 'Budget line, above the $500,000 low-cash mark',
                 'budget.bad' => 'Budget line, at or below the $500,000 low-cash mark',
             ]],
-            ['recap', 'Brand story: a superstar’s last match', [
+            ['recap', "Brand story: a superstar's last match", [
                 'recap.won' => 'They won it',
                 'recap.lost' => 'They lost it',
                 'recap.none' => 'Nobody on the roster has wrestled yet',

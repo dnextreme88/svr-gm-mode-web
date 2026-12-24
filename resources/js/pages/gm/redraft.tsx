@@ -707,8 +707,8 @@ export default function Redraft() {
                         <>
                             <strong>{chosenNames}</strong> will be exempted and
                             will stay on {brandName(player)}: the other brand
-                            can’t draft them in this WrestleMania season draft.
-                            You won’t be able to change this after confirming.
+                            can't draft them in this WrestleMania season draft.
+                            You won't be able to change this after confirming.
                         </>
                     )
                 }
@@ -746,7 +746,7 @@ export default function Redraft() {
                             {chosen.length === 1
                                 ? 'the first pick'
                                 : `your first ${pluralize(chosen.length, 'pick')}`}{' '}
-                            of the draft. You won’t be able to change this after
+                            of the draft. You won't be able to change this after
                             confirming.
                         </>
                     )
@@ -818,12 +818,12 @@ function RedraftRulesModal({
                             Every pick is a swap, so no roster cap applies.
                         </li>
                         <li>
-                            Picks are random from the other brand’s
+                            Picks are random from the other brand's
                             non-champions. Champions stay put, and contracts
                             move with the superstar.
                         </li>
                         <li>
-                            The manual pick’s brand goes first, and its first{' '}
+                            The manual pick's brand goes first, and its first{' '}
                             {s.manual_needed === 1
                                 ? 'pick is its own choice'
                                 : `${pluralize(s.manual_needed, 'pick')} are its own choice`}
@@ -1035,7 +1035,7 @@ function RosterColumn({
             >
                 {visible.length === 0 && (
                     <li className="px-4 py-3 text-sm text-ink-faint">
-                        No one matches “{search}”.
+                        No one matches "{search}".
                     </li>
                 )}
                 {visible.map((w) => {

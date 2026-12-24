@@ -201,7 +201,7 @@ export default function Rosters() {
                                             className="text-center text-ink-faint"
                                         >
                                             {filter.search.trim()
-                                                ? `No one matches “${filter.search}”.`
+                                                ? `No one matches "${filter.search}".`
                                                 : 'No one matches these filters.'}
                                         </td>
                                     </tr>

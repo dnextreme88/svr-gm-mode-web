@@ -25,8 +25,8 @@ export const TOUR_STEPS: TourStep[] = [
         tab: 'Schedule',
         title: 'Your season at a glance',
         body: [
-            'The Schedule is a calendar of both brands’ shows. PPVs air on Sunday, Raw on Monday and Smackdown on Friday.',
-            'Click this week’s show to open its card and book it: 6 matches and 2 promos on a weekly show, 5 matches on a PPV. Pick a match type, then the superstars, then an optional stipulation, and save each match.',
+            "The Schedule is a calendar of both brands' shows. PPVs air on Sunday, Raw on Monday and Smackdown on Friday.",
+            "Click this week's show to open its card and book it: 6 matches and 2 promos on a weekly show, 5 matches on a PPV. Pick a match type, then the superstars, then an optional stipulation, and save each match.",
             'Watch the fatigue bars while you book: a superstar who ends a match above 70% gets injured. When the card is ready, Air week puts it on.',
         ],
     },
@@ -51,12 +51,12 @@ export const TOUR_STEPS: TourStep[] = [
         title: 'How your shows are doing',
         body: [
             'Fan attendance for every night of the season, both brands side by side, and every match result.',
-            'The PPV records tab ranks superstars by PPV main events, openers, wins and losses, with the interbrand PPVs’ history.',
+            "The PPV records tab ranks superstars by PPV main events, openers, wins and losses, with the interbrand PPVs' history.",
         ],
     },
     {
         tab: 'Title History',
-        title: 'Every title’s lineage',
+        title: "Every title's lineage",
         body: [
             'Who holds each title now, every reign before them, and the records: longest reign, most defenses and the Grand Slam champions.',
         ],
@@ -96,7 +96,7 @@ export const TOUR_STEPS: TourStep[] = [
         tab: 'Financials',
         title: 'Your money',
         body: [
-            'Every week’s income and costs: the gate and TV money from each show, production, match and promo prices, contracts and medical bills.',
+            "Every week's income and costs: the gate and TV money from each show, production, match and promo prices, contracts and medical bills.",
             'Stay out of the red: a long deficit forces you to cut costs.',
         ],
     },

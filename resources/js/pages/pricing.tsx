@@ -25,7 +25,7 @@ export default function Pricing({ stats }: { stats: LandingStats }) {
                 </h1>
                 <p className="mt-6 max-w-2xl text-lp-body-lg text-ink-dim">
                     Two plans. Basic is the whole game as it stands today.
-                    Premium is what comes next.
+                    Premium are features planned in the future, so stay tuned!
                 </p>
             </Section>
             <Section label="Plans">

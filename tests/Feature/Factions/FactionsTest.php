@@ -201,7 +201,7 @@ describe('forming', function () {
         expect(FactionPrompt::where('save_id', $save->id)->exists())->toBeFalse();
     });
 
-    it('forms the rival GM’s teams on the spot with a name from the pool', function () {
+    it("forms the rival GM's teams on the spot with a name from the pool", function () {
         GameBuilder::passiveRival();
         $save = GameBuilder::inSeason(raw: ['John Cena'], smackdown: ['Rey Mysterio', 'Booker T', 'Paul London', 'Brian Kendrick']);
         winTogether($save, Brand::Smackdown, ['Rey Mysterio', 'Booker T'], ['Paul London', 'Brian Kendrick'], 3);
@@ -257,7 +257,7 @@ describe('forming', function () {
             ->and($prompt->wins)->toBe(4);
     });
 
-    it('forms the player’s faction from the prompt, dated from the deciding show', function () {
+    it("forms the player's faction from the prompt, dated from the deciding show", function () {
         GameBuilder::passiveRival();
         $save = GameBuilder::inSeason(raw: ['John Cena', 'Kane', 'Carlito', 'Snitsky'], smackdown: ['Batista']);
         winTogether($save, Brand::Raw, ['John Cena', 'Kane'], ['Carlito', 'Snitsky'], 3);
@@ -408,7 +408,7 @@ describe('title news', function () {
     });
 });
 
-it('puts a faction’s interbrand win on the WWE card', function () {
+it("puts a faction's interbrand win on the WWE card", function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(size: 16);
     $week = 52;

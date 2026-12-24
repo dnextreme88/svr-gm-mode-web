@@ -220,7 +220,7 @@ class QualifierService
             if (! in_array($id, $eligible, true)) {
                 $name = SaveWrestler::with('wrestler')->find($id)?->name() ?? 'That superstar';
 
-                throw new GameRuleException("{$name} can’t be in this Qualifying Match: pick your bookable superstars who haven’t qualified yet (no Divas).");
+                throw new GameRuleException("{$name} can't be in this Qualifying Match: pick your bookable superstars who haven't qualified yet (no Divas).");
             }
         }
 

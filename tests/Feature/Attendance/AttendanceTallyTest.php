@@ -78,7 +78,7 @@ it('counts Legends, hot rivalries met on the card and the main event', function 
         ->and($factors['full_card'])->toBe(6);
 });
 
-it('puts the week’s biggest crowd on the WWE card and the crowds in the ticker', function () {
+it("puts the week's biggest crowd on the WWE card and the crowds in the ticker", function () {
     $save = crowdSave();
     Card::book($save, Card::show($save), 1, Card::singles(), [['Edge'], ['Kane']]);
     airCrowdWeek($save);
@@ -96,7 +96,7 @@ it('puts the week’s biggest crowd on the WWE card and the crowds in the ticker
         ->and(collect($page['attendance'])->pluck('crowd')->max())->toBe((int) str_replace(',', '', $event->payload['crowd']));
 });
 
-it('pays each show’s gate once attendance drives the income', function () {
+it("pays each show's gate once attendance drives the income", function () {
     config(['gm.attendance.drives_income' => true]);
     $save = crowdSave();
     $raw = airCrowdWeek($save);
@@ -107,7 +107,7 @@ it('pays each show’s gate once attendance drives the income', function () {
         ->and($entry->memo)->toBe("Gate: {$raw->name} (".number_format($raw->attendance).' fans)');
 });
 
-it('charts every aired night’s crowd, both brands, on the Reports page', function () {
+it("charts every aired night's crowd, both brands, on the Reports page", function () {
     $save = crowdSave();
     $raw = airCrowdWeek($save);
     $smackdown = Show::where('save_id', $save->id)->where('week_number', 1)->where('brand', Brand::Smackdown)->sole();

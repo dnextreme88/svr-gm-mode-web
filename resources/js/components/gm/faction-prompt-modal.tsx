@@ -72,7 +72,7 @@ export function FactionPromptModal({
                         won {pluralize(prompt.wins, 'match', 'matches')}{' '}
                         together
                         {prompt.show ? `, the latest on ${prompt.show}` : ''}.
-                        Give them a name and they’ll be billed as one from now
+                        Give them a name and they'll be billed as one from now
                         on.
                     </DialogDescription>
 

@@ -61,17 +61,17 @@ it('has the player pick their series entrants, refusing champions and doubles', 
         // The rival's three are still there.
         ->and(wmSlot($show, 7)->participants)->toHaveCount(6);
 
-    expect(fn () => $cards->setSeriesEntrants($show, 5, Brand::Raw, [GameBuilder::wrestler($save, 'John Cena')->id]))->toThrow(GameRuleException::class, 'can’t be in this match')
-        ->and(fn () => $cards->setSeriesEntrants($show, 5, Brand::Raw, [$picks[0]]))->toThrow(GameRuleException::class, 'can’t be in this match');
+    expect(fn () => $cards->setSeriesEntrants($show, 5, Brand::Raw, [GameBuilder::wrestler($save, 'John Cena')->id]))->toThrow(GameRuleException::class, "can't be in this match")
+        ->and(fn () => $cards->setSeriesEntrants($show, 5, Brand::Raw, [$picks[0]]))->toThrow(GameRuleException::class, "can't be in this match");
 });
 
-it('won’t air WrestleMania until every series spot is picked', function () {
+it("won't air WrestleMania until every series spot is picked", function () {
     [$save, $show] = wmCard();
 
     expect(fn () => app(BookingOrder::class)->assertReadyToAir($save, WM_TEST_WEEK))->toThrow(GameRuleException::class, 'interbrand series');
 });
 
-it('lets the player pick the main event’s match type, one on one with the title on the line', function () {
+it("lets the player pick the main event's match type, one on one with the title on the line", function () {
     [$save, $show] = wmCard();
     $cards = app(PpvCardService::class);
     $types = $cards->mainEventTypes($show, Brand::Raw);
@@ -117,7 +117,7 @@ it('marks each series side with its brand and colours interbrand slots by owner'
         ->has('main_event_types'));
 });
 
-it('labels each superstar’s brand in the results of the series and the Survivor Series 5 vs 5', function () {
+it("labels each superstar's brand in the results of the series and the Survivor Series 5 vs 5", function () {
     [$save, $show] = wmCard();
     app(PpvCardService::class)->fillSeries($show, Brand::Raw, $save->rng('test.series'));
     $slot = MatchSlot::with(['participants.saveWrestler.wrestler', 'matchType'])->where('show_id', $show->id)->where('position', 5)->sole();
