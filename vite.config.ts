@@ -1,3 +1,4 @@
+import { resolve } from 'node:path';
 import inertia from '@inertiajs/vite';
 import { wayfinder } from '@laravel/vite-plugin-wayfinder';
 import babel from '@rolldown/plugin-babel';
@@ -41,7 +42,10 @@ export default defineConfig({
         watch: {
             ignored: [
                 '**/.agents/**',
-                '**/.claude/**',
+                // This checkout's own .claude only: a worktree lives under the
+                // main checkout's .claude/worktrees, and `**/.claude/**` would
+                // stop its dev server from seeing any change.
+                `${resolve(import.meta.dirname, '.claude').replaceAll('\\', '/')}/**`,
                 '**/.cursor/**',
                 '**/.junie/**',
                 '**/vendor/**',
@@ -65,6 +69,15 @@ export default defineConfig({
             denyWarnings: true,
             typeAware: true,
         },
+        // House rules (lint/house-rules.js): 2+ keys in an object, one per line.
+        jsPlugins: ['./lint/house-rules.js'],
+        rules: {
+            'house/object-keys-per-line': 'error',
+        },
+    },
+    // Runs from .vite-hooks/pre-commit, so commits are checked before CI.
+    staged: {
+        '*.{js,ts,tsx}': 'vp check --fix',
     },
     fmt: {
         printWidth: 80,

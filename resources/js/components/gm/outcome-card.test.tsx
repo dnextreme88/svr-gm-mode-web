@@ -45,7 +45,11 @@ describe('OutcomeCard', () => {
     it('heads with the match and its type, no show name or eyebrow labels (2026-11-17)', () => {
         render(
             <OutcomeCard
-                outcome={{ ...dqRetain, title: null, title_banner: null }}
+                outcome={{
+                    ...dqRetain,
+                    title: null,
+                    title_banner: null,
+                }}
                 showName="Survivor Series"
                 isMainEvent={false}
             />,

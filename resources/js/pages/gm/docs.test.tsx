@@ -76,7 +76,10 @@ const props = {
             ],
         },
     ],
-    injuries: { minor: [], serious: [] },
+    injuries: {
+        minor: [],
+        serious: [],
+    },
     fatigue: {
         bar_size: 10,
         max: 100,
@@ -143,12 +146,32 @@ const props = {
         },
     ],
     finances: {
-        salaries: { superstar: 20000, diva: 12000, legend: 45000 },
-        months: { 5: 1, 12: 3, 24: 6, 36: 9, 52: 12 },
-        show_cost: { weekly: 50000, ppv: 100000 },
-        medical: { minor: 5000, serious: 10000 },
+        salaries: {
+            superstar: 20000,
+            diva: 12000,
+            legend: 45000,
+        },
+        months: {
+            5: 1,
+            12: 3,
+            24: 6,
+            36: 9,
+            52: 12,
+        },
+        show_cost: {
+            weekly: 50000,
+            ppv: 100000,
+        },
+        medical: {
+            minor: 5000,
+            serious: 10000,
+        },
         attendance_bonus: 100000,
-        ticket_prices: { weekly: 30, brand_ppv: 50, shared_ppv: 75 },
+        ticket_prices: {
+            weekly: 30,
+            brand_ppv: 50,
+            shared_ppv: 75,
+        },
     },
     rosters: {
         cap: 30,
@@ -202,18 +225,32 @@ const props = {
             aggressive_min_bars: 3,
         },
         titles: {
-            main_event_chance: { weekly: 0.6, ppv: 0.9 },
+            main_event_chance: {
+                weekly: 0.6,
+                ppv: 0.9,
+            },
             other_slot_chance: 0.35,
             interbrand_world_chance: 0.8,
             champion_vs_contender_chance: 0.1,
             number_one_contender_chance: 0.1,
-            winner_takes_all_chance: { weekly: 0.08, ppv: 0.2 },
+            winner_takes_all_chance: {
+                weekly: 0.08,
+                ppv: 0.2,
+            },
             winner_takes_all_triple_chance: 0.5,
         },
         promos: {
             interference_every_weeks: 4,
-            slander_gap_weeks: { 3: 0.1, 5: 0.3, 6: 0.6 },
-            title_hype_weights: { world: 60, second: 30, other: 10 },
+            slander_gap_weeks: {
+                3: 0.1,
+                5: 0.3,
+                6: 0.6,
+            },
+            title_hype_weights: {
+                world: 60,
+                second: 30,
+                other: 10,
+            },
         },
         rivalries: {
             max_per_brand: 7,
@@ -230,7 +267,13 @@ const props = {
                 decide_at_weeks_left: 1,
                 lengths: [24, 12],
                 losing_share: 0.5,
-                title_wins: { 5: 1, 12: 2, 24: 3, 36: 3, 52: 4 },
+                title_wins: {
+                    5: 1,
+                    12: 2,
+                    24: 3,
+                    36: 3,
+                    52: 4,
+                },
                 title_wins_keep: 0.8,
                 complaint_share: 0.5,
                 complaint_expire: 0.8,
@@ -254,14 +297,24 @@ const props = {
             tag_partner_value: 1,
             full_tag_team_value: 1,
             full_stable_value: 2,
-            world_reign_bands: { 1: 1, 5: 2, 8: 3 },
+            world_reign_bands: {
+                1: 1,
+                5: 2,
+                8: 3,
+            },
             repeat_title_reigns: 2,
             repeat_title_value: 1,
             fair_accept: 0.75,
-            fair_ahead_accept: { 1: 0.9, 2: 1 },
+            fair_ahead_accept: {
+                1: 0.9,
+                2: 1,
+            },
             unfair_accept: 0.25,
         },
-        mitb: { cash_in_champion_fatigue: 60, cash_in_weeks_left: 4 },
+        mitb: {
+            cash_in_champion_fatigue: 60,
+            cash_in_weeks_left: 4,
+        },
         max_focus_picks: 12,
         teammate_chance: 25,
         low_cash: 500000,
@@ -269,11 +322,17 @@ const props = {
     stipulations: [],
     promos: {
         slots: 2,
-        overuse: { window_weeks: 5, max_uses: 3 },
+        overuse: {
+            window_weeks: 5,
+            max_uses: 3,
+        },
         merchandise_chances: [0.8, 0.7, 0.5, 0.25],
         merchandise_payouts: [10000, 25000, 50000, 100000],
         advertising: 200000,
-        interference_payout: { success: 100000, failure: -25000 },
+        interference_payout: {
+            success: 100000,
+            failure: -25000,
+        },
         call_out_heat: 10,
         types: [
             {
@@ -323,7 +382,11 @@ const props = {
             shared_ppv: [20000, 50000],
         },
         points: {
-            full_card: { match_one: 3, main_event: 3, every_slot: 4 },
+            full_card: {
+                match_one: 3,
+                main_event: 3,
+                every_slot: 4,
+            },
             main_event: {
                 world_title: 10,
                 other_title: 6,
@@ -338,19 +401,38 @@ const props = {
             },
             hot_rivalry: 10,
             hot_rivalry_max: 20,
-            legends: { 1: 8, 2: 15 },
-            rival_promos: { success: 10, backfire: -10 },
-            other_promos: { success: 6, failure: -2 },
-            win_streak: { 5: 5, 10: 10 },
+            legends: {
+                1: 8,
+                2: 15,
+            },
+            rival_promos: {
+                success: 10,
+                backfire: -10,
+            },
+            other_promos: {
+                success: 6,
+                failure: -2,
+            },
+            win_streak: {
+                5: 5,
+                10: 10,
+            },
             repeat_slot: 2,
             repeat_max: 12,
         },
         hot_heat: 60,
         noise: 5,
-        ticket_prices: { weekly: 30, brand_ppv: 50, shared_ppv: 75 },
+        ticket_prices: {
+            weekly: 30,
+            brand_ppv: 50,
+            shared_ppv: 75,
+        },
         drives_income: false,
     },
-    rematch_clause: { weeks: 4, rival_chances: [25, 50, 75, 85] },
+    rematch_clause: {
+        weeks: 4,
+        rival_chances: [25, 50, 75, 85],
+    },
     news: {
         stories_per_brand: 2,
         stories: [
@@ -418,9 +500,15 @@ const props = {
             },
         ],
     },
-    results: { buried_alive_weeks: 4, rumble_entrants_per_brand: 15 },
+    results: {
+        buried_alive_weeks: 4,
+        rumble_entrants_per_brand: 15,
+    },
     calendar: {
-        weekly_show_days: { raw: 'Monday', smackdown: 'Friday' },
+        weekly_show_days: {
+            raw: 'Monday',
+            smackdown: 'Friday',
+        },
         redraft_picks: 5,
         weeks_per_season: 52,
         season_start: 'Sun Apr 3, 2005',
@@ -469,7 +557,10 @@ vi.mock('@inertiajs/react', () => ({
     Link: ({ children, href }: { children: ReactNode; href: string }) => (
         <a href={href}>{children}</a>
     ),
-    usePage: () => ({ props, url: '/gm/docs' }),
+    usePage: () => ({
+        props,
+        url: '/gm/docs',
+    }),
 }));
 
 const terms = (panel: HTMLElement) =>
@@ -1079,7 +1170,7 @@ describe('Docs page', () => {
         );
     });
 
-    it('explains the re-draft and who earns each tag', async () => {
+    it('explains the WrestleMania season draft and who earns each tag', async () => {
         const user = userEvent.setup();
         render(<Docs />);
 

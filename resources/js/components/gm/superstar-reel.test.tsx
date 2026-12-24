@@ -7,9 +7,18 @@ import {
 } from '@/components/gm/superstar-reel';
 
 const pool = [
-    { id: 1, name: 'Edge' },
-    { id: 2, name: 'Kane' },
-    { id: 3, name: 'Carlito' },
+    {
+        id: 1,
+        name: 'Edge',
+    },
+    {
+        id: 2,
+        name: 'Kane',
+    },
+    {
+        id: 3,
+        name: 'Carlito',
+    },
 ];
 
 describe('SuperstarReel', () => {
@@ -29,7 +38,9 @@ describe('SuperstarReel', () => {
         );
 
         expect(
-            screen.getByRole('dialog', { name: 'Re-draft pick 2' }),
+            screen.getByRole('dialog', {
+                name: 'WrestleMania season draft pick 2',
+            }),
         ).toBeInTheDocument();
         expect(screen.getByText('Smackdown is drafting…')).toBeInTheDocument();
         // The spinning line pulses (2026-11-17); the landed one doesn't.

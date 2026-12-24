@@ -4,7 +4,10 @@ import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import Schedule from '@/pages/gm/schedule';
 
-const router = vi.hoisted(() => ({ visit: vi.fn(), post: vi.fn() }));
+const router = vi.hoisted(() => ({
+    visit: vi.fn(),
+    post: vi.fn(),
+}));
 const requestJson = vi.hoisted(() => vi.fn());
 
 vi.mock('@/lib/http', () => ({
@@ -321,7 +324,11 @@ describe('Schedule calendar', () => {
         );
         expect(router.post).toHaveBeenCalledWith(
             '/gm/saves/1/simulate/finish',
-            { week: 4, weeks: [1, 2, 3], stopped: null },
+            {
+                week: 4,
+                weeks: [1, 2, 3],
+                stopped: null,
+            },
             expect.anything(),
         );
 
@@ -363,7 +370,11 @@ describe('Schedule calendar', () => {
         expect(requestJson).toHaveBeenCalledTimes(1);
         expect(router.post).toHaveBeenCalledWith(
             '/gm/saves/1/simulate/finish',
-            { week: 4, weeks: [1], stopped: 'you stopped the simulation.' },
+            {
+                week: 4,
+                weeks: [1],
+                stopped: 'you stopped the simulation.',
+            },
             expect.anything(),
         );
     });
@@ -374,7 +385,7 @@ describe('Season welcome (house rule, 2026-11-16)', () => {
 
     beforeEach(() => window.localStorage.clear());
 
-    it('welcomes the new season after the re-draft, once per browser', async () => {
+    it('welcomes the new season after the WrestleMania season draft, once per browser', async () => {
         page.welcome_season = 2;
         const user = userEvent.setup();
         const { unmount } = render(<Schedule />);
@@ -407,7 +418,10 @@ describe('Guided tour (house rule, 2026-11-21)', () => {
     beforeEach(() => window.localStorage.clear());
 
     it('opens on its own in the first week, steps through every tab, once per career', async () => {
-        page.tour = { career: 1, auto: true };
+        page.tour = {
+            career: 1,
+            auto: true,
+        };
         const user = userEvent.setup();
         const { unmount } = render(<Schedule />);
 

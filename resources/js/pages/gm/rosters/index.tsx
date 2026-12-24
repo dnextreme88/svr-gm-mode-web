@@ -58,7 +58,10 @@ export default function Rosters() {
         [wrestlers, filter, sort],
     );
     const url = (id: number) =>
-        gm.rosters.show.url({ save: game.id, saveWrestler: id });
+        gm.rosters.show.url({
+            save: game.id,
+            saveWrestler: id,
+        });
     // The name is the real link; a click anywhere else on the row opens the
     // same page.
     const openRow = (e: MouseEvent, id: number) => {

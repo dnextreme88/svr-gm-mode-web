@@ -7,7 +7,10 @@ import { REEL_FLASH_MS, REEL_SPIN_MS } from '@/components/gm/first-pick-reel';
 import { LOADING_OVERLAY_DELAY_MS } from '@/components/gm/loading-overlay';
 import Saves from '@/pages/gm/saves/index';
 
-const router = vi.hoisted(() => ({ visit: vi.fn(), post: vi.fn() }));
+const router = vi.hoisted(() => ({
+    visit: vi.fn(),
+    post: vi.fn(),
+}));
 const requestJson = vi.hoisted(() => vi.fn());
 
 vi.mock('@inertiajs/react', () => ({

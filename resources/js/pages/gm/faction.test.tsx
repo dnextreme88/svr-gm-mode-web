@@ -26,7 +26,10 @@ const outcome = (position: number, winners: string, losers: string[]) => ({
 let props: Record<string, unknown>;
 
 const baseProps = () => ({
-    game: { id: 3, player_brand: 'raw' },
+    game: {
+        id: 3,
+        player_brand: 'raw',
+    },
     faction: {
         id: 7,
         name: 'Team Xtreme',

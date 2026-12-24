@@ -41,7 +41,10 @@ function promo(
 }
 
 const types = [
-    promo(1, 'advertising', 'Advertising', { amount: 150000, success_rate: 1 }),
+    promo(1, 'advertising', 'Advertising', {
+        amount: 150000,
+        success_rate: 1,
+    }),
     promo(2, 'inactive_superstar', 'Inactive Superstar', {
         needs_wrestler: true,
     }),
@@ -161,11 +164,20 @@ function setup(slots: PromoSlotView[] = [emptySlot(1)]) {
             readOnly={false}
             onSave={onSave}
             onClear={onClear}
-            fatigueConfig={{ max: 100, bar_size: 10 } as FatigueConfig}
+            fatigueConfig={
+                {
+                    max: 100,
+                    bar_size: 10,
+                } as FatigueConfig
+            }
         />,
     );
 
-    return { onSave, onClear, user: userEvent.setup() };
+    return {
+        onSave,
+        onClear,
+        user: userEvent.setup(),
+    };
 }
 
 const grid = () => screen.getByRole('radiogroup', { name: 'Promo 1 type' });
@@ -173,7 +185,10 @@ const grid = () => screen.getByRole('radiogroup', { name: 'Promo 1 type' });
 describe('PromoSlots', () => {
     it('shows a success range for a promo whose odds depend on a rolled deal', () => {
         expect(
-            successLabel({ success_rate: 0.8, success_range: [0.25, 0.8] }),
+            successLabel({
+                success_rate: 0.8,
+                success_range: [0.25, 0.8],
+            }),
         ).toBe('25–80%');
         expect(successLabel({ success_rate: 0.5 })).toBe('50%');
     });
@@ -280,7 +295,11 @@ describe('PromoSlots', () => {
 
     it('blocks the spot another promo already airs in, and defaults to the next free one', async () => {
         const { user } = setup([
-            { ...emptySlot(1), promo_type_id: 1, before_position: 6 },
+            {
+                ...emptySlot(1),
+                promo_type_id: 1,
+                before_position: 6,
+            },
             emptySlot(2),
         ]);
 

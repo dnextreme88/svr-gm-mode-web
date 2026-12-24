@@ -29,8 +29,15 @@ function wrestler(id: number, name: string, rosterType: string) {
 }
 
 const props = {
-    game: { id: 1, player_brand: 'raw' },
-    show: { id: 9, name: 'Royal Rumble', status: 'booking' },
+    game: {
+        id: 1,
+        player_brand: 'raw',
+    },
+    show: {
+        id: 9,
+        name: 'Royal Rumble',
+        status: 'booking',
+    },
     mode: 'rumble',
     needed: 2,
     pool: [
@@ -49,7 +56,10 @@ vi.mock('@inertiajs/react', () => ({
         <a href={href}>{children}</a>
     ),
     router: { post: vi.fn() },
-    usePage: () => ({ props, url: '/gm/saves/1/ppv/9/entrants' }),
+    usePage: () => ({
+        props,
+        url: '/gm/saves/1/ppv/9/entrants',
+    }),
 }));
 
 vi.mock('@/components/gm/booking-steps', () => ({
@@ -75,7 +85,12 @@ describe('PPV entrants', () => {
         Object.assign(props, {
             mode: 'survivor_series',
             needed: 1,
-            qualified: [{ id: 1, name: 'Edge' }],
+            qualified: [
+                {
+                    id: 1,
+                    name: 'Edge',
+                },
+            ],
         });
 
         render(<PpvEntrants />);

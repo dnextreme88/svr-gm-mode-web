@@ -22,7 +22,7 @@ use App\Services\Calendar\CalendarService;
 /**
  * A superstar's career on their profile (house rule, 2026-11-15): every
  * injury they've had, and the special moments (Money in the Bank, Survivor
- * Series, the WrestleMania interbrand series, the re-draft's tags).
+ * Series, the WrestleMania interbrand series, the WrestleMania season draft's tags).
  *
  * @phpstan-type InjuryRow array{id: int, week: string, absolute_week: int, ppv: string|null, severity: string, escalated: bool, name: string, ended: string, active: bool, weeks_left: int|null}
  * @phpstan-type Moment array{kind: string, title: string, detail: string, week: string, absolute_week: int, outcome: string|null, url: string|null}
@@ -199,7 +199,7 @@ class SuperstarCareer
                 $moments[] = [
                     'kind' => 'interbrand_series',
                     'title' => 'WrestleMania interbrand series',
-                    'detail' => ($slot->matchType->name ?? 'A match').' for '.($wrestler->brand?->label() ?? 'their brand').' in the series that decides the re-draft perks.',
+                    'detail' => ($slot->matchType->name ?? 'A match').' for '.($wrestler->brand?->label() ?? 'their brand').' in the series that decides the WrestleMania season draft perks.',
                     'week' => $this->label($slot->show->week_number),
                     'absolute_week' => $slot->show->week_number,
                     'outcome' => $slot->result === null ? null : ($slot->result->winner_side === $entry->side ? 'Won' : 'Lost'),
@@ -211,7 +211,7 @@ class SuperstarCareer
                 $moments[] = [
                     'kind' => 'immunity_tag',
                     'title' => 'Immunity tag',
-                    'detail' => ($series->immunity_brand?->label() ?? $series->winner_brand?->label() ?? 'Their brand').' protected them from the re-draft with the immunity tag.',
+                    'detail' => ($series->immunity_brand?->label() ?? $series->winner_brand?->label() ?? 'Their brand').' protected them from the WrestleMania season draft with the immunity tag.',
                     'week' => $this->label($series->week_number),
                     'absolute_week' => $series->week_number,
                     'outcome' => null,
@@ -223,7 +223,7 @@ class SuperstarCareer
                 $moments[] = [
                     'kind' => 'manual_pick_tag',
                     'title' => 'Manual draft pick tag',
-                    'detail' => ($series->winner_brand?->label() ?? 'The series winner').' hand-picked them in the re-draft.',
+                    'detail' => ($series->winner_brand?->label() ?? 'The series winner').' hand-picked them in the WrestleMania season draft.',
                     'week' => $this->label($series->week_number),
                     'absolute_week' => $series->week_number,
                     'outcome' => null,
@@ -236,7 +236,7 @@ class SuperstarCareer
     }
 
     /**
-     * Every re-draft that moved them (house rule, 2026-11-16), newest first:
+     * Every WrestleMania season draft that moved them (house rule, 2026-11-16), newest first:
      * the brand they left, the brand that drafted them, the season, and
      * which of that brand's picks it was ("3/5"). The season is the one
      * whose WrestleMania it followed.
@@ -255,7 +255,7 @@ class SuperstarCareer
             ->get()
             ->map(fn (DraftPick $pick): array => [
                 // Picks are stamped with the season they lead into; the
-                // re-draft follows the previous season's WrestleMania.
+                // WrestleMania season draft follows the previous season's WrestleMania.
                 'season' => max(1, $pick->season - 1),
                 'from' => $pick->brand->rival()->value,
                 'to' => $pick->brand->value,

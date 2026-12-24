@@ -26,7 +26,7 @@ enum ContendershipVoidReason: string
             self::Released => 'was released',
             self::ContractExpired => 'saw their contract run out',
             self::Traded => 'was traded',
-            self::Redrafted => 'moved brands in the re-draft',
+            self::Redrafted => 'moved brands in the WrestleMania season draft',
             self::Defected => 'defected to the other brand',
             self::LoserLeaves => 'lost a Loser Leaves Show match',
             self::SeriousInjury => 'suffered a serious injury',

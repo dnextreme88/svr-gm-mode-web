@@ -84,7 +84,13 @@ export function usePopover() {
         };
     }, [open, close]);
 
-    return { open, mounted, ref, toggle, close };
+    return {
+        open,
+        mounted,
+        ref,
+        toggle,
+        close,
+    };
 }
 
 /**

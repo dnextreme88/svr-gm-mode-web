@@ -8,9 +8,9 @@ import type { Brand } from '@/types/enums';
 import type { WrestlerRow } from '@/types/gm';
 
 /**
- * How long a re-draft pick's reel spins, and how long the drafted name
+ * How long a WrestleMania season draft pick's reel spins, and how long the drafted name
  * shows afterwards. Shorter than the first-pick reel: it plays for every
- * random pick of the re-draft.
+ * random pick of the WrestleMania season draft.
  */
 export const SUPERSTAR_REEL_SPIN_MS = 2600;
 export const SUPERSTAR_REEL_FLASH_MS = 1100;
@@ -19,8 +19,8 @@ const REDUCED_MS = 400;
 type Named = Pick<WrestlerRow, 'id' | 'name'> & Partial<WrestlerRow>;
 
 /**
- * Slot-machine reveal of a random re-draft pick (house rule, 2026-11-16),
- * and of the rival GM's re-draft tags (2026-11-17: who it protects, who it
+ * Slot-machine reveal of a random WrestleMania season draft pick (house rule, 2026-11-16),
+ * and of the rival GM's WrestleMania season draft tags (2026-11-17: who it protects, who it
  * takes with the manual pick; `heading` and the texts say which),
  * like the first-pick reel on a new career. The pick is already made on
  * the server; the reel runs through everyone it could have been (`pool`)
@@ -112,7 +112,9 @@ export function SuperstarReel({
             tabIndex={-1}
             role="dialog"
             aria-modal="true"
-            aria-label={heading ?? `Re-draft pick ${pickNumber}`}
+            aria-label={
+                heading ?? `WrestleMania season draft pick ${pickNumber}`
+            }
         >
             <div
                 className="gm-panel w-full max-w-md p-8 text-center"

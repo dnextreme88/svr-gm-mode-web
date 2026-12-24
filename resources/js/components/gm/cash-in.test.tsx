@@ -29,8 +29,14 @@ const titleMatch: PendingMatch = {
     match_type: 'Hardcore — Single',
     win_condition: null,
     sides: [
-        { side: 0, members: [member(1, 'Daivari')] },
-        { side: 1, members: [member(2, 'Chris Benoit')] },
+        {
+            side: 0,
+            members: [member(1, 'Daivari')],
+        },
+        {
+            side: 1,
+            members: [member(2, 'Chris Benoit')],
+        },
     ],
     managers: [],
     referee: null,

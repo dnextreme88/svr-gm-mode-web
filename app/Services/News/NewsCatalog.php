@@ -84,7 +84,7 @@ class NewsCatalog
         'released' => ['group' => 'Roster and contracts', 'card' => 'brand', 'tier' => 'Story'],
         'contract_expiring' => ['group' => 'Roster and contracts', 'card' => 'brand', 'tier' => 'Story'],
         'trade_completed' => ['group' => 'Roster and contracts', 'card' => 'wwe', 'tier' => 'Headline'],
-        'redraft_pick' => ['group' => 'Roster and contracts', 'card' => 'wwe', 'tier' => 'Headline, always the WWE headline after the WrestleMania re-draft, before week 1 of the next season: every pick, the tags and the season closing'],
+        'redraft_pick' => ['group' => 'Roster and contracts', 'card' => 'wwe', 'tier' => 'Headline, always the WWE headline after the WrestleMania season draft, before week 1 of the next season: every pick, the tags and the season closing'],
         'defection_attempt' => ['group' => 'Roster and contracts', 'card' => 'brand', 'tier' => 'Story'],
         'defection_blocked' => ['group' => 'Roster and contracts', 'card' => 'brand', 'tier' => 'Story'],
         'defection_completed' => ['group' => 'Roster and contracts', 'card' => 'wwe', 'tier' => 'Headline'],

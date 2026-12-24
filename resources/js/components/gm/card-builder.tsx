@@ -1207,9 +1207,13 @@ export function ordinal(n: number): string {
     const suffix =
         tens >= 11 && tens <= 13
             ? 'th'
-            : (({ 1: 'st', 2: 'nd', 3: 'rd' } as Record<number, string>)[
-                  n % 10
-              ] ?? 'th');
+            : ((
+                  {
+                      1: 'st',
+                      2: 'nd',
+                      3: 'rd',
+                  } as Record<number, string>
+              )[n % 10] ?? 'th');
 
     return `${n}${suffix}`;
 }
@@ -1226,7 +1230,10 @@ function competitorHeading(
     index: number,
 ): SlotHeading | undefined {
     if (type.captain_fall && index === 0) {
-        return { text: 'Captain', testId: `captain-${position}-${sideIndex}` };
+        return {
+            text: 'Captain',
+            testId: `captain-${position}-${sideIndex}`,
+        };
     }
 
     // Each entrant (or, in a Tornado Tag Turmoil, each team member) is

@@ -103,11 +103,11 @@ class NewsComposer
         $rows = $this->dedupe($events->sortBy([['priority', 'desc'], ['id', 'asc']])->values());
         $matchRanks = $this->matchRanks($events);
         $rng = $save->rng('news.page', $week);
-        // House rule (2026-11-15): WrestleMania week. The re-draft leads the
+        // House rule (2026-11-15): WrestleMania week. The WrestleMania season draft leads the
         // WWE card, and each brand's card leads with its last match on the
         // WrestleMania card (the main event for the brand that had it).
-        // The one Re-draft Picks headline (house rule, 2026-11-21), or an old
-        // week's Re-draft Results. Season 1, week 1 opens with Vince's welcome.
+        // The one Season Draft Picks headline (house rule, 2026-11-21), or an old
+        // week's WrestleMania season draft Results. Season 1, week 1 opens with Vince's welcome.
         $redraft = $rows->first(fn (array $e): bool => $e['tier'] === NewsTier::Headline->value
             && in_array($e['type'], [NewsEventType::RedraftPick->value, NewsEventType::RedraftResults->value], true));
         $welcome = $rows->first(fn (array $e): bool => $e['type'] === NewsEventType::Welcome->value);

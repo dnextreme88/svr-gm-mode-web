@@ -18,7 +18,7 @@ enum DraftPhase: string
     public function label(): string
     {
         return match ($this) {
-            self::WrestlemaniaReset => 'WrestleMania Re-Draft',
+            self::WrestlemaniaReset => 'WrestleMania Season Draft',
             default => Str::of($this->name)->headline()->toString(),
         };
     }

@@ -26,21 +26,37 @@ function navItems(game: GameShell): NavItem[] {
     const id = game.id;
 
     return [
-        { label: 'Schedule', href: gm.schedule.url(id), match: '/schedule' },
+        {
+            label: 'Schedule',
+            href: gm.schedule.url(id),
+            match: '/schedule',
+        },
         {
             label: 'Email',
             href: gm.email.url(id),
             match: '/email',
             badge: game.unread_emails,
         },
-        { label: 'Rosters', href: gm.rosters.index.url(id), match: '/rosters' },
-        { label: 'Reports', href: gm.reports.url(id), match: '/reports' },
+        {
+            label: 'Rosters',
+            href: gm.rosters.index.url(id),
+            match: '/rosters',
+        },
+        {
+            label: 'Reports',
+            href: gm.reports.url(id),
+            match: '/reports',
+        },
         {
             label: 'Title History',
             href: gm.titles.history.url(id),
             match: '/titles',
         },
-        { label: 'Rivalry', href: gm.rivalries.url(id), match: '/rivalries' },
+        {
+            label: 'Rivalry',
+            href: gm.rivalries.url(id),
+            match: '/rivalries',
+        },
         {
             label: 'Factions',
             href: gm.factions.index.url(id),
@@ -61,8 +77,16 @@ function navItems(game: GameShell): NavItem[] {
             href: gm.financials.url(id),
             match: '/financials',
         },
-        { label: 'News', href: gm.news.url(id), match: '/news' },
-        { label: 'Docs', href: gm.saves.docs.url(id), match: '/docs' },
+        {
+            label: 'News',
+            href: gm.news.url(id),
+            match: '/news',
+        },
+        {
+            label: 'Docs',
+            href: gm.saves.docs.url(id),
+            match: '/docs',
+        },
     ];
 }
 
@@ -423,7 +447,11 @@ function useFits() {
         };
     }, []);
 
-    return { bar, links, fits };
+    return {
+        bar,
+        links,
+        fits,
+    };
 }
 
 function Nav({ game, url }: { game: GameShell; url: string }) {
@@ -597,8 +625,8 @@ export default function GmLayout({ children }: { children: ReactNode }) {
     // matches being decided, or a PPV night aired with the weekly show still
     // to book, or the week just finished with the News still to open), the
     // header and menu bar are hidden so the player stays on the show.
-    // Results of past weeks keep them. The re-draft (2026-11-16) hides them
-    // too: it only opens while the re-draft runs, and nothing there should
+    // Results of past weeks keep them. The WrestleMania season draft (2026-11-16) hides them
+    // too: it only opens while the WrestleMania season draft runs, and nothing there should
     // be clicked away from mid-pick. They come back on the News.
     // House rule (2026-11-17): after an aired week the player goes through
     // its Financials, the News and the inbox before the Schedule, with the

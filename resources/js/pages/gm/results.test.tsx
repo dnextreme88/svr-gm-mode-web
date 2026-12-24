@@ -207,7 +207,11 @@ afterEach(() => {
 describe('Results page', () => {
     it('continues to the week’s Financials from the week just aired, and says so (2026-11-17)', async () => {
         const user = userEvent.setup();
-        page.props = { ...props, airing: false, wrapping_up: true };
+        page.props = {
+            ...props,
+            airing: false,
+            wrapping_up: true,
+        };
         visit.mockImplementation(
             (_url: string, options: { onStart?: () => void }) =>
                 options.onStart?.(),
@@ -230,7 +234,11 @@ describe('Results page', () => {
     });
 
     it('keeps a plain Continue link on a past week', () => {
-        page.props = { ...props, airing: false, wrapping_up: false };
+        page.props = {
+            ...props,
+            airing: false,
+            wrapping_up: false,
+        };
 
         render(<Results />);
 
@@ -474,7 +482,10 @@ describe('Results page', () => {
                             start: 80,
                             after_shows: 110,
                             end: 90,
-                            injury: { severity: 'serious', label: 'Torn ACL' },
+                            injury: {
+                                severity: 'serious',
+                                label: 'Torn ACL',
+                            },
                         },
                         {
                             ...props.shows[0].fatigue[0],
@@ -743,7 +754,10 @@ describe('Results page', () => {
 
             expect(post).toHaveBeenCalledWith(
                 expect.stringContaining('/results/1/decide'),
-                { slot_id: 102, winner_side: 1 },
+                {
+                    slot_id: 102,
+                    winner_side: 1,
+                },
                 expect.anything(),
             );
         });
@@ -758,7 +772,10 @@ describe('Results page', () => {
             );
             expect(post).toHaveBeenLastCalledWith(
                 expect.stringContaining('/results/1/decide'),
-                { slot_id: 102, winner_side: null },
+                {
+                    slot_id: 102,
+                    winner_side: null,
+                },
                 expect.anything(),
             );
             // Let the request finish before the next click.

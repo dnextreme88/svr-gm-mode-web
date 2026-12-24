@@ -12,7 +12,7 @@ export type Named = {
 };
 
 /**
- * SvR 2006 colour coding: Cruiserweights and Light Heavyweights in blue,
+ * SVR 2006 colour coding: Cruiserweights and Light Heavyweights in blue,
  * Divas in red, everyone else in the default ink.
  */
 export function nameTone(w: Omit<Named, 'name'>): 'diva' | 'cruiser' | null {

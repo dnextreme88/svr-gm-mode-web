@@ -18,7 +18,12 @@ const agent = (
     injury: null,
     specialties: [],
     quotes: [
-        { length_weeks: 52, label: '12 months', weekly: 8000, total },
+        {
+            length_weeks: 52,
+            label: '12 months',
+            weekly: 8000,
+            total,
+        },
         {
             length_weeks: 5,
             label: '1 month',
@@ -31,7 +36,10 @@ const agent = (
 
 const page = {
     props: {
-        game: { id: 1, roster_cap: 30 },
+        game: {
+            id: 1,
+            roster_cap: 30,
+        },
         available: [
             agent(1, 'Bret Hart', 150000, { roster_type: 'legend' }),
             agent(2, 'Al Snow', 100000),
@@ -39,8 +47,14 @@ const page = {
         ],
         locked: [],
         lengths: [
-            { value: 52, label: '1 year' },
-            { value: 5, label: '5 weeks' },
+            {
+                value: 52,
+                label: '1 year',
+            },
+            {
+                value: 5,
+                label: '5 weeks',
+            },
         ],
         has_room: true,
     },

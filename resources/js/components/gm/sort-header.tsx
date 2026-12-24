@@ -13,8 +13,14 @@ export function nextSort<K extends string>(
     key: K,
 ): SortState<K> {
     return sort?.key === key
-        ? { key, dir: sort.dir === 'asc' ? 'desc' : 'asc' }
-        : { key, dir: 'asc' };
+        ? {
+              key,
+              dir: sort.dir === 'asc' ? 'desc' : 'asc',
+          }
+        : {
+              key,
+              dir: 'asc',
+          };
 }
 
 /** The `aria-sort` value for a column header. */

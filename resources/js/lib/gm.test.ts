@@ -48,42 +48,48 @@ describe('sortRoster', () => {
     });
 
     it('sorts by name, fatigue and morale both ways', () => {
-        expect(order({ key: 'name', dir: 'asc' })).toEqual([
-            'Batista',
-            'Edge',
-            'Kane',
-        ]);
-        expect(order({ key: 'fatigue', dir: 'desc' })).toEqual([
-            'Kane',
-            'Edge',
-            'Batista',
-        ]);
-        expect(order({ key: 'morale', dir: 'asc' })).toEqual([
-            'Kane',
-            'Edge',
-            'Batista',
-        ]);
+        expect(
+            order({
+                key: 'name',
+                dir: 'asc',
+            }),
+        ).toEqual(['Batista', 'Edge', 'Kane']);
+        expect(
+            order({
+                key: 'fatigue',
+                dir: 'desc',
+            }),
+        ).toEqual(['Kane', 'Edge', 'Batista']);
+        expect(
+            order({
+                key: 'morale',
+                dir: 'asc',
+            }),
+        ).toEqual(['Kane', 'Edge', 'Batista']);
     });
 
     it('sorts the record by wins, then fewest losses', () => {
-        expect(order({ key: 'record', dir: 'asc' })).toEqual([
-            'Batista',
-            'Edge',
-            'Kane',
-        ]);
+        expect(
+            order({
+                key: 'record',
+                dir: 'asc',
+            }),
+        ).toEqual(['Batista', 'Edge', 'Kane']);
     });
 
     it('puts wrestlers without a contract last either way', () => {
-        expect(order({ key: 'contract', dir: 'asc' })).toEqual([
-            'Kane',
-            'Edge',
-            'Batista',
-        ]);
-        expect(order({ key: 'contract', dir: 'desc' })).toEqual([
-            'Edge',
-            'Kane',
-            'Batista',
-        ]);
+        expect(
+            order({
+                key: 'contract',
+                dir: 'asc',
+            }),
+        ).toEqual(['Kane', 'Edge', 'Batista']);
+        expect(
+            order({
+                key: 'contract',
+                dir: 'desc',
+            }),
+        ).toEqual(['Edge', 'Kane', 'Batista']);
     });
 });
 

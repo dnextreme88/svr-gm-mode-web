@@ -42,7 +42,11 @@ const titles: ReignTitle[] = [
             matches: [
                 defense(9, 2, 'Kane'),
                 defense(5, 1, 'John Cena'),
-                { ...defense(2, 0, 'Batista'), kind: 'won', number: null },
+                {
+                    ...defense(2, 0, 'Batista'),
+                    kind: 'won',
+                    number: null,
+                },
             ],
         },
     },

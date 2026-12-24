@@ -331,7 +331,7 @@ describe('WrestleMania', function () {
             ->and(fn () => resolveWeek($save))->toThrow(GameRuleException::class);
     });
 
-    it('has Vince email both brands about the re-draft after WrestleMania', function () {
+    it('has Vince email both brands about the WrestleMania season draft after WrestleMania', function () {
         $save = maniaSave();
 
         resolveWeek($save);
@@ -344,9 +344,9 @@ describe('WrestleMania', function () {
     });
 });
 
-describe('re-draft', function () {
-    // These cover the re-draft's mechanics at its original size (5 picks a
-    // brand, 1 protected, 1 manual pick); the bigger re-draft has its own tests.
+describe('WrestleMania season draft', function () {
+    // These cover the WrestleMania season draft's mechanics at its original size (5 picks a
+    // brand, 1 protected, 1 manual pick); the bigger WrestleMania season draft has its own tests.
     beforeEach(fn () => config([
         'gm.ppv.redraft_picks_per_brand' => 5,
         'gm.ppv.redraft_immunity_count' => 1,
@@ -369,7 +369,7 @@ describe('re-draft', function () {
         return DraftPick::where('save_id', $save->id)->where('phase', DraftPhase::WrestlemaniaReset)->orderBy('pick_number')->get();
     }
 
-    it('welcomes the player to the new season once the re-draft is done', function () {
+    it('welcomes the player to the new season once the WrestleMania season draft is done', function () {
         $save = redraftSave();
 
         app(ReDraftService::class)->run($save);
@@ -581,7 +581,7 @@ describe('re-draft', function () {
 
         app(ReDraftService::class)->run($save);
 
-        // House rule (2026-11-21): one Re-draft Picks headline, no line per pick.
+        // House rule (2026-11-21): one Season Draft Picks headline, no line per pick.
         $event = NewsEvent::where('save_id', $save->id)->where('type', NewsEventType::RedraftPick)->sole();
         $summary = app(NewsTemplates::class)->summary(NewsEventType::RedraftPick, $event->payload);
         $raw = redraftPicks($save)->where('brand', Brand::Raw)->map(fn ($p) => $p->saveWrestler->name())->values()->all();
@@ -590,14 +590,14 @@ describe('re-draft', function () {
             ->and($event->tier)->toBe(NewsTier::Headline)
             ->and(StoryText::paragraphs($summary))->toHaveCount(3)
             ->and(StoryText::fits($summary))->toBeTrue()
-            ->and($summary)->toContain('Season 1 re-draft')
+            ->and($summary)->toContain('Season 1 draft')
             ->and($summary)->toContain('Season 2 starts now')
             ->and($event->brand)->toBe(NewsBrand::Both)
             ->and($summary)->toContain(...$raw)
             ->and(NewsEvent::where('save_id', $save->id)->where('type', NewsEventType::RedraftResults)->exists())->toBeFalse();
     });
 
-    it('puts the re-draft first and each brand’s last WrestleMania match on its card', function () {
+    it('puts the WrestleMania season draft first and each brand’s last WrestleMania match on its card', function () {
         $save = maniaSave();
         resolveWeek($save);
         $service = app(ReDraftService::class);
@@ -613,7 +613,7 @@ describe('re-draft', function () {
             ->and(NewsEvent::find($page['headlines'][$mainBrand]['id'])->dedupe_key)->toBe("slot:{$main->id}");
     });
 
-    it('sends the News to the re-draft while it runs, and finishes into the news', function () {
+    it('sends the News to the WrestleMania season draft while it runs, and finishes into the news', function () {
         $save = redraftSave(Brand::Smackdown, immunity: Brand::Smackdown);
 
         $this->get(route('gm.news', $save))->assertRedirect(route('gm.redraft.show', $save));
@@ -638,7 +638,7 @@ describe('re-draft', function () {
         expect($save->refresh()->stage)->toBe(SaveStage::InSeason);
     });
 
-    it('lists every re-draft move on the superstar’s profile: from, to, season and that brand’s pick', function () {
+    it('lists every WrestleMania season draft move on the superstar’s profile: from, to, season and that brand’s pick', function () {
         $save = redraftSave(Brand::Raw, immunity: Brand::Raw);
         app(ReDraftService::class)->run($save);
         $picks = redraftPicks($save)->where('skipped', false)->values();
@@ -653,7 +653,7 @@ describe('re-draft', function () {
             ->assertInertia(fn ($page) => $page->where('redrafts.0.pick', 3)->where('redrafts.0.to', 'raw'));
     });
 
-    it('shows the 404 page for the re-draft before WrestleMania and after it ends', function () {
+    it('shows the 404 page for the WrestleMania season draft before WrestleMania and after it ends', function () {
         $save = GameBuilder::inSeason(size: 16);
         $save->update(['current_week' => 7]);
 

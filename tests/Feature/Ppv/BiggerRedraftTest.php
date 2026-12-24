@@ -15,7 +15,7 @@ use App\Services\Ppv\ReDraftService;
 use Tests\Support\GameBuilder;
 
 /*
-| The bigger re-draft (house rule, 2026-11-17): the immunity tag protects 3,
+| The bigger WrestleMania season draft (house rule, 2026-11-17): the immunity tag protects 3,
 | the manual draft pick takes the holder's first 2 picks, and each brand
 | drafts 10.
 */
@@ -113,7 +113,7 @@ it('protects fewer when fewer are eligible', function () {
     expect($service->immunityNeeded($save, $service->prepare($save)))->toBe(2);
 });
 
-it('names every protected and hand-picked superstar in the re-draft headline', function () {
+it('names every protected and hand-picked superstar in the WrestleMania season draft headline', function () {
     $save = biggerRedraft(Brand::Raw);
     app(ReDraftService::class)->run($save);
 

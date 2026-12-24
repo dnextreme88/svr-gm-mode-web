@@ -15,7 +15,7 @@ use App\Services\Week\WeekStep;
 
 /**
  * After WrestleMania (§13, §23): score the brand battle, expire last year's
- * briefcases, close the season and open the re-draft. The budget carries
+ * briefcases, close the season and open the WrestleMania season draft. The budget carries
  * over; there is no new $15M grant.
  */
 class WrestleManiaWrapUp implements WeekStep
@@ -50,7 +50,7 @@ class WrestleManiaWrapUp implements WeekStep
             ['started_week' => $context->week + 1, 'starting_budget' => null],
         );
 
-        // House rule (2026-11-15): the re-draft's own WWE headline
+        // House rule (2026-11-15): the WrestleMania season draft's own WWE headline
         // (`redraft_results`) replaces the old season_reset news.
         $context->save->update(['stage' => SaveStage::Redrafting]);
 

@@ -366,17 +366,50 @@ type Props = {
 };
 
 const tabs = [
-    { key: 'matches', label: 'Match types' },
-    { key: 'injuries', label: 'Fatigue & injuries' },
-    { key: 'morale', label: 'Morale' },
-    { key: 'stipulations', label: 'Stipulations' },
-    { key: 'promos', label: 'Promos' },
-    { key: 'news', label: 'News & email' },
-    { key: 'schedule', label: 'Booking and Scheduling' },
-    { key: 'attendance', label: 'Fan attendance' },
-    { key: 'rosters', label: 'Rosters & draft' },
-    { key: 'rival', label: 'Rival GM' },
-    { key: 'factions', label: 'Factions' },
+    {
+        key: 'matches',
+        label: 'Match types',
+    },
+    {
+        key: 'injuries',
+        label: 'Fatigue & injuries',
+    },
+    {
+        key: 'morale',
+        label: 'Morale',
+    },
+    {
+        key: 'stipulations',
+        label: 'Stipulations',
+    },
+    {
+        key: 'promos',
+        label: 'Promos',
+    },
+    {
+        key: 'news',
+        label: 'News & email',
+    },
+    {
+        key: 'schedule',
+        label: 'Booking and Scheduling',
+    },
+    {
+        key: 'attendance',
+        label: 'Fan attendance',
+    },
+    {
+        key: 'rosters',
+        label: 'Rosters & draft',
+    },
+    {
+        key: 'rival',
+        label: 'Rival GM',
+    },
+    {
+        key: 'factions',
+        label: 'Factions',
+    },
 ] as const;
 
 type TabKey = (typeof tabs)[number]['key'];
@@ -880,7 +913,10 @@ type InjurySortKey = 'injury' | 'duration';
 const INJURY_SORT_KEYS: readonly InjurySortKey[] = ['injury', 'duration'];
 
 /** By duration, shortest first, unless the player sorts otherwise. */
-const INJURY_DEFAULT_SORT = { key: 'duration', dir: 'asc' } as const;
+const INJURY_DEFAULT_SORT = {
+    key: 'duration',
+    dir: 'asc',
+} as const;
 
 /**
  * Sort an injury list (2026-11-20): by name, or by duration (shortest
@@ -1544,7 +1580,10 @@ type NewsSortKey = 'event' | 'priority';
 const NEWS_SORT_KEYS: readonly NewsSortKey[] = ['event', 'priority'];
 
 /** Biggest news first (house rule, 2026-11-21). */
-const NEWS_DEFAULT_SORT = { key: 'priority', dir: 'desc' } as const;
+const NEWS_DEFAULT_SORT = {
+    key: 'priority',
+    dir: 'desc',
+} as const;
 
 const NEWS_CARDS = ['all', 'brand', 'wwe', 'either'] as const;
 
@@ -1605,7 +1644,10 @@ function NewsEventsTable({
                     // Priority opens on the biggest news first.
                     setSort((s) =>
                         s?.key !== key && key === 'priority'
-                            ? { key, dir: 'desc' }
+                            ? {
+                                  key,
+                                  dir: 'desc',
+                              }
                             : nextSort(s, key),
                     )
                 }
@@ -1991,9 +2033,10 @@ function NewsAndEmail({
                             the PPV itself (“Backlash is 1 week away”). Then a
                             Slander or Interference result. Then other
                             cross-brand news (trades, defections, the
-                            re-draft…). The week’s biggest crowd (see Fan
-                            attendance) is the last resort, when there’s nothing
-                            else. Last, tickets on sale for whatever airs next.
+                            WrestleMania season draft…). The week’s biggest
+                            crowd (see Fan attendance) is the last resort, when
+                            there’s nothing else. Last, tickets on sale for
+                            whatever airs next.
                         </li>
                         <li>
                             {news.stories_per_brand} stories per brand under the
@@ -3074,8 +3117,8 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         <li data-testid="wrestlemania-week">
                             WrestleMania week has no weekly shows. WrestleMania
                             ends the season: after its main event come the
-                            re-draft, then the News, then the Schedule welcomes
-                            you to the new season.
+                            WrestleMania season draft, then the News, then the
+                            Schedule welcomes you to the new season.
                         </li>
                         <li>Both buttons ask you to confirm first.</li>
                     </ul>
@@ -3143,15 +3186,15 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                 </ul>
             </Panel>
 
-            <Panel title="WrestleMania re-draft">
+            <Panel title="WrestleMania season draft">
                 <ul
                     data-testid="redraft-rules"
                     className="list-disc space-y-2 pl-4 text-sm text-ink"
                 >
                     <li>
-                        Right after WrestleMania’s main event the re-draft page
-                        opens (WrestleMania week has no weekly shows). Each
-                        brand drafts{' '}
+                        Right after WrestleMania’s main event the WrestleMania
+                        season draft page opens (WrestleMania week has no weekly
+                        shows). Each brand drafts{' '}
                         {pluralize(calendar.redraft_picks, 'superstar')} from
                         the other, one pick at a time, taking turns. Every pick
                         is a swap, so the roster cap doesn’t apply.
@@ -3160,9 +3203,9 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         Each random pick spins a reel through the superstars the
                         picking brand could take, stops on the one drawn, then
                         moves them across. Skip animation skips it. A
-                        superstar’s profile lists every re-draft that moved
-                        them: from, to, the season and that brand’s pick
-                        (“3/10”).
+                        superstar’s profile lists every WrestleMania season
+                        draft that moved them: from, to, the season and that
+                        brand’s pick (“3/10”).
                     </li>
                     <li>
                         Picks are random from the other brand’s non-champions.
@@ -3197,9 +3240,10 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         or took, then the list highlights them. Each brand’s
                         card at the top of the page names who it protected and
                         who it took. Continue opens WrestleMania week’s news:
-                        the re-draft is the WWE headline, and each brand’s card
-                        leads with its last WrestleMania match. The News’s
-                        Continue opens the Schedule and the new season.
+                        the WrestleMania season draft is the WWE headline, and
+                        each brand’s card leads with its last WrestleMania
+                        match. The News’s Continue opens the Schedule and the
+                        new season.
                     </li>
                 </ul>
             </Panel>
@@ -3693,7 +3737,11 @@ export default function Docs() {
     const setTab = (next: TabKey) => setTabParam(next);
     const [direction, setDirection] = useState<'left' | 'right'>('right');
     const tabRefs = useRef(new Map<TabKey, HTMLButtonElement>());
-    const [indicator, setIndicator] = useState({ left: 0, top: 0, width: 0 });
+    const [indicator, setIndicator] = useState({
+        left: 0,
+        top: 0,
+        width: 0,
+    });
 
     // Slide the active-tab underline under the selected tab, and keep it
     // there when the tabs reflow (window resize, wrapping on phones).
@@ -3729,7 +3777,10 @@ export default function Docs() {
         }
 
         // On a phone the tabs scroll sideways: keep the chosen one in view.
-        el?.scrollIntoView?.({ block: 'nearest', inline: 'nearest' });
+        el?.scrollIntoView?.({
+            block: 'nearest',
+            inline: 'nearest',
+        });
     };
     // The ARIA tabs pattern: one Tab stop, the arrow keys (and Home / End)
     // move between tabs.

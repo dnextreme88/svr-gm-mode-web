@@ -22,9 +22,17 @@ export type SharedPpvMark = { key: PpvKey; name: string; week: number };
 
 const WIDTH = 720;
 const HEIGHT = 290;
-const M = { top: 16, right: 96, bottom: 44, left: 52 };
+const M = {
+    top: 16,
+    right: 96,
+    bottom: 44,
+    left: 52,
+};
 /** The axis logos' box: they keep their shape inside it. */
-const LOGO = { width: 64, height: 22 };
+const LOGO = {
+    width: 64,
+    height: 22,
+};
 const WEEKS = 52;
 
 const SERIES: Record<
@@ -144,7 +152,10 @@ export function AttendanceChart({
 
     // Direct labels at each line's end, nudged apart when they'd overlap.
     const ends = (['raw', 'smackdown'] as Brand[])
-        .map((brand) => ({ brand, last: brandLine(shown, brand).at(-1) }))
+        .map((brand) => ({
+            brand,
+            last: brandLine(shown, brand).at(-1),
+        }))
         .filter(
             (e): e is { brand: Brand; last: AttendancePoint } =>
                 e.last !== undefined,

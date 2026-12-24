@@ -143,7 +143,11 @@ export default function Inbox() {
                     query: { ...filterQuery(filters), email: selected.id },
                 }),
                 {},
-                { replace: true, preserveState: true, preserveScroll: true },
+                {
+                    replace: true,
+                    preserveState: true,
+                    preserveScroll: true,
+                },
             );
         }
     }, [opened, selected, filters, game.id]);
@@ -154,7 +158,10 @@ export default function Inbox() {
               total: 0,
               unread: 0,
           })
-        : { total, unread };
+        : {
+              total,
+              unread,
+          };
     const viewUnread = inCategory.unread;
     const viewTotal =
         filters.view === 'unread' ? inCategory.unread : inCategory.total;
@@ -184,14 +191,23 @@ export default function Inbox() {
         });
     const markUnread = (email: EmailDetail) =>
         router.patch(
-            gm.email.update.url({ save: game.id, email: email.id }, { query }),
+            gm.email.update.url(
+                {
+                    save: game.id,
+                    email: email.id,
+                },
+                { query },
+            ),
             { read: false },
             { preserveScroll: true, ...track('unread') },
         );
     const deleteOne = (email: EmailDetail) =>
         router.delete(
             gm.email.destroy.url(
-                { save: game.id, email: email.id },
+                {
+                    save: game.id,
+                    email: email.id,
+                },
                 { query: { ...query, ...(next && { next: next.id }) } },
             ),
             {
@@ -249,7 +265,10 @@ export default function Inbox() {
                                         setFilters({ ...filters, view })
                                     }
                                     options={[
-                                        { value: 'all', label: 'All' },
+                                        {
+                                            value: 'all',
+                                            label: 'All',
+                                        },
                                         {
                                             value: 'unread',
                                             label: `Unread (${unread})`,
@@ -879,13 +898,19 @@ function TradeOfferActions({
 
     const decline = () =>
         router.post(
-            gm.trade.offers.decline.url({ save: saveId, trade: offer.id }),
+            gm.trade.offers.decline.url({
+                save: saveId,
+                trade: offer.id,
+            }),
             {},
             { preserveScroll: true, ...track('decline') },
         );
     const accept = () =>
         router.post(
-            gm.trade.offers.accept.url({ save: saveId, trade: offer.id }),
+            gm.trade.offers.accept.url({
+                save: saveId,
+                trade: offer.id,
+            }),
             {},
             {
                 preserveScroll: true,

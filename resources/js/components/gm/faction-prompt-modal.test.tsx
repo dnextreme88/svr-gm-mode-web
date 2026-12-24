@@ -62,7 +62,10 @@ describe('FactionPromptModal', () => {
 
         expect(post).toHaveBeenCalledWith(
             '/gm/saves/9/faction-prompts/5/form',
-            { name: 'Cenation', type: 'stable' },
+            {
+                name: 'Cenation',
+                type: 'stable',
+            },
             expect.anything(),
         );
     });

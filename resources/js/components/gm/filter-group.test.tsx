@@ -13,9 +13,18 @@ function Harness() {
             value={value}
             onChange={setValue}
             options={[
-                { value: 'all', label: 'All' },
-                { value: 'unread', label: 'Unread' },
-                { value: 'read', label: 'Read' },
+                {
+                    value: 'all',
+                    label: 'All',
+                },
+                {
+                    value: 'unread',
+                    label: 'Unread',
+                },
+                {
+                    value: 'read',
+                    label: 'Read',
+                },
             ]}
         />
     );

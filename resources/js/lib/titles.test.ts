@@ -9,7 +9,11 @@ const singles = {
     titles_allowed: true,
 } as MatchTypeOption;
 
-const tripleThreat = { ...singles, id: 2, sides: [1, 1, 1] } as MatchTypeOption;
+const tripleThreat = {
+    ...singles,
+    id: 2,
+    sides: [1, 1, 1],
+} as MatchTypeOption;
 
 function wrestler(
     id: number,
@@ -26,7 +30,13 @@ function wrestler(
 const roster = new Map<number, RosterEntry>([
     [1, wrestler(1)],
     [2, wrestler(2)],
-    [3, wrestler(3, { roster_type: 'diva', weight_class: 'featherweight' })],
+    [
+        3,
+        wrestler(3, {
+            roster_type: 'diva',
+            weight_class: 'featherweight',
+        }),
+    ],
     [4, wrestler(4, { weight_class: 'cruiserweight' })],
 ]);
 
@@ -235,7 +245,11 @@ describe("#1 Contender's Match (house rule)", () => {
         id: 4,
         sides: [1, 1, 1, 1, 1, 1],
     } as MatchTypeOption;
-    const tag = { ...singles, id: 5, sides: [2, 2, 2] } as MatchTypeOption;
+    const tag = {
+        ...singles,
+        id: 5,
+        sides: [2, 2, 2],
+    } as MatchTypeOption;
     const people = new Map(
         [20, 21, 22, 23, 24, 25].map((id) => [id, wrestler(id)]),
     );

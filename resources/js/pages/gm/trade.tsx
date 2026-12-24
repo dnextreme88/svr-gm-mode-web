@@ -166,7 +166,10 @@ export default function ProposeTrade() {
     const send = () =>
         router.post(
             gm.trade.store.url(game.id),
-            { out, in: incoming },
+            {
+                out,
+                in: incoming,
+            },
             {
                 onSuccess: () => (setOut([]), setIncoming([])),
                 ...track('send'),

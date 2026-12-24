@@ -14,7 +14,10 @@ const member = (id: number, name: string) => ({
 });
 
 const props = {
-    game: { id: 3, player_brand: 'raw' },
+    game: {
+        id: 3,
+        player_brand: 'raw',
+    },
     formation_wins: 3,
     max_members: 5,
     factions: [

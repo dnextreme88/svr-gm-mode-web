@@ -44,7 +44,10 @@ const brandPitch: Record<Brand, { tagline: string; perks: Perk[] }> = {
         tagline: 'Monday nights. Red ropes. No mercy.',
         perks: [
             { text: 'WWE, Intercontinental & World Tag Team titles' },
-            { text: 'Women’s Championship', tone: 'diva' },
+            {
+                text: 'Women’s Championship',
+                tone: 'diva',
+            },
             { text: 'Elimination Chamber at New Year’s Revolution' },
         ],
     },
@@ -52,7 +55,10 @@ const brandPitch: Record<Brand, { tagline: string; perks: Perk[] }> = {
         tagline: 'Friday nights. Blue steel. Fast and loose.',
         perks: [
             { text: 'World Heavyweight, United States & WWE Tag Team titles' },
-            { text: 'Cruiserweight Championship', tone: 'cruiser' },
+            {
+                text: 'Cruiserweight Championship',
+                tone: 'cruiser',
+            },
             { text: 'Buried Alive at No Mercy' },
         ],
     },
@@ -282,16 +288,9 @@ export default function Saves({
             <Head title="GM Mode" />
 
             <div className="mb-10 animate-gm-rise text-center">
-                <div className="gm-label mb-3 tracking-[0.4em]">
-                    Smackdown vs Raw 2006
-                </div>
                 <h1 className="gm-heading text-6xl font-bold md:text-8xl">
-                    General Manager
+                    General Manager Mode
                 </h1>
-                <p className="mt-3 text-ink-dim">
-                    Draft a roster, book the shows, protect the gold. One season
-                    ends at WrestleMania.
-                </p>
             </div>
 
             {loading && (

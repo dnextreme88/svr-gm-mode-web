@@ -29,7 +29,7 @@ use App\Support\Rng\Rng;
 use Illuminate\Support\Collection;
 
 /**
- * The post-WrestleMania re-draft (house rule, 2026-11-15; bigger since
+ * The post-WrestleMania season draft (house rule, 2026-11-15; bigger since
  * 2026-11-17): 10 superstars swap brands each way, one pick at a time,
  * alternating. No roster cap applies, since every pick is one for one.
  *
@@ -161,7 +161,7 @@ class ReDraftService
     }
 
     /**
-     * Where the re-draft stands: `immunity` (the player protects someone),
+     * Where the WrestleMania season draft stands: `immunity` (the player protects someone),
      * `manual` (the player hand-picks), `picks`, or `done`.
      */
     public function phase(Save $save, InterbrandSeries $series): string
@@ -273,7 +273,7 @@ class ReDraftService
     }
 
     /**
-     * This re-draft's picks so far.
+     * This WrestleMania season draft's picks so far.
      *
      * @return Collection<int, DraftPick>
      */
@@ -337,7 +337,7 @@ class ReDraftService
     }
 
     /**
-     * Close the re-draft: the WWE headline for WrestleMania week, then the
+     * Close the WrestleMania season draft: the WWE headline for WrestleMania week, then the
      * new season.
      */
     public function finish(Save $save): void
@@ -345,12 +345,12 @@ class ReDraftService
         $series = $this->openSeries($save);
 
         if ($this->phase($save, $series) !== 'done') {
-            throw new GameRuleException('The re-draft isn’t finished yet.');
+            throw new GameRuleException('The WrestleMania season draft isn’t finished yet.');
         }
 
-        // House rule (2026-11-21): one Re-draft Picks headline leads the WWE
-        // card after the re-draft (it replaced a ticker line per pick and the
-        // old Re-draft Results headline).
+        // House rule (2026-11-21): one Season Draft Picks headline leads the WWE
+        // card after the WrestleMania season draft (it replaced a ticker line per pick and the
+        // old WrestleMania season draft Results headline).
         $this->news->record($save, NewsEventType::RedraftPick, NewsTier::Headline, NewsBrand::Both, $this->headlinePayload($save, $series), [
             'wrestler_ids' => array_values(array_filter($this->picks($save)->pluck('save_wrestler_id')->all())),
         ], priority: 100, week: $series->week_number);
@@ -361,12 +361,12 @@ class ReDraftService
     }
 
     /**
-     * The whole re-draft in one go (Simulate, the demo save, tests): the
+     * The whole WrestleMania season draft in one go (Simulate, the demo save, tests): the
      * player's tags go to their most valuable superstars, like the rival's.
      */
     public function run(Save $save): void
     {
-        $series = $this->prepare($save) ?? throw new GameRuleException('There is no re-draft in progress.');
+        $series = $this->prepare($save) ?? throw new GameRuleException('There is no WrestleMania season draft in progress.');
         $rng = $save->rng('redraft.player-tags', $series->week_number);
 
         if ($this->phase($save, $series) === 'immunity' && $series->immunity_brand !== null) {
@@ -468,10 +468,10 @@ class ReDraftService
     private function openSeries(Save $save): InterbrandSeries
     {
         if ($save->stage !== SaveStage::Redrafting) {
-            throw new GameRuleException('There is no re-draft in progress.');
+            throw new GameRuleException('There is no WrestleMania season draft in progress.');
         }
 
-        return $this->prepare($save) ?? throw new GameRuleException('There is no re-draft in progress.');
+        return $this->prepare($save) ?? throw new GameRuleException('There is no WrestleMania season draft in progress.');
     }
 
     private function move(SaveWrestler $wrestler, Brand $to, int $week): void

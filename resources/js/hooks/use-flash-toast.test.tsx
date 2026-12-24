@@ -14,13 +14,20 @@ vi.mock('@inertiajs/react', () => ({
             return () => listeners.splice(listeners.indexOf(cb), 1);
         },
     },
-    usePage: () => ({ props: {}, url: '/gm' }),
+    usePage: () => ({
+        props: {},
+        url: '/gm',
+    }),
     Link: ({ children }: { children: React.ReactNode }) => children,
 }));
 
 vi.mock('sonner', async (original) => ({
     ...(await original<typeof import('sonner')>()),
-    toast: { success: toastSuccess, error: vi.fn(), info: vi.fn() },
+    toast: {
+        success: toastSuccess,
+        error: vi.fn(),
+        info: vi.fn(),
+    },
 }));
 
 vi.mock('@/hooks/use-appearance', () => ({

@@ -77,7 +77,7 @@ const sleep = (ms: number) =>
     new Promise<void>((resolve) => setTimeout(resolve, ms));
 
 /**
- * The post-WrestleMania re-draft (house rule, 2026-11-15), laid out like
+ * The post-WrestleMania season draft (house rule, 2026-11-15), laid out like
  * Propose Trade: the immunity tag, the manual draft pick (confirmed in a
  * modal), then 5 picks each way, alternating, each one played out: a
  * random pick's reel stops on the superstar (SuperstarReel), then the
@@ -102,7 +102,7 @@ export default function Redraft() {
         'immunity' | 'handpick' | null
     >(null);
     const [running, setRunning] = useState(false);
-    // The rules open on their own the first time this re-draft's page opens
+    // The rules open on their own the first time this WrestleMania season draft's page opens
     // (remembered per browser, per career and season), and the button under
     // the title opens them again.
     const rulesKey = `gm.redraft-rules.${game.id}.${series.career}.${series.season}`;
@@ -237,7 +237,10 @@ export default function Redraft() {
             block: 'center',
             behavior: prefersReducedMotion() ? 'auto' : 'smooth',
         });
-        setHighlight({ id, brand: rival });
+        setHighlight({
+            id,
+            brand: rival,
+        });
         await sleep(1200);
         setHighlight(null);
     };
@@ -278,12 +281,18 @@ export default function Redraft() {
         const row = id === null ? undefined : rows.current.get(id);
 
         if (!fast && row) {
-            row.scrollIntoView({ block: 'center', behavior: 'smooth' });
+            row.scrollIntoView({
+                block: 'center',
+                behavior: 'smooth',
+            });
             await sleep(600);
         }
 
         if (id !== null) {
-            setHighlight({ id, brand: pick.brand });
+            setHighlight({
+                id,
+                brand: pick.brand,
+            });
         }
 
         await sleep(fast ? 0 : 1000);
@@ -302,7 +311,11 @@ export default function Redraft() {
                     ...current,
                     [pick.from]: current[pick.from].filter((w) => w.id !== id),
                     [pick.brand]: [
-                        { ...moving, brand: pick.brand, locked: 'Drafted' },
+                        {
+                            ...moving,
+                            brand: pick.brand,
+                            locked: 'Drafted',
+                        },
                         ...current[pick.brand],
                     ],
                 };
@@ -335,7 +348,11 @@ export default function Redraft() {
 
         await new Promise<void>((resolve) => {
             reelDone.current = resolve;
-            setReel({ pool, result, pick });
+            setReel({
+                pool,
+                result,
+                pick,
+            });
         });
         setReel(null);
     }, []);
@@ -379,10 +396,10 @@ export default function Redraft() {
 
     return (
         <>
-            <Head title="WrestleMania Re-Draft" />
+            <Head title="WrestleMania Season Draft" />
             <PageTitle
                 kicker={`Season ${series.season} is over`}
-                title="WrestleMania Re-Draft"
+                title="WrestleMania Season Draft"
             />
 
             <div className="mb-6">
@@ -482,7 +499,7 @@ export default function Redraft() {
 
             {picks.length > 0 && (
                 <Panel
-                    title="Re-draft picks"
+                    title="WrestleMania season draft picks"
                     className="mt-6"
                     bodyClassName="p-0"
                 >
@@ -537,7 +554,7 @@ export default function Redraft() {
 
             {/* What to do next stays in view, like the trade page's offer bar. */}
             <section
-                aria-label="Re-draft step"
+                aria-label="WrestleMania season draft step"
                 className="gm-panel sticky bottom-0 z-10 mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 !bg-arena-2 px-4 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_-12px_24px_rgb(0_0_0/0.6)]"
             >
                 {/* The progress line is what's announced, pick by pick (UI
@@ -690,8 +707,8 @@ export default function Redraft() {
                         <>
                             <strong>{chosenNames}</strong> will be exempted and
                             will stay on {brandName(player)}: the other brand
-                            can’t draft them in this re-draft. You won’t be able
-                            to change this after confirming.
+                            can’t draft them in this WrestleMania season draft.
+                            You won’t be able to change this after confirming.
                         </>
                     )
                 }

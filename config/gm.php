@@ -525,7 +525,7 @@ return [
             // these categories, at its careful fatigue limit.
             'rival_safe_families' => ['single', 'tag_team'],
         ],
-        // House rule (2026-11-15, raised 2026-11-17): the re-draft swaps
+        // House rule (2026-11-15, raised 2026-11-17): the WrestleMania season draft swaps
         // this many superstars each way (10 from Raw to Smackdown, 10 back).
         // No roster cap applies.
         'redraft_picks_per_brand' => 10,

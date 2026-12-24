@@ -27,7 +27,10 @@ export function groupSide<T>(
         );
 
         if (!faction) {
-            items.push({ kind: 'member', member });
+            items.push({
+                kind: 'member',
+                member,
+            });
 
             return;
         }

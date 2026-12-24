@@ -110,9 +110,9 @@ type RumbleRow = {
     url: string;
 };
 
-/** A re-draft that moved them (house rule, 2026-11-16). */
+/** A WrestleMania season draft that moved them (house rule, 2026-11-16). */
 type RedraftRow = {
-    /** The season whose WrestleMania the re-draft followed. */
+    /** The season whose WrestleMania this season draft followed. */
     season: number;
     from: Brand;
     to: Brand;
@@ -252,7 +252,7 @@ function InjuryHistory({ injuries }: { injuries: InjuryRow[] }) {
     );
 }
 
-/** Money in the Bank, Survivor Series, WrestleMania and re-draft moments. */
+/** Money in the Bank, Survivor Series, WrestleMania and season draft moments. */
 function SpecialInfo({
     moments,
     rumbles,
@@ -395,7 +395,7 @@ function RoyalRumbles({ rows }: { rows: RumbleRow[] }) {
 }
 
 /**
- * Every post-WrestleMania re-draft that moved them: the brand they left,
+ * Every post-WrestleMania season draft that moved them: the brand they left,
  * the brand that took them, the season, and which of its picks it was.
  */
 function Redrafts({ rows }: { rows: RedraftRow[] }) {
@@ -408,7 +408,7 @@ function Redrafts({ rows }: { rows: RedraftRow[] }) {
                 id="redraft-heading"
                 className="gm-label px-4 pt-3 text-gold-hot"
             >
-                Re-draft
+                WrestleMania season draft
             </h3>
             <div className="overflow-x-auto">
                 <table className="gm-table text-sm" data-testid="redrafts">

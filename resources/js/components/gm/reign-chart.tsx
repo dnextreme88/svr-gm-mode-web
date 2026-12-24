@@ -52,7 +52,12 @@ type Series = {
 
 const WIDTH = 720;
 const HEIGHT = 290;
-const M = { top: 16, right: 168, bottom: 40, left: 44 };
+const M = {
+    top: 16,
+    right: 168,
+    bottom: 40,
+    left: 44,
+};
 
 /**
  * Titles keep one colour each, in title order (world, second tier, tag,
@@ -79,15 +84,33 @@ export function reignSteps(title: ReignTitle): Step[] {
         return [];
     }
 
-    const steps: Step[] = [{ x: 0, y: 0 }];
+    const steps: Step[] = [
+        {
+            x: 0,
+            y: 0,
+        },
+    ];
 
     reignDefenses(title).forEach((d, i) => {
         const x = Math.max(0, (d.week ?? current.won_week) - current.won_week);
-        steps.push({ x, y: i }, { x, y: i + 1, defense: d });
+        steps.push(
+            {
+                x,
+                y: i,
+            },
+            {
+                x,
+                y: i + 1,
+                defense: d,
+            },
+        );
     });
 
     const last = steps.at(-1)!;
-    steps.push({ x: Math.max(current.weeks_held, last.x), y: last.y });
+    steps.push({
+        x: Math.max(current.weeks_held, last.x),
+        y: last.y,
+    });
 
     return steps;
 }
@@ -187,7 +210,10 @@ export function ReignChart({
     // Direct labels in the right margin at each line's end height, nudged
     // apart when they'd overlap and kept above the axis.
     const ends = series
-        .map((s) => ({ s, ly: sy(s, s.steps.at(-1)?.y ?? 0) }))
+        .map((s) => ({
+            s,
+            ly: sy(s, s.steps.at(-1)?.y ?? 0),
+        }))
         .sort((a, b) => a.ly - b.ly);
 
     for (let i = 1; i < ends.length; i++) {

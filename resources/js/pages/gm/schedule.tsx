@@ -48,7 +48,7 @@ type Props = GamePageProps & {
     seasons: number[];
     months: Month[];
     initial_month: string;
-    /** The new season to welcome, after the re-draft's News (2026-11-16). */
+    /** The new season to welcome, after the WrestleMania season draft's News (2026-11-16). */
     welcome_season?: number | null;
     /** The guided tour (house rule, 2026-11-21). */
     tour?: { career: number; auto: boolean };
@@ -173,7 +173,10 @@ export default function Schedule() {
     // of yours opens Simulate to here.
     const open = (air: Air, date: string) => {
         if (air.can_simulate) {
-            setSimulate({ air, date });
+            setSimulate({
+                air,
+                date,
+            });
         }
     };
 
@@ -300,14 +303,14 @@ export default function Schedule() {
                 title={`Welcome to Season ${welcome_season ?? season}`}
                 message={
                     <p data-testid="season-welcome">
-                        The re-draft is done and the rosters are set. Season{' '}
-                        {welcome_season ?? season} starts this week, and with a
-                        shaken up roster on both brands, rivalries are broken
-                        up, superstars bidding goodbye to their former home
-                        while welcoming new superstars from the other brand,
-                        this season is sure to bring up fresh and exciting
-                        matches! You may start booking your first show of the
-                        season from the calendar.
+                        The WrestleMania season draft is done and the rosters
+                        are set. Season {welcome_season ?? season} starts this
+                        week, and with a shaken up roster on both brands,
+                        rivalries are broken up, superstars bidding goodbye to
+                        their former home while welcoming new superstars from
+                        the other brand, this season is sure to bring up fresh
+                        and exciting matches! You may start booking your first
+                        show of the season from the calendar.
                     </p>
                 }
                 cancelLabel="Let’s go"
@@ -374,7 +377,11 @@ export default function Schedule() {
                     const aired: number[] = [];
                     let stopped: string | null = null;
                     stopRequested.current = false;
-                    setProgress({ done: 0, total, last: null });
+                    setProgress({
+                        done: 0,
+                        total,
+                        last: null,
+                    });
 
                     // One request per week, so the bar follows the real
                     // simulation; Stop takes effect between weeks.
@@ -419,7 +426,11 @@ export default function Schedule() {
 
                     router.post(
                         gm.simulate.finish.url(game.id),
-                        { week: target, weeks: aired, stopped },
+                        {
+                            week: target,
+                            weeks: aired,
+                            stopped,
+                        },
                         {
                             onFinish: () => {
                                 setProgress(null);

@@ -33,7 +33,10 @@ describe('MainEventTypeButton', () => {
 
         render(
             <MainEventTypeButton
-                ids={{ save: 1, show: 9 }}
+                ids={{
+                    save: 1,
+                    show: 9,
+                }}
                 types={[
                     type(1, 'normal', 'Single'),
                     type(2, 'ladder', 'Single'),

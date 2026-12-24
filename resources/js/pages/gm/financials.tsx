@@ -90,7 +90,12 @@ function rowsOf(lines: Line[]) {
         let row = rows.find((r) => r.group === line.group);
 
         if (!row) {
-            row = { group: line.group, label: line.label, lines: [], total: 0 };
+            row = {
+                group: line.group,
+                label: line.label,
+                lines: [],
+                total: 0,
+            };
             rows.push(row);
         }
 
@@ -293,7 +298,10 @@ export default function Financials() {
         router.get(
             href({ week }),
             {},
-            { preserveScroll: true, preserveState: true },
+            {
+                preserveScroll: true,
+                preserveState: true,
+            },
         );
 
     return (
@@ -322,7 +330,10 @@ export default function Financials() {
                     {(['raw', 'smackdown'] as const).map((b) => (
                         <Link
                             key={b}
-                            href={href({ brand: b, week: statement.week })}
+                            href={href({
+                                brand: b,
+                                week: statement.week,
+                            })}
                             preserveScroll
                             preserveState
                             aria-current={brand === b ? 'page' : undefined}

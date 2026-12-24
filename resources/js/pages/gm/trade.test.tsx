@@ -17,7 +17,10 @@ const row = (id: number, name: string, extra: object = {}) => ({
     losses: 2,
     win_streak: 0,
     loss_streak: 0,
-    contract: { weeks_remaining: 20, weekly_cost: 8000 },
+    contract: {
+        weeks_remaining: 20,
+        weekly_cost: 8000,
+    },
     popularity: null,
     specialties: ['ladder'],
     untradeable: null,
@@ -46,7 +49,10 @@ const props = {
         }),
         row(4, 'Lita', { roster_type: 'diva' }),
     ],
-    roster_counts: { smackdown: 30, raw: 30 },
+    roster_counts: {
+        smackdown: 30,
+        raw: 30,
+    },
     max_per_side: 5,
     judge: {
         base_value: 1,
@@ -61,12 +67,19 @@ const props = {
         tag_partner_value: 1,
         full_tag_team_value: 1,
         full_stable_value: 2,
-        world_reign_bands: { 1: 1, 5: 2, 8: 3 },
+        world_reign_bands: {
+            1: 1,
+            5: 2,
+            8: 3,
+        },
         repeat_title_reigns: 2,
         repeat_title_value: 1,
         fair_ratio: 1,
         fair_accept: 0.75,
-        fair_ahead_accept: { 1: 0.9, 2: 1 },
+        fair_ahead_accept: {
+            1: 0.9,
+            2: 1,
+        },
         unfair_accept: 0.25,
     },
     history: [],
@@ -75,8 +88,20 @@ const props = {
 const assessment = (chance: number) => ({
     chance,
     fair: true,
-    gets: { total: 3, lines: { base: 1, legend: 2 } },
-    gives: { total: 1, lines: { base: 2, minor_injury: -1 } },
+    gets: {
+        total: 3,
+        lines: {
+            base: 1,
+            legend: 2,
+        },
+    },
+    gives: {
+        total: 1,
+        lines: {
+            base: 2,
+            minor_injury: -1,
+        },
+    },
 });
 
 const requestJson = vi.fn(async () => assessment(0.9));
@@ -235,7 +260,10 @@ describe('Propose Trade', () => {
         expect(requestJson).toHaveBeenLastCalledWith(
             'POST',
             '/gm/saves/1/trade/odds',
-            { out: [1], in: [4] },
+            {
+                out: [1],
+                in: [4],
+            },
         );
 
         requestJson.mockResolvedValueOnce(assessment(0.2));

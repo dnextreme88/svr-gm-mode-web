@@ -111,7 +111,10 @@ export function projectedFatigue(
         );
     }
 
-    return { goingIn, after: fatigue };
+    return {
+        goingIn,
+        after: fatigue,
+    };
 }
 
 /**

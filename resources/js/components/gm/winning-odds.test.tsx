@@ -9,9 +9,20 @@ const odds: WinningOddsSide[] = [
         label: 'Jeff Hardy',
         chance: 60,
         points: 10,
-        factors: [{ label: 'Ladder specialist', points: 10 }],
+        factors: [
+            {
+                label: 'Ladder specialist',
+                points: 10,
+            },
+        ],
     },
-    { side: 1, label: 'Spike Dudley', chance: 40, points: 0, factors: [] },
+    {
+        side: 1,
+        label: 'Spike Dudley',
+        chance: 40,
+        points: 0,
+        factors: [],
+    },
 ];
 
 describe('WinningOdds', () => {
