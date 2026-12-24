@@ -518,7 +518,7 @@ describe('championships (§14)', function () {
             ->and($cruiser->allowsWrestler(wrestler('Melina')))->toBeFalse();
     });
 
-    it('limits the Women’s Championship to Divas', function () {
+    it("limits the Women's Championship to Divas", function () {
         $womens = Championship::where('key', 'womens')->firstOrFail();
 
         expect($womens->allowsWrestler(wrestler('Trish Stratus')))->toBeTrue()

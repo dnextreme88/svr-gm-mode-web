@@ -225,7 +225,7 @@ export function ProposalModal({
                     <>
                         {mode === 'preset' && unfilledSlots.length > 0 && (
                             <p className="mt-4 text-sm text-zone-minor">
-                                Couldn’t fill match
+                                Couldn't fill match
                                 {unfilledSlots.length > 1 ? 'es' : ''}{' '}
                                 {unfilledSlots.join(', ')}: not enough available
                                 superstars fresh enough to book without risking

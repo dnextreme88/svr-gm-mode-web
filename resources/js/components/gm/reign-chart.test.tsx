@@ -112,10 +112,7 @@ describe('ReignChart', () => {
         render(<ReignChart titles={titles} defaultBrand="raw" />);
 
         expect(screen.getByTestId('reign-summary')).toHaveTextContent(
-            'Longest current reign: Edge (WWE Championship), 10 weeks. Most defenses: Edge (WWE Championship), 2. Vacant: Women’s Championship.'.replace(
-                '’',
-                "'",
-            ),
+            "Longest current reign: Edge (WWE Championship), 10 weeks. Most defenses: Edge (WWE Championship), 2. Vacant: Women's Championship.",
         );
         expect(
             screen.getByRole('img', {

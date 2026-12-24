@@ -122,7 +122,7 @@ describe('GM notices (house rule)', () => {
         );
 
         expect(screen.getByRole('dialog')).toHaveTextContent(
-            'Kane won’t get their WWE Championship match: Kane suffered a serious injury.',
+            "Kane won't get their WWE Championship match: Kane suffered a serious injury.",
         );
         await user.click(screen.getByRole('button', { name: 'OK' }));
 

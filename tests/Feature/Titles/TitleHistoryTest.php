@@ -204,7 +204,7 @@ it('renders the Title History screen', function () {
         ->assertInertia(fn ($page) => $page->component('gm/titles/history')->has('titles', 8)->has('hall')->has('records'));
 });
 
-it('lists each reign’s defenses, newest first, linked to their results', function () {
+it("lists each reign's defenses, newest first, linked to their results", function () {
     // Keep the rival's card empty so only these two results exist.
     config(['gm.ai.roster.target_size' => 0]);
     $save = GameBuilder::inSeason(raw: ['Edge', 'John Cena', 'Kane'], smackdown: ['Batista']);
@@ -241,7 +241,7 @@ it('lists each reign’s defenses, newest first, linked to their results', funct
             ->where('titles.0.lineage.0.matches.1.link', route('gm.results', [$save, 1, 'match' => $results[0]->match_slot_id, 'brand' => 'raw'], false)));
 });
 
-it('counts the holder’s own reigns, names the winning match and the vacancy reason', function () {
+it("counts the holder's own reigns, names the winning match and the vacancy reason", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'John Cena', 'Kane'], smackdown: ['Batista']);
     GameBuilder::giveTitle($save, 'wwe', ['Edge']);
 
@@ -308,7 +308,7 @@ it('sends holders and opponents split for name colour coding', function () {
         });
 });
 
-it('gives a briefcase’s expiry in season weeks', function () {
+it("gives a briefcase's expiry in season weeks", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
     app(MitbService::class)->award($save, GameBuilder::wrestler($save, 'Kane'), 60);
 

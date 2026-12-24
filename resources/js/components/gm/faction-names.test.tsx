@@ -58,7 +58,7 @@ describe('SideNames', () => {
         );
     });
 
-    it('adds the side’s manager as "w/ Eugene"', () => {
+    it('adds the side\'s manager as "w/ Eugene"', () => {
         const { container } = render(
             <SideNames names={['Snitsky']} champions={[]} manager="Eugene" />,
         );

@@ -28,12 +28,12 @@ class PromoTypeSeeder extends Seeder
         ],
         'start_rivalry' => [
             'effect' => 'Pairs two superstars into a rivalry without booking them together.',
-            'requirement' => 'Two superstars who aren’t in a rivalry and aren’t seriously injured. Both take the fatigue.',
+            'requirement' => "Two superstars who aren't in a rivalry and aren't seriously injured. Both take the fatigue.",
             'pair' => true,
         ],
         'inactive_superstar' => [
-            'effect' => 'Rests a superstar who isn’t being used: they recover 2 extra fatigue bars at the end of the week, and their popularity decays more slowly.',
-            'requirement' => 'A superstar who isn’t booked anywhere on this card.',
+            'effect' => "Rests a superstar who isn't being used: they recover 2 extra fatigue bars at the end of the week, and their popularity decays more slowly.",
+            'requirement' => "A superstar who isn't booked anywhere on this card.",
             'wrestler' => true,
         ],
         'advertising' => [
@@ -55,7 +55,7 @@ class PromoTypeSeeder extends Seeder
         ],
         'interference_promotion' => [
             'effect' => 'Sabotages the rival show: a success earns $100,000, a failure or backfire costs $25,000 more. Backfires automatically on its 4th use within 5 weeks.',
-            'requirement' => 'A non-Diva superstar who isn’t seriously injured. They take the fatigue and can get injured.',
+            'requirement' => "A non-Diva superstar who isn't seriously injured. They take the fatigue and can get injured.",
             'wrestler' => true,
             'rival' => true,
         ],
@@ -76,12 +76,12 @@ class PromoTypeSeeder extends Seeder
         ],
         'interview_space' => [
             'effect' => 'Gives a superstar a sit-down interview to build popularity.',
-            'requirement' => 'Any superstar who isn’t seriously injured.',
+            'requirement' => "Any superstar who isn't seriously injured.",
             'wrestler' => true,
         ],
         'diva_bikini_contest' => [
             'effect' => 'Two Divas compete in a bikini contest to build popularity. Two rival Divas also keep their rivalry going, like Continue Rivalry.',
-            'requirement' => 'Two Divas who aren’t seriously injured.',
+            'requirement' => "Two Divas who aren't seriously injured.",
             'diva_pair' => true,
         ],
         'call_out' => [

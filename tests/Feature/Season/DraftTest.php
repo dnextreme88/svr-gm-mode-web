@@ -130,7 +130,7 @@ it('signs a pick for the length chosen (house rule, 2026-11-15)', function () {
         ->and($wrestler->activeContract?->weekly_cost)->toBe(10_000);
 });
 
-it('refuses a pick the brand can’t cover', function () {
+it("refuses a pick the brand can't cover", function () {
     $save = GameBuilder::newSave();
     $brand = Brand::from($save->draft_order[0]);
     $save->brand($brand)->update(['budget' => 100_000]);

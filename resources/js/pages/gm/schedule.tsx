@@ -313,7 +313,7 @@ export default function Schedule() {
                         show of the season from the calendar.
                     </p>
                 }
-                cancelLabel="Let’s go"
+                cancelLabel="Let's go"
                 onCancel={() => {
                     writePreference(welcomeKey, 'seen');
                     setWelcome(false);
@@ -338,9 +338,9 @@ export default function Schedule() {
                             {simulate.air.season_week - 1} and airs them.
                             Results, fatigue, injuries, title changes,
                             contracts, morale, news and emails all happen as
-                            normal. You’ll pick up on week{' '}
+                            normal. You'll pick up on week{' '}
                             {simulate.air.season_week} ({simulate.air.name},{' '}
-                            {longDate(simulate.date)}). This can’t be undone.
+                            {longDate(simulate.date)}). This can't be undone.
                         </>
                     )
                 }

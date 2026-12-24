@@ -74,7 +74,7 @@ it('books one of its other titles when the roll misses', function () {
     expect(rivalTitles($show, Brand::Smackdown))->toBe(['united_states']);
 });
 
-it('falls back to another title when the rolled one can’t be booked', function () {
+it("falls back to another title when the rolled one can't be booked", function () {
     GameBuilder::passiveRival();
     config(['gm.ai.titles.interbrand_world_chance' => 1.0]);
     $save = GameBuilder::inSeason(size: 16);
@@ -87,7 +87,7 @@ it('falls back to another title when the rolled one can’t be booked', function
     expect(rivalTitles($show, Brand::Smackdown))->toBe(['united_states']);
 });
 
-it('doesn’t force a title on a weekly show', function () {
+it("doesn't force a title on a weekly show", function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(size: 16);
     GameBuilder::giveTitle($save, 'world_heavyweight', ['Batista']);

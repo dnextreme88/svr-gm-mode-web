@@ -365,7 +365,7 @@ describe('Randomize / Preset modal (§24)', () => {
         await user.click(screen.getByRole('button', { name: 'Preset card' }));
 
         expect(
-            await screen.findByText(/Couldn’t fill matches 5, 6/),
+            await screen.findByText(/Couldn't fill matches 5, 6/),
         ).toBeInTheDocument();
         expect(screen.getByRole('status')).toHaveTextContent(
             'would put the brand into deficit',

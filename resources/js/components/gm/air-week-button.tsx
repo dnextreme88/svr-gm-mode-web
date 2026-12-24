@@ -83,7 +83,7 @@ export function AirWeekButton({
     const list =
         shows.length > 1
             ? `${shows.slice(0, -1).join(', ')} and ${shows[shows.length - 1]}`
-            : (shows[0] ?? 'This week’s show');
+            : (shows[0] ?? "This week's show");
 
     return (
         <>
@@ -152,11 +152,11 @@ export function AirWeekButton({
                     <>
                         {list} {shows.length > 1 ? 'air' : 'airs'} now. You
                         decide each match on the results screen: simulate it or
-                        book a winner. You can’t change{' '}
+                        book a winner. You can't change{' '}
                         {shows.length > 1 ? 'these cards' : 'this card'}{' '}
                         afterwards.
                         {ppv &&
-                            ' The weekly show is booked once the PPV’s results are in.'}
+                            " The weekly show is booked once the PPV's results are in."}
                         {repeats && repeats.slots.length > 0 && (
                             <div
                                 className="mt-3 rounded border border-gold/40 bg-gold/10 p-3 text-ink"

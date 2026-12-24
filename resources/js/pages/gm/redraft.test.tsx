@@ -113,7 +113,7 @@ describe('WrestleMania Season Draft', () => {
         window.localStorage.setItem(rulesKey(), 'seen');
     });
 
-    it('puts your brand on the left and the rival’s on the right', () => {
+    it("puts your brand on the left and the rival's on the right", () => {
         props = {
             ...baseProps,
             game: {
@@ -132,7 +132,7 @@ describe('WrestleMania Season Draft', () => {
         ).toBeTruthy();
     });
 
-    it('shows each superstar’s contract left, like Propose Trade', () => {
+    it("shows each superstar's contract left, like Propose Trade", () => {
         render(<Redraft />);
 
         expect(screen.getByTestId('redraft-row-1')).toHaveTextContent(
@@ -392,7 +392,7 @@ describe('WrestleMania Season Draft', () => {
         expect(screen.queryByRole('dialog')).toBeNull();
     });
 
-    it('reveals the rival’s immunity tag with a reel, once', async () => {
+    it("reveals the rival's immunity tag with a reel, once", async () => {
         window.localStorage.setItem('gm.redraft.skip-animation', 'off');
         vi.stubGlobal('matchMedia', () => ({ matches: true }));
         props = {
@@ -435,7 +435,7 @@ describe('WrestleMania Season Draft', () => {
         vi.unstubAllGlobals();
     });
 
-    it('reveals the rival’s manual draft pick with a reel', async () => {
+    it("reveals the rival's manual draft pick with a reel", async () => {
         window.localStorage.setItem('gm.redraft.skip-animation', 'off');
         vi.stubGlobal('matchMedia', () => ({ matches: true }));
         props = {
@@ -459,7 +459,7 @@ describe('WrestleMania Season Draft', () => {
         vi.unstubAllGlobals();
     });
 
-    it('skips the rival’s tag reels when animation is skipped', () => {
+    it("skips the rival's tag reels when animation is skipped", () => {
         props = {
             ...baseProps,
             phase: 'manual',
@@ -476,7 +476,7 @@ describe('WrestleMania Season Draft', () => {
         ).toBeNull();
     });
 
-    it('names the chosen superstars under each brand’s tags', () => {
+    it("names the chosen superstars under each brand's tags", () => {
         props = {
             ...baseProps,
             phase: 'picks',
@@ -499,7 +499,7 @@ describe('WrestleMania Season Draft', () => {
         ).toBeNull();
     });
 
-    it('greys out the side you aren’t choosing from in steps 1 and 2', () => {
+    it("greys out the side you aren't choosing from in steps 1 and 2", () => {
         const { unmount } = render(<Redraft />);
 
         // Step 1: you protect one of yours, so the rival's side is greyed.

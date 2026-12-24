@@ -72,7 +72,7 @@ it('only uses Rival Interference when the loser has an active rival outside the 
         ->and($none->contains(FinishEvent::RivalInterference))->toBeFalse();
 });
 
-it('uses the match type’s own win condition on clean finishes', function () {
+it("uses the match type's own win condition on clean finishes", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
     config(['gm.outcomes.clean_finish_chance' => 1.0]);
     $slot = loadSlot(Card::book($save, Card::show($save), 1, Card::type('ladder', 'Single'), [['Edge'], ['Kane']]));

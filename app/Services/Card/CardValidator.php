@@ -92,7 +92,7 @@ class CardValidator
             }
 
             if (in_array($managerId, $competitorIds, true)) {
-                throw new GameRuleException('A manager can’t compete in the same match they manage.');
+                throw new GameRuleException("A manager can't compete in the same match they manage.");
             }
         }
 
@@ -105,7 +105,7 @@ class CardValidator
         }
 
         if ($booking->refereeId !== null && (in_array($booking->refereeId, $competitorIds, true) || in_array($booking->refereeId, $booking->managers, true))) {
-            throw new GameRuleException('The special referee can’t compete in or manage the same match.');
+            throw new GameRuleException("The special referee can't compete in or manage the same match.");
         }
 
         $wrestlers = SaveWrestler::with('wrestler')
@@ -122,7 +122,7 @@ class CardValidator
             }
 
             if ($this->injuries->isSeriouslyInjured($wrestler, $week)) {
-                throw new GameRuleException("{$wrestler->name()} is seriously injured and can’t be booked.");
+                throw new GameRuleException("{$wrestler->name()} is seriously injured and can't be booked.");
             }
 
             if ($wrestler->isSittingOut($week)) {

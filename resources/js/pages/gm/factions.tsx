@@ -193,7 +193,7 @@ export default function Factions() {
                     {byOrigin.length === 0
                         ? `No faction has been created in this career yet. Two or three male superstars who win ${pluralize(formation_wins, 'match', 'matches')} together can become one, on either brand.`
                         : byStatus.length > 0
-                          ? `No faction has a member matching “${search.trim()}”.`
+                          ? `No faction has a member matching "${search.trim()}".`
                           : status === 'disbanded'
                             ? 'No faction has disbanded in this career.'
                             : 'No active factions.'}
@@ -259,7 +259,7 @@ export default function Factions() {
                 open={disbanding !== null}
                 danger
                 title={`Disband ${disbanding?.name ?? ''}?`}
-                message="From this week on they’re billed by their own names again. Their record and titles stay on this page. This can’t be undone."
+                message="From this week on they're billed by their own names again. Their record and titles stay on this page. This can't be undone."
                 confirmLabel="Disband"
                 busy={disbandBusy}
                 busyText="Disbanding…"

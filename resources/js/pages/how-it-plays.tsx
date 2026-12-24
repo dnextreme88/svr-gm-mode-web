@@ -66,7 +66,7 @@ function topics(
                 'Every match type belongs to a category, such as Normal Matches, Tables, Ladder or Steel Cage, and each one plays by its own rules. Some have no disqualifications or count-outs, and some can only be won one way: through a table, over the top rope or through the flames.',
                 'Each type has a price and a fatigue cost. The bigger the spectacle, the more it costs you and the more it takes out of your superstars.',
                 `A few matches only happen at their pay-per-view: the Elimination Chamber, Buried Alive (the loser disappears for ${pluralize(stats.buried_alive_weeks, 'week')}), the Royal Rumble, the Survivor Series elimination match and Money in the Bank at WrestleMania.`,
-                'When you simulate a match, each side gets a chance to win. Match specialists, win streaks, managers, tag teams and stables, heavier weight classes and minor injuries all move it, and the card shows you why. Book the winner yourself and the odds don’t matter.',
+                "When you simulate a match, each side gets a chance to win. Match specialists, win streaks, managers, tag teams and stables, heavier weight classes and minor injuries all move it, and the card shows you why. Book the winner yourself and the odds don't matter.",
             ],
         },
         {
@@ -111,11 +111,11 @@ function topics(
                 </div>
             ),
             body: [
-                'Champion vs. Contender: the title isn’t on the line, but if the contender wins they get a title match on your next show.',
-                '#1 Contender’s Match: the winner becomes the #1 contender, and the champion can only defend against them until they get their shot.',
+                "Champion vs. Contender: the title isn't on the line, but if the contender wins they get a title match on your next show.",
+                "#1 Contender's Match: the winner becomes the #1 contender, and the champion can only defend against them until they get their shot.",
                 'Winner Takes All: champions put every singles title they hold on the line, and the winner walks out with all of them.',
                 'Loser Leaves Show: the loser goes to Free Agency, and nobody can sign them for a while.',
-                'Last Chance: once a champion has beaten the same challenger twice, one more title match can be booked as their last chance. Lose it, and the challenger can’t face that champion for the title again while they hold it.',
+                "Last Chance: once a champion has beaten the same challenger twice, one more title match can be booked as their last chance. Lose it, and the challenger can't face that champion for the title again while they hold it.",
                 `On top of these, a champion who loses their title is owed a rematch within ${pluralize(stats.rematch_weeks, 'week')}.`,
             ],
         },
@@ -142,9 +142,9 @@ function topics(
             title: 'News & email',
             lead: `${pluralize(stats.news_kinds, 'kind')} of news story and ${pluralize(stats.email_kinds, 'kind')} of email keep you in the loop.`,
             body: [
-                'Every week gets its own News page: a headline for Raw, WWE and Smackdown, two stories for each brand, and a results ticker listing every match from each brand’s weekly show.',
+                "Every week gets its own News page: a headline for Raw, WWE and Smackdown, two stories for each brand, and a results ticker listing every match from each brand's weekly show.",
                 'Title changes, pay-per-view main events, rivalries, streaks, injuries and trades compete for the headlines. Some news matters for later, such as a #1 contender waiting for their shot.',
-                'Your inbox brings tips and reminders from your commentator (JR on Raw, Tazz on Smackdown), Vince McMahon ahead of the big pay-per-views, the Trainer about injuries, the rival GM with trade answers, offers and taunts, and your superstars when they’re unhappy or their contracts are running out.',
+                "Your inbox brings tips and reminders from your commentator (JR on Raw, Tazz on Smackdown), Vince McMahon ahead of the big pay-per-views, the Trainer about injuries, the rival GM with trade answers, offers and taunts, and your superstars when they're unhappy or their contracts are running out.",
             ],
         },
         {
@@ -154,8 +154,8 @@ function topics(
             body: [
                 `A season runs ${pluralize(stats.weeks, 'week')}, from April to WrestleMania in March, with ${pluralize(stats.ppvs, 'pay-per-view')}. Raw airs on Monday, Smackdown on Friday, and pay-per-views on Sunday.`,
                 `A weekly show has ${pluralize(rules.weekly_matches, 'match', 'matches')} and ${pluralize(rules.weekly_promos, 'promo')}; a pay-per-view has ${pluralize(rules.ppv_matches, 'match', 'matches')}. The last match is your main event. Pick each match type, the superstars, a title and a stipulation, or let Randomize and Preset fill the card for you.`,
-                'The Active Effects box above your card reminds you of anything you owe: a title shot someone earned, a #1 contender, a rematch, a Money in the Bank briefcase, and your brand’s rivalries.',
-                'When you air the week, you decide each match live: book the winner yourself or simulate it. Then you see the week’s money, the News and your email. Short on time? Simulate to here plays the weeks up to a show you pick.',
+                "The Active Effects box above your card reminds you of anything you owe: a title shot someone earned, a #1 contender, a rematch, a Money in the Bank briefcase, and your brand's rivalries.",
+                "When you air the week, you decide each match live: book the winner yourself or simulate it. Then you see the week's money, the News and your email. Short on time? Simulate to here plays the weeks up to a show you pick.",
             ],
         },
         {
@@ -174,8 +174,8 @@ function topics(
             title: 'Rosters & draft',
             lead: `Build a roster of up to ${pluralize(stats.roster_cap, 'superstar')}, with ${formatMoney(stats.budget)} to spend.`,
             body: [
-                'Start your career by drafting your roster against the rival GM, one pick at a time, or take the real November 2005 rosters. Then crown your brand’s champions.',
-                `Contracts are paid in full when you sign them, and releasing a superstar early refunds what’s left. Free Agency holds everyone without a brand out of ${pluralize(stats.superstars, 'superstar, Diva and Legend', 'superstars, Divas and Legends')}, and new signings join the following week.`,
+                "Start your career by drafting your roster against the rival GM, one pick at a time, or take the real November 2005 rosters. Then crown your brand's champions.",
+                `Contracts are paid in full when you sign them, and releasing a superstar early refunds what's left. Free Agency holds everyone without a brand out of ${pluralize(stats.superstars, 'superstar, Diva and Legend', 'superstars, Divas and Legends')}, and new signings join the following week.`,
                 `Trade up to ${pluralize(stats.trade_max, 'superstar')} for ${stats.trade_max} with the rival GM, who answers by email. The Trade page shows how likely it is to say yes.`,
                 `After WrestleMania, each brand drafts ${pluralize(stats.redraft_picks, 'superstar')} from the other in the WrestleMania season draft, with an immunity tag and a manual draft pick tag for the brands that earn them.`,
             ],
@@ -202,7 +202,7 @@ function topics(
             lead: 'Tag teams and stables, from the real ones to the ones you build.',
             body: [
                 `The real tag teams and stables of the era are there from your first week, each with ${rules.faction_min} to ${pluralize(rules.faction_max, 'member')}.`,
-                'When members team up they’re billed under the faction’s name, and a faction teaming together gets a boost to its winning odds.',
+                "When members team up they're billed under the faction's name, and a faction teaming together gets a boost to its winning odds.",
                 `Male superstars who win ${pluralize(rules.faction_wins, 'match', 'matches')} together as a team form a new faction, and you get to name it.`,
                 'Disband any faction from the Factions page. Each one has its own page with its record, titles and every match it fought together.',
             ],

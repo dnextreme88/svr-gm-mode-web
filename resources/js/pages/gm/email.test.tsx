@@ -98,7 +98,7 @@ beforeEach(() => {
 });
 
 describe('Inbox', () => {
-    it('shows who sent the email and keeps the body’s line breaks', () => {
+    it("shows who sent the email and keeps the body's line breaks", () => {
         render(<Inbox />);
 
         const reader = screen.getByRole('region', { name: 'Email' });
@@ -182,7 +182,7 @@ describe('Inbox', () => {
 
         expect(
             screen.getByText(
-                'Delete 3 Morale Complaint emails? This can’t be undone.',
+                "Delete 3 Morale Complaint emails? This can't be undone.",
             ),
         ).toBeInTheDocument();
 
@@ -239,7 +239,7 @@ describe('Inbox', () => {
 });
 
 describe('Inbox at the end of an aired week (house rule, 2026-11-17)', () => {
-    it('pops the week’s new emails in and offers Return to schedule', () => {
+    it("pops the week's new emails in and offers Return to schedule", () => {
         props = {
             ...baseProps,
             filters: {
@@ -265,7 +265,7 @@ describe('Inbox at the end of an aired week (house rule, 2026-11-17)', () => {
         expect(rows[0]).toHaveTextContent('Trade accepted');
     });
 
-    it('keeps the wrap-up in the inbox’s links', () => {
+    it("keeps the wrap-up in the inbox's links", () => {
         props = {
             ...baseProps,
             filters: {

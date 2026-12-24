@@ -101,7 +101,7 @@ describe('gender', function () {
             ->and($none->filter(fn (MatchSlot $s): bool => isAllDiva($s)))->toBeEmpty();
     });
 
-    it('moves the Diva match around the card, and puts a Women’s title match on match 5 or the main event', function () {
+    it("moves the Diva match around the card, and puts a Women's title match on match 5 or the main event", function () {
         config(['gm.ai.booking.intergender_chance' => 0.0]);
         $positions = [];
 
@@ -266,7 +266,7 @@ function rivalRepeatFamilies(float $chance): array
     return rivalSlots($show)->map(fn (MatchSlot $s): string => $s->matchType->family->value)->all();
 }
 
-it('books last week’s category in a slot when it rolls a repeat (house rule, 2026-11-08)', function () {
+it("books last week's category in a slot when it rolls a repeat (house rule, 2026-11-08)", function () {
     $always = rivalRepeatFamilies(1.0);
     $never = rivalRepeatFamilies(0.0);
 

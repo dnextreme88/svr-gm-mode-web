@@ -88,7 +88,7 @@ it('picks a brand headline from its headline-tier events when it has any', funct
         ->and($page['headlines']['raw']['promoted'])->toBeFalse();
 });
 
-it('promotes one of a brand’s stories when it has no headline', function () {
+it("promotes one of a brand's stories when it has no headline", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     news($save, NewsEventType::WinStreak, NewsTier::Story, NewsBrand::Smackdown, 20);
     news($save, NewsEventType::Released, NewsTier::Story, NewsBrand::Smackdown, 10);
@@ -110,7 +110,7 @@ function rank(bool $main = false, bool $title = false, bool $ppv = false, bool $
         + ($gimmick ? $cfg['gimmick_bonus'] : 0) - ($dq ? $cfg['not_decisive_penalty'] : 0);
 }
 
-it('makes the main event a quiet brand’s headline over any non-title undercard match', function () {
+it("makes the main event a quiet brand's headline over any non-title undercard match", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
 
     foreach (range(1, 5) as $i) {
@@ -142,7 +142,7 @@ it('picks an undercard title match over a non-title main event', function () {
     expect(app(NewsComposer::class)->compose($save, 1)['headlines']['raw']['id'])->toBe($title->id);
 });
 
-it('picks the PPV main event over the weekly show’s when both aired that week', function () {
+it("picks the PPV main event over the weekly show's when both aired that week", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     news($save, NewsEventType::MatchResult, NewsTier::Story, NewsBrand::Raw, rank(main: true, title: true, gimmick: true), 'slot:6', ['main_event' => true, 'ppv' => false]);
     news($save, NewsEventType::MatchResult, NewsTier::Story, NewsBrand::Raw, rank(main: true, ppv: true), 'slot:11', ['main_event' => true, 'ppv' => true]);
@@ -161,7 +161,7 @@ it('promotes the bigger news that replaced the main event result', function () {
     expect(app(NewsComposer::class)->compose($save, 1)['headlines']['raw']['id'])->toBe($retained->id);
 });
 
-it('always gives a title change its brand’s headline', function () {
+it("always gives a title change its brand's headline", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
 
     foreach (range(1, 6) as $i) {
@@ -364,7 +364,7 @@ it('leads the WWE card with the PPV the week before it airs, ahead of Slander an
     expect(app(NewsComposer::class)->compose($save, 1)['headlines']['neutral']['type'])->toBe('ppv_upcoming');
 });
 
-it('makes the crowd the WWE card’s last resort, after any other news (house rule, 2026-11-17)', function () {
+it("makes the crowd the WWE card's last resort, after any other news (house rule, 2026-11-17)", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
     news($save, NewsEventType::Attendance, NewsTier::Headline, NewsBrand::Both, 70);
     news($save, NewsEventType::TradeCompleted, NewsTier::Story, NewsBrand::Both, 10);
@@ -419,7 +419,7 @@ it('records a losing streak as a brand story', function () {
     expect(NewsEvent::where('type', NewsEventType::LosingStreak)->sole()->tier)->toBe(NewsTier::Story);
 });
 
-it('documents every event’s priority as the code records it (house rule, 2026-11-21)', function () {
+it("documents every event's priority as the code records it (house rule, 2026-11-21)", function () {
     $catalog = app(NewsCatalog::class);
     $priorities = $catalog->priorities();
     $checked = 0;

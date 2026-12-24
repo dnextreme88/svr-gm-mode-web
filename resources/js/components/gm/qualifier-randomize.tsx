@@ -38,7 +38,7 @@ export function QualifierRandomize({
 
             setRoll((r) => r + 1);
         } catch {
-            setError('Couldn’t randomize. Try again.');
+            setError("Couldn't randomize. Try again.");
         } finally {
             setBusy(false);
         }

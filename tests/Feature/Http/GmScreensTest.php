@@ -239,7 +239,7 @@ it('shows flashing outcomes and reports after the week airs', function () {
         ->assertInertia(fn (Assert $page) => $page->component('gm/reports')->has('shows'));
 });
 
-it('sends each show’s fatigue progression with the results', function () {
+it("sends each show's fatigue progression with the results", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane', 'Carlito'], smackdown: ['Batista']);
     GameBuilder::wrestler($save, 'Edge')->update(['fatigue' => 20]);
     Card::book($save, Card::show($save), 1, Card::singles(), [['Edge'], ['Kane']]);

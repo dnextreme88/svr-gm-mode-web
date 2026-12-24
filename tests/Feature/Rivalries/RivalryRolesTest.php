@@ -42,7 +42,7 @@ function rolesRivalry(Save $save, string $a, string $b, int $heat): Rivalry
     return $rivalry;
 }
 
-it('counts a rival managing the other’s opponent as a meeting', function () {
+it("counts a rival managing the other's opponent as a meeting", function () {
     $save = rolesSave();
     $rivalry = rolesRivalry($save, 'Edge', 'Kane', 30);
     $show = Card::show($save, Brand::Raw, ShowType::Weekly, 2);
@@ -81,7 +81,7 @@ it('counts rivals captaining a Captain Fall against each other as a meeting', fu
     expect($rivalry->refresh()->heat)->toBe(40);
 });
 
-it('still decays a week a rival only manages someone else’s match', function () {
+it("still decays a week a rival only manages someone else's match", function () {
     $save = rolesSave();
     $rivalry = rolesRivalry($save, 'Edge', 'Kane', 30);
     $show = Card::show($save, Brand::Raw, ShowType::Weekly, 2);
@@ -93,7 +93,7 @@ it('still decays a week a rival only manages someone else’s match', function (
     expect($rivalry->refresh()->heat)->toBe(10);
 });
 
-it('lists the rivals’ matches together newest first, managers and referees included', function () {
+it("lists the rivals' matches together newest first, managers and referees included", function () {
     $save = rolesSave();
     $rivalry = rolesRivalry($save, 'Edge', 'Kane', 30);
     $two = Card::show($save, Brand::Raw, ShowType::Weekly, 2);
@@ -135,7 +135,7 @@ it('tires both rivals in a Continue Rivalry but never injures them', function ()
         ->and(SaveWrestler::find($edge->id)->fatigue)->toBe(70);
 });
 
-it('sends each rivalry’s matches together to the Rivalries page, with week, PPV and outcome', function () {
+it("sends each rivalry's matches together to the Rivalries page, with week, PPV and outcome", function () {
     $save = rolesSave();
     rolesRivalry($save, 'Edge', 'Kane', 30);
     Card::book($save, Card::show($save), 1, Card::singles(), [['Edge'], ['Kane']]);

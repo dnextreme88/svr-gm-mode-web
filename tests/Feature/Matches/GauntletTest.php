@@ -107,7 +107,7 @@ it('plays each bout as a normal singles match, DQs included', function () {
         ->and($result->losers)->toHaveCount(5);
 });
 
-it('takes no stipulation but a #1 Contender’s Match', function () {
+it("takes no stipulation but a #1 Contender's Match", function () {
     $save = GameBuilder::inSeason(raw: GAUNTLET, smackdown: ['Batista']);
 
     expect(fn () => Card::book($save, Card::show($save), 1, Card::type('gauntlet', '6-Man Gauntlet'), array_map(fn (string $n): array => [$n], GAUNTLET), [], null, Stipulation::LoserLeavesShow))
@@ -185,7 +185,7 @@ it('books a Tornado Tag Turmoil bout by bout with Book to Win', function () {
         ->and(MatchResult::where('match_slot_id', $slot->id)->value('winner_side'))->toBe(4);
 });
 
-it('makes a Tornado Tag Turmoil a #1 Contender’s Match for a tag title, not a singles one', function () {
+it("makes a Tornado Tag Turmoil a #1 Contender's Match for a tag title, not a singles one", function () {
     $save = turmoilSave();
     GameBuilder::giveTitle($save, 'world_tag_team', ['Lance Cade', 'Trevor Murdoch']);
     GameBuilder::giveTitle($save, 'intercontinental', ['Eugene']);

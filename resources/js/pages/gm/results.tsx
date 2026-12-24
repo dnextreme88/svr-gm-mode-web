@@ -618,7 +618,7 @@ export default function Results() {
                         ? 'Rival results'
                         : airing
                           ? 'On air'
-                          : 'That’s a wrap'
+                          : "That's a wrap"
                 }
             >
                 {from_schedule ? (
@@ -881,8 +881,8 @@ export default function Results() {
                                     className="text-sm text-ink-faint"
                                 >
                                     {airing
-                                        ? 'Your superstars’ fatigue shows here once every match is decided.'
-                                        : 'Your superstars’ fatigue shows here once you close the fatigue report.'}
+                                        ? "Your superstars' fatigue shows here once every match is decided."
+                                        : "Your superstars' fatigue shows here once you close the fatigue report."}
                                 </p>
                             </Panel>
                         ) : (

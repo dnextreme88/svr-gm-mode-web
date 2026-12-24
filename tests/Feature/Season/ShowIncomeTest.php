@@ -25,7 +25,7 @@ function weekLedgerOf(int $saveId, LedgerCategory $category)
     return LedgerEntry::where('save_id', $saveId)->where('category', $category)->get();
 }
 
-it('pays each night’s gate as show income, and no flat amount', function () {
+it("pays each night's gate as show income, and no flat amount", function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista', 'JBL']);
     Card::book($save, Card::show($save), 1, Card::singles(), [['Edge'], ['Kane']]);
@@ -88,7 +88,7 @@ it('charges $50,000 production per weekly show, once a night, in three lines', f
     expect(weekLedgerOf($save->id, LedgerCategory::ShowProduction))->toHaveCount(0);
 });
 
-it('pays TV money for each weekly show’s draw score, never for a PPV (house rule, 2026-12-24)', function () {
+it("pays TV money for each weekly show's draw score, never for a PPV (house rule, 2026-12-24)", function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
     // Week 4 is Backlash (Raw).
@@ -126,7 +126,7 @@ it('charges medical rehab every week for each injured superstar', function () {
         ->and($medical->memo)->toBe('Medical rehab (1 minor, 1 serious injuries)');
 });
 
-it('pays the week’s income before the deficit check', function () {
+it("pays the week's income before the deficit check", function () {
     $steps = WeekResolver::STEPS;
 
     expect(array_search(PayShowIncome::class, $steps, true))->toBeLessThan(array_search(TrackDeficit::class, $steps, true));

@@ -98,7 +98,7 @@ it('calls a Diva winner she and a singles match singles', function () {
         ->and(newsSummary($event))->toContain('It was a thrilling singles match');
 });
 
-it('words a title change by how it was won, with she for the Women’s title and he for the rest', function (string $key, string $champion, string $challenger, string $pronoun) {
+it("words a title change by how it was won, with she for the Women's title and he for the rest", function (string $key, string $champion, string $challenger, string $pronoun) {
     $save = GameBuilder::inSeason(raw: ['Edge', 'John Cena', 'Trish Stratus', 'Victoria'], smackdown: ['Batista']);
     GameBuilder::giveTitle($save, $key, [$champion]);
     Card::book($save, Card::show($save), 1, Card::singles(), [[$champion], [$challenger]], [], Championship::where('key', $key)->value('id'));

@@ -103,7 +103,7 @@ it('has the rival book its SummerSlam matches as soon as the week opens', functi
         ->and($booked[4])->toBeTrue();
 });
 
-it('lets the player decide their SummerSlam matches while the rival’s simulate', function () {
+it("lets the player decide their SummerSlam matches while the rival's simulate", function () {
     GameBuilder::passiveRival();
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane', 'Christian', 'Chris Jericho', 'Shawn Michaels', 'Carlito'], smackdown: ['Batista', 'Rey Mysterio', 'Booker T', 'JBL', 'Chris Benoit', 'Orlando Jordan', 'Kurt Angle', 'Randy Orton']);
     drawCrowds($save, ['raw' => [15_000, 60], 'smackdown' => [8_000, 20]]);

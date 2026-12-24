@@ -135,7 +135,7 @@ describe('Active Effects (house rule)', () => {
         expect(items).toEqual([
             'Champion vs. ContenderKane earned a World Heavyweight Championship match last week. You are required to book this title match this week.',
             '#1 contenderThe next United States Championship match can only be booked with Vito as the only challenger since he rightfully earned the title opportunity',
-            'Last ChanceChris Benoit lost a Last Chance match and can’t contend for the World Heavyweight Championship while Daivari is champion.',
+            "Last ChanceChris Benoit lost a Last Chance match and can't contend for the World Heavyweight Championship while Daivari is champion.",
             'Money in the BankEdge holds the Money in the Bank briefcase: a world title shot on any card until week 52.',
             'Buried AliveHeidenreich was buried alive and is out for 3 more weeks.',
         ]);
@@ -209,7 +209,7 @@ describe('Active Effects (house rule)', () => {
         expect(
             screen.getByRole('region', { name: 'Active Effects' }),
         ).toHaveTextContent(
-            'Survivor Series team: 2 of 5 qualified (Edge, Kane). Match 3 is this week’s Qualifying Match.',
+            "Survivor Series team: 2 of 5 qualified (Edge, Kane). Match 3 is this week's Qualifying Match.",
         );
     });
 });

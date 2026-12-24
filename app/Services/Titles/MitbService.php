@@ -185,8 +185,8 @@ class MitbService
     public function cashInDuring(Save $save, MatchSlot $slot, int $week): MatchSlot
     {
         $briefcase = $this->duringOption($save, $slot, $week)
-            ?? throw new GameRuleException('The briefcase can’t be cashed in on this match.');
-        $type = $this->grownType($slot) ?? throw new GameRuleException('This match can’t take another superstar.');
+            ?? throw new GameRuleException("The briefcase can't be cashed in on this match.");
+        $type = $this->grownType($slot) ?? throw new GameRuleException("This match can't take another superstar.");
 
         $slot->participants()->where('role', ParticipantRole::Manager)->delete();
         MatchParticipant::create([
@@ -209,7 +209,7 @@ class MitbService
     public function cashInAfter(Save $save, MatchSlot $after, int $week): MatchSlot
     {
         $briefcase = $this->afterOption($save, $after, $week)
-            ?? throw new GameRuleException('The briefcase can’t be cashed in after this match.');
+            ?? throw new GameRuleException("The briefcase can't be cashed in after this match.");
         $championship = $this->worldTitle($briefcase->brand);
         $reign = $this->titles->currentReign($save, $championship)
             ?? throw new GameRuleException("The {$championship->name} is vacant; there's no one to cash in on.");

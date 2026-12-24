@@ -98,7 +98,7 @@ it('never counts the other brand, PPVs or the first week', function () {
     }
 });
 
-it('takes the repeats off the night’s draw score', function () {
+it("takes the repeats off the night's draw score", function () {
     $save = repeatSave();
     Card::book($save, Card::show($save, week: 1), 2, Card::singles(), [['Edge'], ['Kane']]);
     Card::book($save, Card::show($save, week: 1), 3, Card::type('hardcore', 'Single'), [['Carlito'], ['Chris Masters']]);

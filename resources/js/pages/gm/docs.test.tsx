@@ -369,7 +369,7 @@ const props = {
                 recovery_bars: 0,
                 targets_rival: true,
                 requirement:
-                    'A non-Diva superstar who isn’t seriously injured.',
+                    "A non-Diva superstar who isn't seriously injured.",
                 effect: 'Sabotages the rival show.',
             },
             {
@@ -382,8 +382,8 @@ const props = {
                 recovery_bars: 2,
                 targets_rival: false,
                 requirement:
-                    'A superstar who isn’t booked anywhere on this card.',
-                effect: 'Rests a superstar who isn’t being used.',
+                    "A superstar who isn't booked anywhere on this card.",
+                effect: "Rests a superstar who isn't being used.",
             },
         ],
     },
@@ -451,7 +451,7 @@ const props = {
             {
                 story: "Undertaker's lights-out",
                 who: "Undertaker's rival",
-                when: 'In the rival’s simulated match when the rivalry is at 60+ heat.',
+                when: "In the rival's simulated match when the rivalry is at 60+ heat.",
                 chances: 'The rival loses 80% of the time, else wins anyway.',
                 cooldown: 'Once it works, never again in that rivalry.',
                 changes_result: true,
@@ -879,7 +879,7 @@ describe('Docs page', () => {
             screen.getByRole('heading', { name: 'Simulate to a date' }),
         ).toBeInTheDocument();
         expect(
-            screen.getByText(/The rival’s shows can’t be/),
+            screen.getByText(/The rival's shows can't be/),
         ).toBeInTheDocument();
         expect(screen.getByTestId('ppv-backlash')).toHaveTextContent(
             'Sun Apr 24, 2005',
@@ -968,7 +968,7 @@ describe('Docs page', () => {
             'world champion, for the world title',
         );
         expect(screen.getByTestId('buried-alive-rules')).toHaveTextContent(
-            'can’t be booked as anything',
+            "can't be booked as anything",
         );
         expect(screen.getByTestId('buried-alive-rules')).toHaveTextContent(
             'Their contract pauses',
@@ -984,7 +984,7 @@ describe('Docs page', () => {
             'Four, five or six entrants in one match slot',
         );
         expect(screen.getByTestId('gauntlet-rules')).toHaveTextContent(
-            'No titles, and the only stipulation is a #1 Contender’s Match',
+            "No titles, and the only stipulation is a #1 Contender's Match",
         );
         expect(screen.getByTestId('buried-weeks')).toHaveTextContent('4');
         expect(screen.getByTestId('gauntlet-rules')).toHaveTextContent(
@@ -1072,7 +1072,7 @@ describe('Docs page', () => {
         expect(tiers).toHaveTextContent('$100,000');
     });
 
-    it('draws Inactive Superstar’s recovery as green bars', async () => {
+    it("draws Inactive Superstar's recovery as green bars", async () => {
         const user = userEvent.setup();
         render(<Docs />);
 
@@ -1100,7 +1100,7 @@ describe('Docs page', () => {
         expect(screen.getByText('Manual draft pick')).toBeInTheDocument();
         expect(screen.getByText('Use WWE roster')).toBeInTheDocument();
         expect(
-            screen.getByText(/Legends can’t be drafted/),
+            screen.getByText(/Legends can't be drafted/),
         ).toBeInTheDocument();
         expect(screen.getByText('WWE roster: Raw (2)')).toBeInTheDocument();
         expect(
@@ -1127,7 +1127,7 @@ describe('Docs page', () => {
         expect(ranges).toHaveTextContent('Brand-only PPV10,000–30,000$50');
         expect(ranges).toHaveTextContent('20,000–50,000$75');
         expect(
-            screen.getByText(/For now it’s shown, not paid/),
+            screen.getByText(/For now it's shown, not paid/),
         ).toBeInTheDocument();
 
         const factors = screen.getByTestId('attendance-factors');
@@ -1172,10 +1172,10 @@ describe('Docs page', () => {
             'A PPV week airs in two steps.',
         );
         expect(screen.getByTestId('ppv-night-first')).toHaveTextContent(
-            'Then the News opens with the PPV night’s news',
+            "Then the News opens with the PPV night's news",
         );
         expect(
-            screen.getByText(/Continue opens the News with that night’s news/),
+            screen.getByText(/Continue opens the News with that night's news/),
         ).toBeInTheDocument();
         expect(screen.getByTestId('wrestlemania-week')).toHaveTextContent(
             'WrestleMania week has no weekly shows.',
@@ -1206,14 +1206,14 @@ describe('Docs page', () => {
         );
     });
 
-    it('explains the rival’s #1 Contender’s Match and Winner Takes All', async () => {
+    it("explains the rival's #1 Contender's Match and Winner Takes All", async () => {
         const user = userEvent.setup();
         render(<Docs />);
 
         await user.click(screen.getByRole('tab', { name: 'Rival GM' }));
 
         const rule = screen.getByTestId('rival-new-stipulations');
-        expect(rule).toHaveTextContent('#1 Contender’s Match for it (10%)');
+        expect(rule).toHaveTextContent("#1 Contender's Match for it (10%)");
         expect(rule).toHaveTextContent('8% on a weekly show, 20% on a PPV');
         expect(rule).toHaveTextContent('three (50% of the time)');
     });
@@ -1246,7 +1246,7 @@ describe('Docs page', () => {
         expect(screen.queryByText(/nobody ends it above 70%/)).toBeNull();
     });
 
-    it('lists every promo’s story situations and their variants', async () => {
+    it("lists every promo's story situations and their variants", async () => {
         const user = userEvent.setup();
         render(<Docs />);
 
@@ -1358,7 +1358,7 @@ describe('Career setup and leaving (2026-11-21)', () => {
             screen.getByRole('tab', { name: 'Booking and Scheduling' }),
         );
         expect(screen.getByTestId('save-checkpoints')).toHaveTextContent(
-            'with progress that isn’t saved yet, it asks first',
+            "with progress that isn't saved yet, it asks first",
         );
     });
 });

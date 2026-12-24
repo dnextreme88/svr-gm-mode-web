@@ -433,30 +433,30 @@ const stipulationRules: Record<Stipulation, string[]> = {
     champion_vs_contender: [
         'Always 1 vs 1 (singles title) or 2 vs 2 (tag title), with the title not on the line. One side is exactly the champion(s); the other side holds no title at all.',
         'A champion with several titles can put any one of them up: pick it in the modal. Only one title per match.',
-        'If the contender wins, they earn a title match on the next card booked after it: won at a PPV, that week’s weekly show; won on a weekly show, next week’s. The card can’t air until that match is booked, and the card reminds you when you open it.',
-        'A seriously injured contender gets the shot on the first show after they recover. Minor injuries don’t delay it.',
+        "If the contender wins, they earn a title match on the next card booked after it: won at a PPV, that week's weekly show; won on a weekly show, next week's. The card can't air until that match is booked, and the card reminds you when you open it.",
+        "A seriously injured contender gets the shot on the first show after they recover. Minor injuries don't delay it.",
         'If the champion wins, nothing changes.',
     ],
     loser_leaves_show: [
         'The loser is released to Free Agency right after the show. In a tag match the whole losing team leaves. Only 1v1 and 2v2 matches can take it.',
-        'The loser’s remaining contract is refunded to their brand’s budget.',
+        "The loser's remaining contract is refunded to their brand's budget.",
         'Any title the loser holds is vacated, and any Money in the Bank briefcase is voided.',
         'Neither brand can sign them for 4 weeks.',
     ],
     last_chance: [
         'Only bookable once the same champion(s) and contender(s) have met in at least 2 title matches this reign, with the champion winning every one.',
         'If the contender wins, they become champion as normal.',
-        'If they lose, they can’t face the same champion(s) in a title match until the title changes hands. The pickers show them as Can’t book.',
+        "If they lose, they can't face the same champion(s) in a title match until the title changes hands. The pickers show them as Can't book.",
     ],
     winner_takes_all: [
-        'Only 1 vs 1 or a triple threat, with every competitor a champion. No title is picked: every singles title they hold is on the line (never a tag title or the Women’s title, so no Divas).',
+        "Only 1 vs 1 or a triple threat, with every competitor a champion. No title is picked: every singles title they hold is on the line (never a tag title or the Women's title, so no Divas).",
         'A decisive win gives the winner every contested title. A DQ or count-out changes nothing.',
-        'A contested title can’t be on the line anywhere else on the card.',
+        "A contested title can't be on the line anywhere else on the card.",
     ],
     number_one_contender: [
-        'Any non-title match whose sides fit the title: one superstar per side for a singles title (a Battle Royal or Gauntlet too), 2 vs 2 or 2 vs 2 vs 2 for a tag title, all Divas for the Women’s title. Nobody in it holds that title.',
+        "Any non-title match whose sides fit the title: one superstar per side for a singles title (a Battle Royal or Gauntlet too), 2 vs 2 or 2 vs 2 vs 2 for a tag title, all Divas for the Women's title. Nobody in it holds that title.",
         'The winner(s) become the #1 contender(s), with no deadline. Until then, that title can only be defended against them.',
-        'It’s voided if a contender leaves the brand or is seriously injured. If the title is vacated first, you choose: award it to the contender(s) or forfeit.',
+        "It's voided if a contender leaves the brand or is seriously injured. If the title is vacated first, you choose: award it to the contender(s) or forfeit.",
     ],
 };
 
@@ -523,7 +523,7 @@ const matchRules: Array<{ rule: string; detail: string }> = [
     },
     {
         rule: 'Special referee',
-        detail: 'A superstar from your roster referees the match. They can’t compete in or manage it, can’t be seriously injured, and take no fatigue.',
+        detail: "A superstar from your roster referees the match. They can't compete in or manage it, can't be seriously injured, and take no fatigue.",
     },
 ];
 
@@ -536,7 +536,7 @@ const winConditionLabels: Record<string, string> = {
 const winConditions: Array<{ rule: string; detail: string }> = [
     {
         rule: 'Pinfall',
-        detail: 'Pin the opponent’s shoulders to the mat for a three-count.',
+        detail: "Pin the opponent's shoulders to the mat for a three-count.",
     },
     {
         rule: 'Submission',
@@ -548,7 +548,7 @@ const winConditions: Array<{ rule: string; detail: string }> = [
     },
     {
         rule: 'Captain fall',
-        detail: 'Pin, submit, disqualify or count out the other team’s captain (the first superstar on their side, tagged (Cpt) on the results screen). Partners can be eliminated along the way, but only the captain’s fall ends it: their whole team loses.',
+        detail: "Pin, submit, disqualify or count out the other team's captain (the first superstar on their side, tagged (Cpt) on the results screen). Partners can be eliminated along the way, but only the captain's fall ends it: their whole team loses.",
     },
     {
         rule: 'Table',
@@ -592,7 +592,7 @@ const winConditions: Array<{ rule: string; detail: string }> = [
     },
     {
         rule: '10-count',
-        detail: 'Knock the opponent down so they can’t answer the referee’s 10-count.',
+        detail: "Knock the opponent down so they can't answer the referee's 10-count.",
     },
 ];
 
@@ -662,8 +662,8 @@ function MatchTypes({
                         <li>
                             Held only at the Royal Rumble PPV, an interbrand
                             card: {pluralize(rumbleEntrants, 'entrant')} from
-                            Raw and {rumbleEntrants} from Smackdown. It’s the
-                            Royal Rumble card’s main event, and you pick your
+                            Raw and {rumbleEntrants} from Smackdown. It's the
+                            Royal Rumble card's main event, and you pick your
                             entrants from its Pick entrants button.
                         </li>
                         <li>
@@ -674,8 +674,8 @@ function MatchTypes({
                         <li>No titles on the line, and no Divas.</li>
                         <li data-testid="rumble-record">
                             Entry numbers are drawn when it airs. Every
-                            entrant’s number, eliminations and result go on
-                            their profile’s Special info.
+                            entrant's number, eliminations and result go on
+                            their profile's Special info.
                         </li>
                         <li>
                             The rival GM enters non-champions first. Only when
@@ -685,8 +685,8 @@ function MatchTypes({
                             before those who are.
                         </li>
                         <li>
-                            The winner headlines that season’s WrestleMania: the
-                            main event is the winner against their own brand’s
+                            The winner headlines that season's WrestleMania: the
+                            main event is the winner against their own brand's
                             world champion, for the world title.
                         </li>
                     </ul>
@@ -696,7 +696,7 @@ function MatchTypes({
                         data-testid="buried-alive-rules"
                         className="list-disc space-y-2 pl-4 text-sm text-ink"
                     >
-                        <li>Only at No Mercy, Smackdown’s PPV.</li>
+                        <li>Only at No Mercy, Smackdown's PPV.</li>
                         <li>
                             Won by burying the opponent alive. No DQs and no
                             count-outs.
@@ -706,16 +706,16 @@ function MatchTypes({
                             <span data-testid="buried-weeks">
                                 {buriedWeeks}
                             </span>{' '}
-                            weeks: they can’t be booked as anything (match,
-                            promo, manager or referee). The result reads “He is
-                            nowhere to be seen”.
+                            weeks: they can't be booked as anything (match,
+                            promo, manager or referee). The result reads "He is
+                            nowhere to be seen".
                         </li>
                         <li>
-                            Their contract pauses for those weeks: it doesn’t
+                            Their contract pauses for those weeks: it doesn't
                             count down and costs no upkeep.
                         </li>
                         <li>
-                            Being buried can’t injure the loser. The winner can
+                            Being buried can't injure the loser. The winner can
                             still get hurt.
                         </li>
                     </ul>
@@ -729,15 +729,15 @@ function MatchTypes({
                             Four, five or six entrants in one match slot (4-Man,
                             5-Man or 6-Man Gauntlet), fought as one singles bout
                             fewer than the entrants. Entrants 1 and 2 open; each
-                            bout’s winner faces the next entrant, and whoever
+                            bout's winner faces the next entrant, and whoever
                             wins the last bout wins the Gauntlet.
                         </li>
                         <li data-testid="tornado-tag-turmoil">
                             <strong>Tornado Tag Turmoil:</strong> the same with
                             five tag teams (10 superstars): teams 1 and 2 open,
-                            each bout’s winning team faces the next team, and
+                            each bout's winning team faces the next team, and
                             the team that wins the last of the four bouts wins
-                            it. It can be a #1 Contender’s Match for a tag
+                            it. It can be a #1 Contender's Match for a tag
                             title.
                         </li>
                         <li>
@@ -752,12 +752,12 @@ function MatchTypes({
                         </li>
                         <li>
                             No titles, and the only stipulation is a #1
-                            Contender’s Match: the winner (the winning team in a
+                            Contender's Match: the winner (the winning team in a
                             Tornado Tag Turmoil) becomes the contender.
                         </li>
                         <li>
                             Book to Win goes bout by bout, in order: pick each
-                            bout’s winner, and the next entrant steps in.
+                            bout's winner, and the next entrant steps in.
                         </li>
                         <li>
                             On the card each entrant is labelled in gold by
@@ -773,27 +773,27 @@ function MatchTypes({
                         <li>
                             A 6-man Ladder match at WrestleMania, no titles and
                             no Divas. The winner holds a briefcase: a shot at
-                            their brand’s world title, good for 52 weeks or
-                            until the next WrestleMania. It’s voided if the
+                            their brand's world title, good for 52 weeks or
+                            until the next WrestleMania. It's voided if the
                             holder leaves the brand.
                         </li>
                         <li>
                             <strong>Before the show:</strong> Cash in from the
                             card screen and pick where the match goes, before
-                            any match or after the Main Event. It’s an extra
-                            match, the only way past a card’s 6 matches (5 on a
+                            any match or after the Main Event. It's an extra
+                            match, the only way past a card's 6 matches (5 on a
                             PPV).
                         </li>
                         <li>
                             <strong>During a world title match:</strong> while
-                            it’s the match to decide, the holder runs in and
+                            it's the match to decide, the holder runs in and
                             joins it. The match grows by one: a singles match
                             becomes a Triple Threat, a Triple Threat a Fatal
                             4-Way.
                         </li>
                         <li>
                             <strong>After a world title match:</strong> once
-                            it’s decided, you’re asked whether the holder cashes
+                            it's decided, you're asked whether the holder cashes
                             in on whoever walks out champion. A title match goes
                             on straight after it.
                         </li>
@@ -812,7 +812,7 @@ function MatchTypes({
                 >
                     <li>
                         Anyone on the roster can manage a w/ Manager match they
-                        aren’t competing in. Every manager slot must be filled,
+                        aren't competing in. Every manager slot must be filled,
                         like every competitor slot: Save stays greyed out until
                         it is, and Randomize and Preset fill managers from
                         superstars not on the card.
@@ -823,8 +823,8 @@ function MatchTypes({
                         streak.
                     </li>
                     <li>
-                        Results, outcome cards and Book to Win name each side’s
-                        manager: “Shelton Benjamin def. Snitsky w/ Eugene”.
+                        Results, outcome cards and Book to Win name each side's
+                        manager: "Shelton Benjamin def. Snitsky w/ Eugene".
                     </li>
                 </ul>
             </Panel>
@@ -1033,12 +1033,12 @@ function Injuries({ injuries, fatigue }: Pick<Props, 'injuries' | 'fatigue'>) {
                         {pluralize(fatigue.rest_recovery_bars, 'bar')}, whether
                         they wrestled or not, and never drops below 0%. A
                         successful Inactive Superstar promo adds 2 more for its
-                        target; its picker shows the superstar’s fatigue.
+                        target; its picker shows the superstar's fatigue.
                     </li>
                     <li>
                         Injuries are decided by the fatigue a superstar ends a
                         match (or a tiring promo) on: fatigue going in plus the
-                        match’s cost, before it’s capped at {fatigue.max}%.
+                        match's cost, before it's capped at {fatigue.max}%.
                     </li>
                     <li>
                         <ZoneMeter config={meterConfig} at={fatigue.safe_max} />
@@ -1063,19 +1063,19 @@ function Injuries({ injuries, fatigue }: Pick<Props, 'injuries' | 'fatigue'>) {
                         </span>{' '}
                         (e.g. {fatigue.safe_max}% going into a 4-bar match):
                         always a serious injury. The results show all bars full
-                        with the real total, like “110% Injury”.
+                        with the real total, like "110% Injury".
                     </li>
                     <li>
                         On the results, a seriously injured superstar shows the
                         injury instead of their after-recovery fatigue, e.g.
-                        “Serious Injury: Torn ACL!”. A minor injury still
-                        recovers as usual, with “Minor Injury: …!” beside it.
+                        "Serious Injury: Torn ACL!". A minor injury still
+                        recovers as usual, with "Minor Injury: …!" beside it.
                     </li>
                     <li>
                         A minor-injured superstar who competes has a{' '}
                         {percent(fatigue.escalation_chance)} chance of the
                         injury becoming serious. Seriously injured superstars
-                        can’t compete or manage.
+                        can't compete or manage.
                     </li>
                 </ul>
             </Panel>
@@ -1116,20 +1116,20 @@ function WinningOddsDocs({ odds }: { odds?: Props['winning_odds'] }) {
                     one, a third each in a Triple Threat.
                 </li>
                 <li>
-                    Each modifier is percentage points. A side’s own points add
+                    Each modifier is percentage points. A side's own points add
                     to its share and come off the other sides, split evenly, so
                     a specialist in a one on one has 60% to 40%, and two
                     specialists cancel out at 50% each.
                 </li>
                 <li>
-                    The match is a competitor’s specialty: +{odds.specialty}%
+                    The match is a competitor's specialty: +{odds.specialty}%
                     for the side, once.
                 </li>
-                <li>The side’s best win streak: {streaks}.</li>
+                <li>The side's best win streak: {streaks}.</li>
                 <li>
                     An Interview Space that aired for a competitor earlier that
                     week: +{odds.interview_space}% if it succeeded, −
-                    {odds.interview_space}% if it failed. Nothing if they don’t
+                    {odds.interview_space}% if it failed. Nothing if they don't
                     compete that week.
                 </li>
                 <li>
@@ -1142,7 +1142,7 @@ function WinningOddsDocs({ odds }: { odds?: Props['winning_odds'] }) {
                 <li>
                     Two or more members of an active faction (a tag team or a
                     stable) teaming on one side: +{odds.faction}%, once per
-                    side. Members on opposite sides don’t count.
+                    side. Members on opposite sides don't count.
                 </li>
                 <li>
                     Weight class, only when one side clearly outweighs the rest:
@@ -1160,7 +1160,7 @@ function WinningOddsDocs({ odds }: { odds?: Props['winning_odds'] }) {
                 </li>
                 <li>No side drops below {odds.min_chance}%.</li>
                 <li>
-                    Every outcome card and Book to Win card shows each side’s
+                    Every outcome card and Book to Win card shows each side's
                     chance as a bar; Why these odds? opens the breakdown. Book
                     to Win ignores the odds.
                 </li>
@@ -1173,8 +1173,8 @@ function Specialties({ specialists }: Pick<Props, 'specialists'>) {
     return (
         <Panel title="Match specialties" bodyClassName="p-0">
             <p className="border-b border-white/6 px-4 py-3 text-sm text-ink-dim">
-                A specialist’s side gets a winning odds bonus in every variant
-                of their specialty’s match type (see Winning odds). If both
+                A specialist's side gets a winning odds bonus in every variant
+                of their specialty's match type (see Winning odds). If both
                 sides have the specialty, the bonuses cancel out. Money in the
                 Bank counts as a Ladder match.
             </p>
@@ -1248,7 +1248,7 @@ function Stipulations({
                             champion(s) on one side and the new champion(s) on
                             the other settles it, whoever wins: 1 vs 1 for a
                             singles title, 2 vs 2 for a tag title, managers
-                            allowed. A Triple Threat doesn’t count.
+                            allowed. A Triple Threat doesn't count.
                         </li>
                         <li>
                             It ends early if a former champion leaves the brand,
@@ -1360,12 +1360,12 @@ function Promos({ promos }: Pick<Props, 'promos'>) {
                             A superstar can be in only one of each promo per
                             card: with two Interview Spaces or two Diva Bikini
                             Contests, anyone already in the other one is greyed
-                            out (“In Promo 1”). Different promos are fine.
+                            out ("In Promo 1"). Different promos are fine.
                         </li>
                         <li>
-                            Continue Rivalry picks one of your brand’s rivalries
-                            from a single list, like “Jeff Hardy vs. Rob Van
-                            Dam”. It always succeeds, and both rivals take 1
+                            Continue Rivalry picks one of your brand's rivalries
+                            from a single list, like "Jeff Hardy vs. Rob Van
+                            Dam". It always succeeds, and both rivals take 1
                             fatigue bar, but it never injures them. Rivalries
                             are always one on one and named alphabetically, here
                             and on the Rivalry page.
@@ -1399,7 +1399,7 @@ function Promos({ promos }: Pick<Props, 'promos'>) {
                                     <li>
                                         A new rivalry starts at{' '}
                                         {promos.rivalry_heat.start_heat}; the
-                                        week it starts doesn’t change it.
+                                        week it starts doesn't change it.
                                     </li>
                                     <li>
                                         A week the rivals share a match adds{' '}
@@ -1431,7 +1431,7 @@ function Promos({ promos }: Pick<Props, 'promos'>) {
                                             promos.rivalry_heat
                                                 .heating_up_threshold
                                         }{' '}
-                                        it’s heating up. A rivalry that reaches{' '}
+                                        it's heating up. A rivalry that reaches{' '}
                                         {promos.rivalry_heat.max_heat} has
                                         peaked: it ends the following week, with
                                         a headline.
@@ -1452,7 +1452,7 @@ function Promos({ promos }: Pick<Props, 'promos'>) {
                                         and red from{' '}
                                         {promos.rivalry_heat.heat_colors?.[1] ??
                                             80}
-                                        . Each rivalry’s row opens to list every
+                                        . Each rivalry's row opens to list every
                                         match the rivals were in together, with
                                         its week (and PPV) and result.
                                     </li>
@@ -1464,15 +1464,15 @@ function Promos({ promos }: Pick<Props, 'promos'>) {
                             Save promo greys out once the promo is saved, and
                             lights up again when you change something, with
                             Unsaved changes beside it. Discard puts the promo
-                            back to what’s saved.
+                            back to what's saved.
                         </li>
                         <li>
                             Interference and Slander always make the neutral
-                            news headline, success or fail, unless it’s a PPV
-                            week: then the PPV’s main event takes it.
+                            news headline, success or fail, unless it's a PPV
+                            week: then the PPV's main event takes it.
                         </li>
                         <li>
-                            Don’t overuse them: each one backfires automatically
+                            Don't overuse them: each one backfires automatically
                             on its {`${promos.overuse.max_uses + 1}th`} use
                             within{' '}
                             {pluralize(promos.overuse.window_weeks, 'week')}{' '}
@@ -1480,7 +1480,7 @@ function Promos({ promos }: Pick<Props, 'promos'>) {
                             before it). The first {promos.overuse.max_uses} roll
                             their normal chance. Every use counts, two on one
                             card included, and each promo keeps its own count:
-                            Slanders don’t add to Interferences.
+                            Slanders don't add to Interferences.
                         </li>
                     </ul>
                 </Panel>
@@ -1492,7 +1492,7 @@ function Promos({ promos }: Pick<Props, 'promos'>) {
                             Before main event.
                         </li>
                         <li>
-                            Two promos can’t air back to back: each spot holds
+                            Two promos can't air back to back: each spot holds
                             one promo. Once a promo is saved in a spot, the
                             other promo slot shows that spot crossed out, and a
                             new promo defaults to the latest spot still free.
@@ -1696,7 +1696,7 @@ function NewsEventsTable({
                 />
             </div>
             <p className="px-4 pt-3 text-sm text-ink-dim">
-                Priority is the weight an event carries when the week’s
+                Priority is the weight an event carries when the week's
                 headlines and stories are drawn, and which news wins when two
                 cover the same match. Higher is bigger news.
             </p>
@@ -1903,8 +1903,8 @@ function PromoStoriesPanel({ promoStories }: { promoStories: StoryGroup[] }) {
                     <p>
                         Every promo writes its own story once the show has
                         aired, based on what happened around it: how the
-                        superstar’s match went, how the hyped main event or
-                        title match ended, or the superstar’s form.
+                        superstar's match went, how the hyped main event or
+                        title match ended, or the superstar's form.
                     </p>
                     <p>
                         Each situation has at least 4 versions, and one is
@@ -1933,7 +1933,7 @@ function QuietWeekStoriesPanel({
                     <p>
                         The News page is never empty. When a week airs, any card
                         its news left empty gets a quiet-week story, written
-                        then, so an old week still shows that week’s champions,
+                        then, so an old week still shows that week's champions,
                         budget and injuries.
                     </p>
                     <ul className="list-disc space-y-1 pl-4">
@@ -1944,14 +1944,14 @@ function QuietWeekStoriesPanel({
                             date.
                         </li>
                         <li>
-                            Brand headline: the brand’s top champion (world,
+                            Brand headline: the brand's top champion (world,
                             then second tier, tag, special) spent the week with
                             the fans in a city, or with no champions the roster
                             hung out at WWE HQ. Then a line on the budget, a
                             warning at $500,000 or less.
                         </li>
                         <li>
-                            Brand stories: a random superstar’s last match, then
+                            Brand stories: a random superstar's last match, then
                             the locker room (Unsatisfied or Upset superstars,
                             else contracts about to run out) or, with nothing to
                             report there, the injury report for the last 6
@@ -1959,7 +1959,7 @@ function QuietWeekStoriesPanel({
                         </li>
                         <li>
                             Season 1, week 1 never starts on filler: Vince
-                            McMahon’s Welcome to Smackdown vs Raw is the WWE
+                            McMahon's Welcome to Smackdown vs Raw is the WWE
                             headline.
                         </li>
                     </ul>
@@ -1989,7 +1989,7 @@ function NewsAndEmail({
                     <ul className="list-disc space-y-2 pl-4 text-sm text-ink">
                         <li>
                             The News page is a weekly report: what happened,
-                            why, and what’s coming next.
+                            why, and what's coming next.
                         </li>
                         <li>
                             Everything newsworthy in a week goes into one pool:
@@ -2021,31 +2021,31 @@ function NewsAndEmail({
                     <ul className="list-disc space-y-2 pl-4 text-sm text-ink">
                         <li>
                             Three headlines: Raw, WWE and Smackdown. Each
-                            brand’s card only shows that brand’s news. The WWE
+                            brand's card only shows that brand's news. The WWE
                             card shows cross-brand news, PPV news included.
                         </li>
                         <li>
-                            Headlines are short, six words at most (“New record
-                            for the Cruiserweight title!”). The summary under
+                            Headlines are short, six words at most ("New record
+                            for the Cruiserweight title!"). The summary under
                             each one tells the full story. Story cards start
                             with the summary hidden: open one with its arrow.
                         </li>
                         <li>
-                            The WWE headline, in order: in a PPV week, the PPV’s
+                            The WWE headline, in order: in a PPV week, the PPV's
                             main event (who won, any title on the line, and the
-                            gimmick, e.g. “Backlash: John Cena wins the gold!”),
+                            gimmick, e.g. "Backlash: John Cena wins the gold!"),
                             or the Royal Rumble winner. The week before a PPV,
-                            the PPV itself (“Backlash is 1 week away”). Then a
+                            the PPV itself ("Backlash is 1 week away"). Then a
                             Slander or Interference result. Then other
                             cross-brand news (trades, defections, the
-                            WrestleMania season draft…). The week’s biggest
+                            WrestleMania season draft…). The week's biggest
                             crowd (see Fan attendance) is the last resort, when
-                            there’s nothing else. Last, tickets on sale for
+                            there's nothing else. Last, tickets on sale for
                             whatever airs next.
                         </li>
                         <li>
                             {news.stories_per_brand} stories per brand under the
-                            headlines. A title change always takes its brand’s
+                            headlines. A title change always takes its brand's
                             headline. A plain match result is the last thing a
                             card shows: a brand with no headline-sized news gets
                             another of its stories as the headline, and only
@@ -2059,7 +2059,7 @@ function NewsAndEmail({
                         </li>
                         <li>
                             Raw and Smackdown each have a ticker of match
-                            results only: a line for every match on the brand’s
+                            results only: a line for every match on the brand's
                             weekly show (in a week the brand is on a PPV, its
                             weekly show from the week before, since the PPV
                             fills the headlines and stories). Older and Newer
@@ -2068,7 +2068,7 @@ function NewsAndEmail({
                         </li>
                         <li>
                             Only weeks that have fully aired are listed. News
-                            from the week you’re booking or airing (a signing, a
+                            from the week you're booking or airing (a signing, a
                             trade) shows up once that whole week is over.
                         </li>
                     </ul>
@@ -2081,20 +2081,20 @@ function NewsAndEmail({
                     bodyClassName="p-0 overflow-x-auto"
                 >
                     <p className="px-4 pt-3 text-sm text-ink-dim">
-                        Things that happen in a simulated match because of who’s
+                        Things that happen in a simulated match because of who's
                         in it (never on Book to Win). Hornswoggle, Undertaker
                         and Kane must be on that brand, not seriously injured or
                         sitting out, and not in the match. The stories that
                         decide a result never end it by DQ (the referee was down
                         or distracted) and stay out of the Royal Rumble,
                         Elimination Chamber, Steel Cage and Hell in a Cell. The
-                        story is added to the match’s news, and a pop-up
+                        story is added to the match's news, and a pop-up
                         explains it on the live results screen. When a decision
                         brings several (Simulate all, say), they share one
-                        pop-up, “Story 1 of 3”: Got it moves to the next one,
+                        pop-up, "Story 1 of 3": Got it moves to the next one,
                         Previous and Next step back over the stories already
                         shown, and Got it on the last closes it before the
-                        week’s fatigue report opens.
+                        week's fatigue report opens.
                     </p>
                     <table
                         className="gm-table text-sm"
@@ -2249,7 +2249,7 @@ function MoraleDocs({ morale }: Pick<Props, 'morale'>) {
             key: 'title_match',
             name: 'No title match',
             counts: 'weeks without a title match',
-            clears: `A title match, a Winner Takes All or a #1 Contender’s Match, win or lose. Only counts with a title on their brand they can hold${morale.champions_exempt ? '; champions never ask' : ''}.`,
+            clears: `A title match, a Winner Takes All or a #1 Contender's Match, win or lose. Only counts with a title on their brand they can hold${morale.champions_exempt ? '; champions never ask' : ''}.`,
         },
         {
             key: 'inactivity',
@@ -2275,14 +2275,14 @@ function MoraleDocs({ morale }: Pick<Props, 'morale'>) {
                         <li>
                             Clocks tick once a week, after the shows. Weeks
                             spent seriously injured or sitting out (a blocked
-                            defection, Buried Alive) don’t count.
+                            defection, Buried Alive) don't count.
                         </li>
                         <li>
                             When a complaint reaches Unsatisfied or Upset, the
-                            superstar emails you. Content doesn’t.
+                            superstar emails you. Content doesn't.
                         </li>
                         <li>
-                            Turning Upset also makes a story on the brand’s news
+                            Turning Upset also makes a story on the brand's news
                             card. A contract demand and a title demand do too.
                         </li>
                         <li>
@@ -2309,7 +2309,7 @@ function MoraleDocs({ morale }: Pick<Props, 'morale'>) {
                             ends.
                         </li>
                         <li>
-                            With the other roster full they’re blocked and sit
+                            With the other roster full they're blocked and sit
                             out{' '}
                             {pluralize(morale.blocked_sit_out_weeks, 'week')}.
                         </li>
@@ -2367,7 +2367,7 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
     return (
         <Panel title="Rival GM">
             <p className="mb-3 text-sm text-ink-dim">
-                The brand you don’t run books with a plan. Simulate to here
+                The brand you don't run books with a plan. Simulate to here
                 still books your own cards with plain Preset rules.
             </p>
             <ul className="list-disc space-y-2 pl-4 text-sm text-ink">
@@ -2378,13 +2378,13 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
                     {pct(1 - b.careful_chance)}: heavy gimmicks of{' '}
                     {b.aggressive_min_bars}+ bars first, up to{' '}
                     {b.aggressive_max_fatigue}%, so injuries can happen). A slot
-                    it can’t fill within those rules stays empty.
+                    it can't fill within those rules stays empty.
                 </li>
                 <li>
                     <strong>Divas:</strong> at least {b.min_diva_matches}{' '}
                     all-Diva match per card when it has 2 or more bookable
-                    Divas, on a random slot (match 5 or the main event when it’s
-                    for the Women’s title). Managers are the same gender as the
+                    Divas, on a random slot (match 5 or the main event when it's
+                    for the Women's title). Managers are the same gender as the
                     competitors. {pct(b.intergender_chance)} of matches go
                     intergender, in one of 7 shapes only: Diva managers for male
                     competitors (1 vs 1 or 2 vs 2, one or both sides managed),
@@ -2413,7 +2413,7 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
                     <strong>Contenders and Winner Takes All:</strong> a
                     non-title match that fits one of its titles (nobody in it
                     holds the title, and no title shot is waiting) can become a
-                    #1 Contender’s Match for it (
+                    #1 Contender's Match for it (
                     {pct(t.number_one_contender_chance)}), its all-Diva match
                     included. Once per card, with two or more of its singles
                     champions free, it can book a Winner Takes All between two
@@ -2430,7 +2430,7 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
                 </li>
                 <li>
                     <strong>Promos:</strong> at or below{' '}
-                    {formatMoney(rival.low_cash)}, or when it’s saving for
+                    {formatMoney(rival.low_cash)}, or when it's saving for
                     renewals due in the next{' '}
                     {pluralize(
                         roster.save_ahead_weeks + roster.renew_at_weeks_left,
@@ -2457,7 +2457,7 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
                     {pluralize(r.refill_wait_weeks, 'week')}
                     after one ends. It keeps them going: each rivalry has a{' '}
                     {pct(r.rivalry_match_chance)} chance of a 1 vs 1 on a card,
-                    and one it can’t pair on its weekly show gets a Continue
+                    and one it can't pair on its weekly show gets a Continue
                     Rivalry promo. Rivals are always the same gender.
                 </li>
                 {r.blowoff_min_heat !== undefined && (
@@ -2478,7 +2478,7 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
                     </li>
                 )}
                 <li data-testid="rival-renewals">
-                    <strong>Contracts:</strong> on a contract’s last week it
+                    <strong>Contracts:</strong> on a contract's last week it
                     judges the superstar on how they did during it, like a human
                     GM. The first rule that fits decides, and a re-sign is for{' '}
                     {roster.renewal.lengths
@@ -2493,7 +2493,7 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
                             {pct(roster.renewal.losing_expire)} of the time.
                         </li>
                         <li>
-                            Won enough titles for the contract’s length (1
+                            Won enough titles for the contract's length (1
                             month: {roster.renewal.title_wins['5']}, 3 months:{' '}
                             {roster.renewal.title_wins['12']}, 6 or 9 months:{' '}
                             {roster.renewal.title_wins['24']}, 12 months:{' '}
@@ -2509,7 +2509,7 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
                         <li>
                             Booked in a match or promo in{' '}
                             {pct(roster.renewal.busy_share)} or more of its
-                            weeks (weeks out with a serious injury don’t count):
+                            weeks (weeks out with a serious injury don't count):
                             re-signed {pct(roster.renewal.busy_keep)} of the
                             time.
                         </li>
@@ -2546,7 +2546,7 @@ function RivalGmPanel({ rival }: Pick<Props, 'rival'>) {
                     together; {rival.trades.minor_injury_value} for a minor
                     injury and {rival.trades.loss_streak_value} for a losing
                     streak of {rival.trades.loss_streak_from}+. Title history
-                    counts too: reigns with their own brand’s world title are
+                    counts too: reigns with their own brand's world title are
                     worth{' '}
                     {Object.entries(rival.trades.world_reign_bands)
                         .map(([from, value]) => `${value} from ${from}`)
@@ -2614,8 +2614,8 @@ function FinancesDocs({
                     className="px-4 pt-3 text-sm text-ink-dim"
                     data-testid="contracts-paid-up-front"
                 >
-                    A contract costs the superstar’s monthly salary times its
-                    months, and it’s paid in full the moment it’s signed:
+                    A contract costs the superstar's monthly salary times its
+                    months, and it's paid in full the moment it's signed:
                     drafting, Free Agency, renewing or re-signing. Your budget
                     drops right away, and the Financials report lists it under
                     Superstar Contracts. There are no weekly salaries. Releasing
@@ -2657,13 +2657,13 @@ function FinancesDocs({
             <Panel title="Finances: each week">
                 <ul className="list-disc space-y-2 pl-4 text-sm text-ink">
                     <li>
-                        Income: each night’s gate (crowd × ticket price:{' '}
+                        Income: each night's gate (crowd × ticket price:{' '}
                         {formatMoney(finances.ticket_prices.weekly ?? 0)} a
                         weekly show,{' '}
                         {formatMoney(finances.ticket_prices.brand_ppv ?? 0)} a
                         brand PPV,{' '}
                         {formatMoney(finances.ticket_prices.shared_ppv ?? 0)} a
-                        shared PPV), a shared night’s split between the brands.
+                        shared PPV), a shared night's split between the brands.
                     </li>
                     <li>
                         The brand that drew the bigger crowd that week earns a{' '}
@@ -2700,7 +2700,7 @@ function FinancesDocs({
                         </ul>
                     </li>
                     <li>
-                        Every match’s price and every promo’s cost (Advertising
+                        Every match's price and every promo's cost (Advertising
                         and Merchandise Sponsorship pay you instead). They reach
                         your budget once the night is over and its news is in,
                         not while the results are being decided.
@@ -2755,18 +2755,18 @@ function RostersDocs({ rosters, rival }: Pick<Props, 'rosters' | 'rival'>) {
                         <li>
                             {rosters.legends_draftable
                                 ? 'Legends can be drafted.'
-                                : 'Legends can’t be drafted. They wait in Free Agency.'}
+                                : "Legends can't be drafted. They wait in Free Agency."}
                         </li>
                         <li>
-                            Pick each superstar’s contract length (1, 3, 6, 9 or
-                            12 months) on their row. Each pick’s contract is
+                            Pick each superstar's contract length (1, 3, 6, 9 or
+                            12 months) on their row. Each pick's contract is
                             paid in full from your budget as you make it, so a
-                            pick needs its whole value in what’s left.
+                            pick needs its whole value in what's left.
                         </li>
                         <li>
                             The rival GM rolls 1–{rosters.ai_roll_max} on every
                             pick. On {rosters.ai_focus_from}+ it goes after its
-                            brand’s division (Raw:{' '}
+                            brand's division (Raw:{' '}
                             <span className="gm-name-diva font-semibold">
                                 Divas
                             </span>
@@ -2783,7 +2783,7 @@ function RostersDocs({ rosters, rival }: Pick<Props, 'rosters' | 'rival'>) {
                             Once it has drafted a member of a tag team or
                             stable, each pick first has a{' '}
                             {rival.teammate_chance}% chance to go for one of
-                            their teammates you haven’t claimed (Jeff Hardy,
+                            their teammates you haven't claimed (Jeff Hardy,
                             then Matt Hardy or Lita). With none left it takes
                             anyone affordable. Otherwise it makes the division
                             roll above. Its first pick has no teammate roll.
@@ -2894,7 +2894,7 @@ function AttendanceDocs({ attendance }: Pick<Props, 'attendance'>) {
         ],
         [
             'Repeated matches',
-            `A deduction, weekly shows only: ${-p.repeat_slot} for each match slot booked in the same match category (any variant) as that slot on the brand’s weekly show the week before, up to ${-p.repeat_max}. The Air week confirmation lists them first.`,
+            `A deduction, weekly shows only: ${-p.repeat_slot} for each match slot booked in the same match category (any variant) as that slot on the brand's weekly show the week before, up to ${-p.repeat_max}. The Air week confirmation lists them first.`,
         ],
         [
             'Luck',
@@ -2906,15 +2906,15 @@ function AttendanceDocs({ attendance }: Pick<Props, 'attendance'>) {
         <div className="space-y-6">
             <p className="max-w-3xl text-sm text-ink-dim">
                 House rule: every show draws a crowd once it airs. A PPV night
-                draws one crowd for all its cards. The rival’s shows draw crowds
-                too. Attendance doesn’t use Popularity, which is its own system
+                draws one crowd for all its cards. The rival's shows draw crowds
+                too. Attendance doesn't use Popularity, which is its own system
                 and still to come.
             </p>
             <div className="grid items-start gap-6 md:grid-cols-2">
                 <Panel title="How a crowd is drawn">
                     <ul className="list-disc space-y-2 pl-4 text-sm text-ink">
                         <li>
-                            What’s on the card adds up to a draw score from 0 to
+                            What's on the card adds up to a draw score from 0 to
                             100 (the factors are listed below).
                         </li>
                         <li>
@@ -2976,8 +2976,8 @@ function AttendanceDocs({ attendance }: Pick<Props, 'attendance'>) {
                     <p className="px-4 py-3 text-sm text-ink-dim">
                         The gate is the crowd times the ticket price.{' '}
                         {attendance.drives_income
-                            ? 'Each night’s gate is your show income, a PPV night’s split between the brands on it. The brand that drew more fans that week also earns a bonus (see Finances).'
-                            : 'For now it’s shown, not paid.'}
+                            ? "Each night's gate is your show income, a PPV night's split between the brands on it. The brand that drew more fans that week also earns a bonus (see Finances)."
+                            : "For now it's shown, not paid."}
                     </p>
                 </Panel>
             </div>
@@ -3010,14 +3010,14 @@ function AttendanceDocs({ attendance }: Pick<Props, 'attendance'>) {
                 <Panel title="Where you see it">
                     <ul className="list-disc space-y-2 pl-4 text-sm text-ink">
                         <li>
-                            Results: “Attendance · Gate” in gold beside each
-                            show’s name. Click or tap it for the draw score’s
+                            Results: "Attendance · Gate" in gold beside each
+                            show's name. Click or tap it for the draw score's
                             factors.
                         </li>
                         <li>
-                            News: the week’s biggest crowd is the WWE headline
-                            only when there’s no other cross-brand news, and a
-                            PPV main event’s summary says how many fans were in
+                            News: the week's biggest crowd is the WWE headline
+                            only when there's no other cross-brand news, and a
+                            PPV main event's summary says how many fans were in
                             the building.
                         </li>
                         <li>
@@ -3039,7 +3039,7 @@ function AttendanceDocs({ attendance }: Pick<Props, 'attendance'>) {
                             SummerSlam, the Royal Rumble and Survivor Series are
                             each one 7-match card both brands book, like
                             WrestleMania. The brand whose weekly shows drew more
-                            fans this season, up to that PPV’s week, gets the
+                            fans this season, up to that PPV's week, gets the
                             better slots.
                         </li>
                         <li>
@@ -3059,7 +3059,7 @@ function AttendanceDocs({ attendance }: Pick<Props, 'attendance'>) {
                         </li>
                         <li>
                             A tie goes to the higher total draw score, then a
-                            coin flip. Vince’s reminder 2 weeks out says who’s
+                            coin flip. Vince's reminder 2 weeks out says who's
                             ahead.
                         </li>
                         <li>
@@ -3094,7 +3094,7 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         </li>
                         <li>
                             The Schedule shows both brands on a month calendar.
-                            Click any show that has aired, yours or the rival’s,
+                            Click any show that has aired, yours or the rival's,
                             to see its results.
                         </li>
                         <li data-testid="save-checkpoints">
@@ -3105,7 +3105,7 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                             after it is lost, so save before you stop playing.
                             Each save replaces the last one. The GM Mode logo at
                             the top left takes you to the save list; with
-                            progress that isn’t saved yet, it asks first.
+                            progress that isn't saved yet, it asks first.
                         </li>
                     </ul>
                 </Panel>
@@ -3115,11 +3115,11 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                             Cards are booked in date order: your PPV card first,
                             then the interbrand card (Royal Rumble or Survivor
                             Series entrants, SummerSlam or WrestleMania), then
-                            your weekly show. Divas can’t enter the Royal Rumble
+                            your weekly show. Divas can't enter the Royal Rumble
                             or a Survivor Series team.
                         </li>
                         <li>
-                            “Continue to …” locks a card and opens the next one
+                            "Continue to …" locks a card and opens the next one
                             of the same night. Unlock it to make changes until
                             it airs.
                         </li>
@@ -3127,14 +3127,14 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                             Drag a match by its grip (or use its up and down
                             arrows, or Space and the arrow keys) to move it on
                             the card. The last match is the Main Event, and
-                            promos keep their spot. Fixed matches don’t move,
+                            promos keep their spot. Fixed matches don't move,
                             and nothing moves while a match or promo has unsaved
                             changes.
                         </li>
                         <li data-testid="ppv-night-first">
-                            A PPV week airs in two steps. The PPV night’s last
-                            card has Air (“Air Backlash”): it airs only the PPV.
-                            Then the News opens with the PPV night’s news, and
+                            A PPV week airs in two steps. The PPV night's last
+                            card has Air ("Air Backlash"): it airs only the PPV.
+                            Then the News opens with the PPV night's news, and
                             its Continue opens your weekly show, so you book it
                             knowing who won (a title shot earned at the PPV is
                             due on it).
@@ -3142,7 +3142,7 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         <li>
                             Air week on your weekly show airs the weekly shows
                             and finishes the week (see Live results below). In a
-                            week without a PPV it’s the only step. While a night
+                            week without a PPV it's the only step. While a night
                             airs the button reads Resume results.
                         </li>
                         <li data-testid="wrestlemania-week">
@@ -3160,14 +3160,14 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                 <ul className="list-disc space-y-2 pl-4 text-sm text-ink">
                     <li>
                         Click one of your own later show nights on the Schedule
-                        (your weekly show, your brand’s PPVs or a shared PPV) to
-                        simulate up to that week. The rival’s shows can’t be
+                        (your weekly show, your brand's PPVs or a shared PPV) to
+                        simulate up to that week. The rival's shows can't be
                         picked.
                     </li>
                     <li>
                         The computer books your cards for every week in between
                         with Preset matches, random promos and random Royal
-                        Rumble entrants (not the rival GM’s strategy).
+                        Rumble entrants (not the rival GM's strategy).
                     </li>
                     <li>
                         Those weeks air for real: results, fatigue, injuries,
@@ -3176,7 +3176,7 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                     </li>
                     <li>
                         Simulation stops at WrestleMania, and the week you
-                        picked is left for you to book. It can’t be undone.
+                        picked is left for you to book. It can't be undone.
                     </li>
                 </ul>
             </Panel>
@@ -3194,25 +3194,25 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                     <li>
                         Matches 5 to 7 are the interbrand series: a 1 on 1, a
                         tag match and Money in the Bank. Each brand picks its
-                        own superstars for them, and the card can’t air until
+                        own superstars for them, and the card can't air until
                         yours are picked.
                     </li>
                     <li>
                         Match 8 is the main event: the Royal Rumble winner
-                        against their brand’s world champion, for the title. The
+                        against their brand's world champion, for the title. The
                         brand that has it picks the match type (any one on one
                         the title can be on the line in). The rival picks one
                         that keeps both out of injury range.
                     </li>
                     <li>
-                        Every match’s ribbon shows whose it is: red for Raw,
+                        Every match's ribbon shows whose it is: red for Raw,
                         blue for Smackdown, gold when both brands share it.
                     </li>
                     <li>
-                        On the results, the series matches and Survivor Series’
-                        5 vs 5 show each superstar’s brand after their name,
-                        like “Val Venis (Raw) vs Road Warrior Animal
-                        (Smackdown)”.
+                        On the results, the series matches and Survivor Series'
+                        5 vs 5 show each superstar's brand after their name,
+                        like "Val Venis (Raw) vs Road Warrior Animal
+                        (Smackdown)".
                     </li>
                 </ul>
             </Panel>
@@ -3223,23 +3223,23 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                     className="list-disc space-y-2 pl-4 text-sm text-ink"
                 >
                     <li>
-                        Right after WrestleMania’s main event the WrestleMania
+                        Right after WrestleMania's main event the WrestleMania
                         season draft page opens (WrestleMania week has no weekly
                         shows). Each brand drafts{' '}
                         {pluralize(calendar.redraft_picks, 'superstar')} from
                         the other, one pick at a time, taking turns. Every pick
-                        is a swap, so the roster cap doesn’t apply.
+                        is a swap, so the roster cap doesn't apply.
                     </li>
                     <li>
                         Each random pick spins a reel through the superstars the
                         picking brand could take, stops on the one drawn, then
                         moves them across. Skip animation skips it. A
-                        superstar’s profile lists every WrestleMania season
+                        superstar's profile lists every WrestleMania season
                         draft that moved them: from, to, the season and that
-                        brand’s pick (“3/10”).
+                        brand's pick ("3/10").
                     </li>
                     <li>
-                        Picks are random from the other brand’s non-champions.
+                        Picks are random from the other brand's non-champions.
                         Every champion, singles or tag, is exempt. Injured
                         superstars, minor or serious, can still be drafted.
                         Contracts move with the superstar, and a drafted Money
@@ -3250,12 +3250,12 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                         shows drew more fans this season before WrestleMania (a
                         tie goes to the higher draw score, then a coin flip).
                         First, it protects three of its own non-champions (you
-                        confirm them), who can’t be picked.
+                        confirm them), who can't be picked.
                     </li>
                     <li>
                         <strong>Manual draft pick:</strong> the brand that won
                         the WrestleMania interbrand series (2 of its 3 matches).
-                        Second, it chooses two of the other brand’s
+                        Second, it chooses two of the other brand's
                         non-champions (you confirm them). That brand picks
                         first, and its first two picks are the superstars it
                         chose; every other pick is random.
@@ -3268,12 +3268,12 @@ function ScheduleDocs({ calendar }: Pick<Props, 'calendar'>) {
                     <li>
                         The rival GM uses its tags on its most valuable
                         superstars: a reel in its colour shows who it protected
-                        or took, then the list highlights them. Each brand’s
+                        or took, then the list highlights them. Each brand's
                         card at the top of the page names who it protected and
-                        who it took. Continue opens WrestleMania week’s news:
+                        who it took. Continue opens WrestleMania week's news:
                         the WrestleMania season draft is the WWE headline, and
-                        each brand’s card leads with its last WrestleMania
-                        match. The News’s Continue opens the Schedule and the
+                        each brand's card leads with its last WrestleMania
+                        match. The News's Continue opens the Schedule and the
                         new season.
                     </li>
                 </ul>
@@ -3353,10 +3353,10 @@ function FactionsDocs({ factions }: Pick<Props, 'factions'>) {
                         </li>
                         <li>
                             When 2 or more members of a faction team up on one
-                            side, they’re billed as the faction everywhere:
+                            side, they're billed as the faction everywhere:
                             results, outcome cards, news, title histories and
                             reports. The rest of the side keeps their own names,
-                            e.g. “Evolution & Kane”.
+                            e.g. "Evolution & Kane".
                         </li>
                         <li>
                             When a side fits more than one faction, the one
@@ -3378,7 +3378,7 @@ function FactionsDocs({ factions }: Pick<Props, 'factions'>) {
                             together.
                         </li>
                         <li>
-                            Factions don’t change match odds yet. Benefits are
+                            Factions don't change match odds yet. Benefits are
                             planned for later.
                         </li>
                     </ul>
@@ -3394,7 +3394,7 @@ function FactionsDocs({ factions }: Pick<Props, 'factions'>) {
                                 'matches',
                             )}{' '}
                             together, as the whole winning side, can become a
-                            new faction. Divas can’t form one this way, though
+                            new faction. Divas can't form one this way, though
                             some real-life factions include a Diva.
                         </li>
                         <li>
@@ -3405,7 +3405,7 @@ function FactionsDocs({ factions }: Pick<Props, 'factions'>) {
                             together.
                         </li>
                         <li>
-                            The rival GM’s teams form on their own, with a name
+                            The rival GM's teams form on their own, with a name
                             of its choosing.
                         </li>
                         <li>
@@ -3416,7 +3416,7 @@ function FactionsDocs({ factions }: Pick<Props, 'factions'>) {
                         <li>
                             Disband any active faction from the Factions page.
                             From that week on they go by their own names; past
-                            results keep the faction name. It can’t be undone.
+                            results keep the faction name. It can't be undone.
                         </li>
                         <li>
                             News: a faction forming (headline), a new member
@@ -3483,23 +3483,23 @@ function FactionsDocs({ factions }: Pick<Props, 'factions'>) {
 const activeEffects: { name: string; text: string }[] = [
     {
         name: 'Required title match',
-        text: 'A contender who won a Champion vs. Contender match is owed the title match on the next show or PPV. This is the one effect that stops a card from airing until it’s booked; the card opens with a reminder to book it. See Stipulations.',
+        text: "A contender who won a Champion vs. Contender match is owed the title match on the next show or PPV. This is the one effect that stops a card from airing until it's booked; the card opens with a reminder to book it. See Stipulations.",
     },
     {
         name: '#1 contender',
-        text: 'A #1 Contender’s Match winner waits for their shot. Until it’s used, the title can only be defended against them. It goes when they get the match, leave the brand or are seriously injured. See Stipulations.',
+        text: "A #1 Contender's Match winner waits for their shot. Until it's used, the title can only be defended against them. It goes when they get the match, leave the brand or are seriously injured. See Stipulations.",
     },
     {
         name: 'Last Chance',
-        text: 'A Last Chance loser can’t challenge that champion again until the title changes hands. See Stipulations.',
+        text: "A Last Chance loser can't challenge that champion again until the title changes hands. See Stipulations.",
     },
     {
         name: 'Rematch Clause',
-        text: 'A former champion is owed a rematch with the new champion, with the weeks left or “booked on this card”. It never blocks the card. See Stipulations.',
+        text: 'A former champion is owed a rematch with the new champion, with the weeks left or "booked on this card". It never blocks the card. See Stipulations.',
     },
     {
         name: 'Money in the Bank',
-        text: 'Who holds the briefcase, until it’s cashed in, expires or the holder leaves the brand. See Match types.',
+        text: "Who holds the briefcase, until it's cashed in, expires or the holder leaves the brand. See Match types.",
     },
     {
         name: 'Qualifying Matches',
@@ -3507,15 +3507,15 @@ const activeEffects: { name: string; text: string }[] = [
     },
     {
         name: 'Buried Alive',
-        text: 'A Buried Alive loser sitting out, with the weeks left. They can’t be booked as anything until they’re back.',
+        text: "A Buried Alive loser sitting out, with the weeks left. They can't be booked as anything until they're back.",
     },
     {
         name: 'Sitting out',
-        text: 'A superstar sitting out after a blocked defection (they tried to leave for the other brand, which had a full roster), with the weeks left. They can’t be booked as anything until they’re back.',
+        text: "A superstar sitting out after a blocked defection (they tried to leave for the other brand, which had a full roster), with the weeks left. They can't be booked as anything until they're back.",
     },
     {
         name: 'Rivalry',
-        text: 'Every active rivalry on your brand and its heat, e.g. “Edge vs. John Cena · Heat 40”, hottest first. Heat rises when the rivals meet or run a Continue Rivalry promo and falls in a week with neither. See Promos.',
+        text: 'Every active rivalry on your brand and its heat, e.g. "Edge vs. John Cena · Heat 40", hottest first. Heat rises when the rivals meet or run a Continue Rivalry promo and falls in a week with neither. See Promos.',
     },
 ];
 
@@ -3524,10 +3524,10 @@ function ActiveEffectsDocs() {
         <Panel title="Active Effects">
             <p className="text-sm text-ink">
                 The box above the match cards lists everything in play on your
-                brand that could shape this card. It’s gold while something is
-                listed and grey with “No active effects at the moment”
+                brand that could shape this card. It's gold while something is
+                listed and grey with "No active effects at the moment"
                 otherwise. Apart from a required title match, nothing in it
-                stops the card from airing: it’s a reminder, not a rule.
+                stops the card from airing: it's a reminder, not a rule.
             </p>
             <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-ink">
                 {activeEffects.map((effect) => (
@@ -3548,19 +3548,19 @@ function QualifyingMatchesDocs() {
         <Panel title="Qualifying Matches">
             <p className="text-sm text-ink">
                 Two PPV matches are earned on the weekly shows before them, as
-                WWE did. In those weeks, one match on both brands’ weekly shows
+                WWE did. In those weeks, one match on both brands' weekly shows
                 is a fixed{' '}
                 <span className="font-semibold">Qualifying Match</span>, and
-                which match moves each week so fans don’t see the same match in
+                which match moves each week so fans don't see the same match in
                 the same slot (Survivor Series: Matches 1, 2, 3 and 4, then the
                 main event; Money in the Bank: Match 1, Match 3, then the main
-                event). Its match type is locked, it can’t be cleared or moved,
-                no title can be on the line, and the card can’t air until its 3
+                event). Its match type is locked, it can't be cleared or moved,
+                no title can be on the line, and the card can't air until its 3
                 superstars are picked. Randomize fills them with men only (never
-                Divas) the match leaves at 70% fatigue or less. It’s a special
+                Divas) the match leaves at 70% fatigue or less. It's a special
                 stipulation, pre-booked for these two PPVs: the slot shows
-                “Qualifying Match · Survivor Series” (or “· Money in the Bank”)
-                in place of the stipulation picker, and it can’t be put on any
+                "Qualifying Match · Survivor Series" (or "· Money in the Bank")
+                in place of the stipulation picker, and it can't be put on any
                 other match. No other week has one.
             </p>
             <ul className="mt-3 list-disc space-y-2 pl-4 text-sm text-ink">
@@ -3570,7 +3570,7 @@ function QualifyingMatchesDocs() {
                     </span>{' '}
                     the 5 weeks before it (the first ones are Raw on Oct 24 and
                     Smackdown on Oct 28, 2005), each a Ladder Triple Threat.
-                    Each winner takes one of the brand’s 5 spots in the
+                    Each winner takes one of the brand's 5 spots in the
                     Traditional 5 vs 5.
                 </li>
                 <li>
@@ -3578,12 +3578,12 @@ function QualifyingMatchesDocs() {
                         Money in the Bank ladder:
                     </span>{' '}
                     the 3 weeks before WrestleMania, each a Normal Triple
-                    Threat. Each winner takes one of the brand’s 3 spots on the
-                    ladder. Champions can’t enter.
+                    Threat. Each winner takes one of the brand's 3 spots on the
+                    ladder. Champions can't enter.
                 </li>
                 <li>
                     Any win qualifies, a DQ or count-out included. No Divas. A
-                    winner can’t enter another qualifier for the same PPV; the
+                    winner can't enter another qualifier for the same PPV; the
                     losers can try again the next week.
                 </li>
                 <li>
@@ -3593,14 +3593,14 @@ function QualifyingMatchesDocs() {
                     own). Spots nobody qualified for are picked there too.
                 </li>
                 <li>
-                    The rival GM picks entrants who won’t get hurt, and keeps
+                    The rival GM picks entrants who won't get hurt, and keeps
                     its winners healthy until the PPV: only Normal Matches or
                     Tag Team matches that leave them at 70% fatigue or less,
                     Continue Rivalry for a winner in a rivalry, and Inactive
                     Superstar to rest a tired one.
                 </li>
                 <li>
-                    Vince McMahon’s reminder comes 6 weeks before Survivor
+                    Vince McMahon's reminder comes 6 weeks before Survivor
                     Series and 4 weeks before WrestleMania, the week before the
                     qualifiers begin.
                 </li>
@@ -3623,7 +3623,7 @@ function ResultsDocs() {
                             separate steps.
                         </li>
                         <li>
-                            The rival GM’s own shows always simulate on their
+                            The rival GM's own shows always simulate on their
                             own when their turn comes. Your shows and the
                             interbrand cards wait for you.
                         </li>
@@ -3640,23 +3640,23 @@ function ResultsDocs() {
                         </li>
                         <li>
                             After the last match of a PPV night you booked,
-                            Continue opens the News with that night’s news; its
-                            Continue opens your weekly show to book. The rival’s
+                            Continue opens the News with that night's news; its
+                            Continue opens your weekly show to book. The rival's
                             own PPV airs with the weekly shows. After the weekly
-                            shows’ last match the rest of the week runs
+                            shows' last match the rest of the week runs
                             (recovery, contracts, morale, news, email).
                         </li>
                         <li>
                             Then the week wraps up in order: Continue to
-                            Financials shows that week’s books, Continue to News
-                            the whole week’s news, and Continue the inbox, where
-                            the week’s new emails pop in. Return to schedule
+                            Financials shows that week's books, Continue to News
+                            the whole week's news, and Continue the inbox, where
+                            the week's new emails pop in. Return to schedule
                             ends the week. The header and menu stay hidden from
-                            Air week until you’re back on the Schedule, so you
+                            Air week until you're back on the Schedule, so you
                             stay on the week that just aired.
                         </li>
                         <li>
-                            Signings, releases and trades wait until the week’s
+                            Signings, releases and trades wait until the week's
                             results are in. Simulate to a date finishes a
                             half-aired week as it stands.
                         </li>
@@ -3674,7 +3674,7 @@ function ResultsDocs() {
                             card.
                         </li>
                         <li>
-                            Every match card shows each side’s winning odds as a
+                            Every match card shows each side's winning odds as a
                             bar (see Winning odds on the Match types tab), and
                             Why these odds? lists what made them.
                         </li>
@@ -3688,7 +3688,7 @@ function ResultsDocs() {
                         </li>
                         <li>
                             While the week airs, the card opens on the match to
-                            decide. Once it’s decided, its result stays up for 5
+                            decide. Once it's decided, its result stays up for 5
                             seconds, then the card moves on to the next match to
                             decide (picking a match yourself cancels that).
                         </li>
@@ -3708,7 +3708,7 @@ function ResultsDocs() {
                         <li>
                             In a title match the champion going in is tagged
                             <span className="ml-1 text-sm text-gold">(C)</span>.
-                            In a Captain Fall match each team’s captain is
+                            In a Captain Fall match each team's captain is
                             tagged
                             <span className="ml-1 text-sm text-gold">
                                 (Cpt)
@@ -3716,11 +3716,11 @@ function ResultsDocs() {
                             .
                         </li>
                         <li>
-                            A Gauntlet’s outcome card lists every bout under the
+                            A Gauntlet's outcome card lists every bout under the
                             result.
                         </li>
                         <li>
-                            The week’s fatigue (going in, after the show, after
+                            The week's fatigue (going in, after the show, after
                             recovery) appears and plays once every match is
                             decided.
                         </li>
@@ -3733,11 +3733,11 @@ function ResultsDocs() {
                             vacancies included, plus records.
                         </li>
                         <li>
-                            Won is the season and week, with the PPV’s name
+                            Won is the season and week, with the PPV's name
                             under it when the title changed hands at one.
                         </li>
                         <li>
-                            Reign counts the holder’s own reigns with that title
+                            Reign counts the holder's own reigns with that title
                             (a third reign shows 3).
                         </li>
                         <li>
@@ -3748,7 +3748,7 @@ function ResultsDocs() {
                             Under each reign, every match it was defended in, a
                             DQ or count-out loss included, newest first, then
                             the match the title was won in (marked Won). Click
-                            one to open that match’s results.
+                            one to open that match's results.
                         </li>
                     </ul>
                 </Panel>

@@ -97,7 +97,7 @@ export function ActiveEffects({
                     ))}
                     {lockouts.map((l) => (
                         <Effect key={`lc-${l.id}`} kind="Last Chance">
-                            {l.contenders} lost a Last Chance match and can’t
+                            {l.contenders} lost a Last Chance match and can't
                             contend for the <strong>{l.championship}</strong>{' '}
                             while {l.champion} is champion.
                         </Effect>
@@ -131,7 +131,7 @@ export function ActiveEffects({
                             {qualifiers.position === 6
                                 ? 'The main event'
                                 : `Match ${qualifiers.position ?? ''}`}{' '}
-                            is this week’s Qualifying Match.
+                            is this week's Qualifying Match.
                         </Effect>
                     )}
                     {briefcase && (

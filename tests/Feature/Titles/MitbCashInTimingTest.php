@@ -97,7 +97,7 @@ describe('during a world title match', function () {
         app(WeekResolver::class)->answerCashIn($save, false);
 
         expect(fn () => app(WeekResolver::class)->cashInDuring($save, $other->id))
-            ->toThrow(GameRuleException::class, 'can’t be cashed in');
+            ->toThrow(GameRuleException::class, "can't be cashed in");
     });
 });
 

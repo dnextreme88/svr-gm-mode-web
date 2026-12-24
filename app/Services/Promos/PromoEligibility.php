@@ -64,7 +64,7 @@ class PromoEligibility
             PromoTypeKey::NewSuperstar => [$c['joined'], [], [], 'Only works on a freshly signed or traded-in superstar, and nobody joined recently.'],
             PromoTypeKey::ContinueRivalry => [$this->idsIn($c['rivals']), $c['rivals'], [], 'You have no active rivalries.'],
             PromoTypeKey::CallOut => [$this->idsIn($c['rivals']), $c['rivals'], [], 'Needs an active rivalry.'],
-            PromoTypeKey::StartRivalry => [array_values(array_diff($healthy, $c['inRivalry'])), [], [], 'Needs two healthy superstars who aren’t already in a rivalry.'],
+            PromoTypeKey::StartRivalry => [array_values(array_diff($healthy, $c['inRivalry'])), [], [], "Needs two healthy superstars who aren't already in a rivalry."],
             PromoTypeKey::InactiveSuperstar => [array_values(array_diff($c['all'], $c['booked'])), [], [], 'Everyone on your roster is booked on this card.'],
             PromoTypeKey::ComebackReminder => [$c['longOut'], [], [], 'Nobody has been out injured for more than '.(int) config('gm.promos.comeback_reminder_min_weeks_out').' weeks.'],
             PromoTypeKey::SpeedUpInjury => [$c['hurt'], [], [], 'Nobody on your roster is injured.'],

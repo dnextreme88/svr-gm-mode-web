@@ -191,7 +191,7 @@ class CardToolsController extends Controller
         $slot = MatchSlot::where('show_id', $show->id)->where('position', $position)->first();
 
         if ($slot !== null && ($slot->isFixed() || ($slot->owner_brand !== null && $slot->owner_brand !== $save->player_brand))) {
-            throw new GameRuleException('That slot can’t be randomized.');
+            throw new GameRuleException("That slot can't be randomized.");
         }
 
         return $save->player_brand;

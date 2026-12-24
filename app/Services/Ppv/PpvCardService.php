@@ -533,7 +533,7 @@ class PpvCardService
      */
     public function setSeriesEntrants(Show $show, int $position, Brand $brand, array $ids): void
     {
-        $options = $this->seriesOptions($show, $brand)[$position] ?? throw new GameRuleException('That isn’t an interbrand series match you can change.');
+        $options = $this->seriesOptions($show, $brand)[$position] ?? throw new GameRuleException("That isn't an interbrand series match you can change.");
         $ids = array_map('intval', $ids);
         $needed = count($options['sides']);
 
@@ -545,7 +545,7 @@ class PpvCardService
             if (! in_array($id, $options['eligible'], true)) {
                 $name = SaveWrestler::with('wrestler')->find($id)?->name() ?? 'That superstar';
 
-                throw new GameRuleException("{$name} can’t be in this match: pick your bookable non-champions who aren’t in another series match.");
+                throw new GameRuleException("{$name} can't be in this match: pick your bookable non-champions who aren't in another series match.");
             }
         }
 

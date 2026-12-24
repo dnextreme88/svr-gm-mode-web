@@ -80,7 +80,7 @@ it('keeps every headline to a short summary', function () {
     expect($long)->toBe([]);
 });
 
-it('writes the record headline from the title’s short name', function () {
+it("writes the record headline from the title's short name", function () {
     expect(app(NewsTemplates::class)->render(NewsEventType::RecordBroken, [
         'wrestler' => 'Eugene',
         'record' => 'longest Cruiserweight Championship reign',

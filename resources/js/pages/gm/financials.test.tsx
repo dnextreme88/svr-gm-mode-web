@@ -233,7 +233,7 @@ describe('Financials', () => {
         );
     });
 
-    it('calls the balance of a week still being played “so far”', () => {
+    it('calls the balance of a week still being played "so far"', () => {
         props.game.week = 4;
 
         try {
@@ -264,7 +264,7 @@ describe('Financials', () => {
         ).toBeInTheDocument();
     });
 
-    it('adds a night’s promos into one line that opens to show each', async () => {
+    it("adds a night's promos into one line that opens to show each", async () => {
         const user = userEvent.setup();
         render(<Financials />);
         await user.click(screen.getByRole('button', { name: 'By night' }));

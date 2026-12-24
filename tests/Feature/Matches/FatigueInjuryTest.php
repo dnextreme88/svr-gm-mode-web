@@ -184,7 +184,7 @@ it('lets wrestlers recover fatigue at the end of the week', function () {
     expect(GameBuilder::wrestler($save, 'Edge')->fatigue)->toBe(30);
 });
 
-it('vacates a champion’s title as soon as a serious injury is assigned', function () {
+it("vacates a champion's title as soon as a serious injury is assigned", function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
     GameBuilder::giveTitle($save, 'wwe', ['Edge']);
 

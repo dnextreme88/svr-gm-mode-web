@@ -145,7 +145,7 @@ describe('trades', function () {
         expect(app(TradeService::class)->resultingSizes($save, Brand::Raw, [1, 2], [3]))->toBe(['raw' => 2, 'smackdown' => 2]);
     });
 
-    it('voids a traded briefcase holder’s Money in the Bank', function () {
+    it("voids a traded briefcase holder's Money in the Bank", function () {
         config(['gm.ai.trades.fair_accept' => 1.0, 'gm.ai.trades.fair_ahead_accept' => [], 'gm.ai.trades.unfair_accept' => 1.0]);
         $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
         $briefcase = app(MitbService::class)->award($save, GameBuilder::wrestler($save, 'Edge'), 1);
@@ -177,7 +177,7 @@ it('renders the Propose Trade, Rivalry and News screens', function (string $rout
     ['gm.news', 'gm/news'],
 ]);
 
-it('sends the rival GM’s trade numbers for the rules on the trade screen', function () {
+it("sends the rival GM's trade numbers for the rules on the trade screen", function () {
     $save = GameBuilder::inSeason(raw: ['Edge'], smackdown: ['Batista']);
 
     $this->get(route('gm.trade.show', $save))
@@ -189,7 +189,7 @@ it('sends the rival GM’s trade numbers for the rules on the trade screen', fun
             ->where('judge.fair_ratio', fn ($v): bool => (float) $v === (float) config('gm.ai.trades.fair_ratio')));
 });
 
-it('works out the rival GM’s chance of accepting before the offer is sent', function () {
+it("works out the rival GM's chance of accepting before the offer is sent", function () {
     $save = GameBuilder::inSeason(raw: ['Snitsky', 'Kane'], smackdown: ['Batista', 'Rey Mysterio'], player: Brand::Smackdown);
     $ids = fn (string ...$names): array => array_map(fn (string $n): int => GameBuilder::wrestler($save, $n)->id, $names);
 

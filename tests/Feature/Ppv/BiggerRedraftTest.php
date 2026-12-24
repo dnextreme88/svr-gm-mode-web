@@ -92,7 +92,7 @@ it('refuses a protected superstar for the manual pick', function () {
     expect(fn () => $service->setHandpick($save, eligibleIds($save, Brand::Raw, 2)))->toThrow(GameRuleException::class, 'non-champions');
 });
 
-it('lets a rival GM protect its 3 and hand-pick 2 of the player’s', function () {
+it("lets a rival GM protect its 3 and hand-pick 2 of the player's", function () {
     $save = biggerRedraft(Brand::Smackdown);
     $series = app(ReDraftService::class)->prepare($save);
     $champion = GameBuilder::wrestler($save, 'Batista')->id;

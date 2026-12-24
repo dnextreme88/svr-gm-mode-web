@@ -199,7 +199,7 @@ class BookingOrder
         if ($show->brand === $save->player_brand && app(QualifierService::class)->missing($show)) {
             $position = app(QualifierService::class)->slot($show)?->position;
 
-            throw new GameRuleException('Book this week’s Qualifying Match (Match '.$position.') first.');
+            throw new GameRuleException("Book this week's Qualifying Match (Match ".$position.') first.');
         }
 
         $missing = app(PpvCardService::class)->seriesMissing($show, $save->player_brand);

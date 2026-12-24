@@ -45,10 +45,10 @@ const brandPitch: Record<Brand, { tagline: string; perks: Perk[] }> = {
         perks: [
             { text: 'WWE, Intercontinental & World Tag Team titles' },
             {
-                text: 'Women’s Championship',
+                text: "Women's Championship",
                 tone: 'diva',
             },
-            { text: 'Elimination Chamber at New Year’s Revolution' },
+            { text: "Elimination Chamber at New Year's Revolution" },
         ],
     },
     smackdown: {
@@ -156,7 +156,7 @@ function UnsavedCareer({ save }: { save: SaveSlot }) {
                 save={save}
                 className="gm-btn gm-btn-sm gm-btn-ghost"
                 title="Discard this career?"
-                message={`Discard “${save.name}”? It was never saved.`}
+                message={`Discard "${save.name}"? It was never saved.`}
                 confirmLabel="Discard"
             >
                 Discard
@@ -605,7 +605,7 @@ export default function Saves({
                                                     data-testid={`unsaved-progress-${save.id}`}
                                                 >
                                                     Progress since this save
-                                                    isn’t saved
+                                                    isn't saved
                                                 </span>
                                             )}
                                         </span>
@@ -626,7 +626,7 @@ export default function Saves({
                                         className="mx-1 inline-flex min-h-11 min-w-11 items-center justify-center text-ink-faint transition-colors hover:text-zone-serious focus-visible:text-zone-serious"
                                         label={`Delete ${save.name}`}
                                         title="Delete this career?"
-                                        message={`Delete “${save.name}”? This can’t be undone.`}
+                                        message={`Delete "${save.name}"? This can't be undone.`}
                                         confirmLabel="Delete"
                                     >
                                         <Trash2

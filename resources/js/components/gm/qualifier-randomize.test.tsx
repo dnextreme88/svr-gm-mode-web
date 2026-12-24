@@ -10,7 +10,7 @@ vi.mock('@/lib/http', () => ({
 }));
 
 describe('Qualifying Match Randomize (house rule, 2026-11-17)', () => {
-    it('fills the pickers with the server’s draw, rolling again each time', async () => {
+    it("fills the pickers with the server's draw, rolling again each time", async () => {
         const user = userEvent.setup();
         const onPick = vi.fn();
         requestJson.mockResolvedValue({ qualifier: [3, 7, 9] });
@@ -27,7 +27,7 @@ describe('Qualifying Match Randomize (house rule, 2026-11-17)', () => {
         );
     });
 
-    it('says so when there aren’t enough superstars', async () => {
+    it("says so when there aren't enough superstars", async () => {
         const user = userEvent.setup();
         const onPick = vi.fn();
         requestJson.mockResolvedValue({ qualifier: [] });

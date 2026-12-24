@@ -615,7 +615,7 @@ function SlotEditor({
                         !w.bookable ||
                         blocked ||
                         (everyone.includes(w.id) && w.id !== current),
-                    note: blocked ? 'Can’t book' : note(w),
+                    note: blocked ? "Can't book" : note(w),
                     booked: bookedElsewhere(w.id),
                 };
             });

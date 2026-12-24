@@ -18,7 +18,7 @@ use Tests\Support\GameBuilder;
 | long someone sits out.
 */
 
-it('names the Royal Rumble winner’s brand', function () {
+it("names the Royal Rumble winner's brand", function () {
     $save = GameBuilder::inSeason(size: 16);
     $save->update(['current_week' => 44]);
     app(ShowScheduler::class)->ensureWeek($save, 44);
@@ -53,7 +53,7 @@ it('tags the Rumble winner, briefcase holders and the weeks someone sits out on 
     });
 });
 
-it('names the Money in the Bank winner’s brand and says the shot is anytime', function () {
+it("names the Money in the Bank winner's brand and says the shot is anytime", function () {
     $save = GameBuilder::inSeason(size: 16);
     GameBuilder::giveTitle($save, 'wwe', ['John Cena']);
     GameBuilder::giveTitle($save, 'world_heavyweight', ['Batista']);

@@ -359,12 +359,12 @@ function RivalryRulesPanel({
                         </li>
                         <li>
                             Or run a Start a Rivalry promo with two healthy
-                            superstars who aren’t in a rivalry yet. It always
+                            superstars who aren't in a rivalry yet. It always
                             works, costs nothing and tires both{' '}
                             {bars(r.start_promo_bars)}.
                         </li>
                         <li>
-                            A failed Interview Space for someone who isn’t
+                            A failed Interview Space for someone who isn't
                             booked can get crashed; if neither of them is in a
                             rivalry, that starts one.
                         </li>
@@ -424,7 +424,7 @@ function RivalryRulesPanel({
                             below the rivalry is over.
                         </li>
                         <li>
-                            At {heatingUp} it’s heating up and makes the news;
+                            At {heatingUp} it's heating up and makes the news;
                             still that hot after{' '}
                             {pluralize(r.milestone_weeks, 'week')}, it makes a
                             headline.
@@ -438,8 +438,8 @@ function RivalryRulesPanel({
                             {heatColors[0]} and red from {heatColors[1]}.
                         </li>
                         <li>
-                            In a match with ring outs, a superstar’s rival who
-                            isn’t in it can run in and cost them the match,
+                            In a match with ring outs, a superstar's rival who
+                            isn't in it can run in and cost them the match,
                             which adds {r.heat_per_interference} heat.
                         </li>
                     </ul>

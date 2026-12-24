@@ -381,7 +381,7 @@ class WeekResolver
             $slotId = $context->data['cash_in_offer'] ?? null;
 
             if ($slotId === null) {
-                throw new GameRuleException('There’s no cash-in to answer.');
+                throw new GameRuleException("There's no cash-in to answer.");
             }
 
             unset($context->data['cash_in_offer']);

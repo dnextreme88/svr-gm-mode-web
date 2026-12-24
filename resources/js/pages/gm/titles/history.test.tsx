@@ -180,7 +180,7 @@ describe('Title History lineage', () => {
         expect(rey).toHaveTextContent('Last Man Standing — Single');
     });
 
-    it('opens a defense on its week’s results', async () => {
+    it("opens a defense on its week's results", async () => {
         const user = userEvent.setup();
         render(<TitleHistory />);
 
@@ -316,7 +316,7 @@ describe('Title History stats (house rule, 2026-11-21)', () => {
         },
     };
 
-    it('shows the title’s stats and the Grand Slam champions in a modal', async () => {
+    it("shows the title's stats and the Grand Slam champions in a modal", async () => {
         Object.assign(props, { stats });
 
         try {

@@ -43,7 +43,7 @@ function rumbleShow(Save $save): Show
     return Show::with('ppvEvent')->where('save_id', $save->id)->where('week_number', RECORD_RUMBLE_WEEK)->whereNull('brand')->firstOrFail();
 }
 
-it('records every entrant’s entry number and eliminations, the winner last', function () {
+it("records every entrant's entry number and eliminations, the winner last", function () {
     $save = rumbleSave();
     $rumble = rumbleShow($save);
     $cards = app(PpvCardService::class);
@@ -105,7 +105,7 @@ it('has the rival enter non-champions first', function () {
     expect($entered)->toHaveCount(15)->and($entered)->not->toContain($champion->id);
 });
 
-it('adds champions only when it’s short, unbooked ones before booked ones', function () {
+it("adds champions only when it's short, unbooked ones before booked ones", function () {
     $save = rumbleSave(size: 16);
     // Cruiserweights and Light Heavyweights first, so the third (the
     // Cruiserweight champion) is eligible whatever order the catalog is in.
@@ -131,7 +131,7 @@ it('adds champions only when it’s short, unbooked ones before booked ones', fu
         ->and($entered)->not->toContain($smackdown[0]->id);
 });
 
-it('signs the rival’s draft picks for random lengths', function () {
+it("signs the rival's draft picks for random lengths", function () {
     GameBuilder::seedCatalog();
     $ai = app(AiGm::class);
     $save = app(NewGameService::class)->create('X', Brand::Raw, 'lengths');

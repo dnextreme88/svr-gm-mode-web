@@ -58,7 +58,7 @@ it('does not let a competitor referee their own match', function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane'], smackdown: ['Batista']);
 
     Card::book($save, Card::show($save), 1, specialRef(), [['Edge'], ['Kane']], referee: 'Kane');
-})->throws(GameRuleException::class, 'can’t compete in or manage');
+})->throws(GameRuleException::class, "can't compete in or manage");
 
 it('does not let a seriously injured wrestler referee', function () {
     $save = GameBuilder::inSeason(raw: ['Edge', 'Kane', 'Ric Flair'], smackdown: ['Batista']);

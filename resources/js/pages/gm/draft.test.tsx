@@ -123,7 +123,7 @@ describe('End of the draft', () => {
         render(<Draft />);
 
         expect(screen.getByTestId('draft-concluded')).toHaveTextContent(
-            'Draft picks are finished. You may now assign your brand’s champions.',
+            "Draft picks are finished. You may now assign your brand's champions.",
         );
         expect(visit).not.toHaveBeenCalled();
 
